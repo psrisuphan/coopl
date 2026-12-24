@@ -1,0 +1,14 @@
+/* The page around the preview sets --page-height, the tallest a page may be. */
+.page {
+  display: block;
+  width: 100%;
+  margin-inline: auto;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 2px;
+  background: var(--color-surface);
+}
+
+.text {
+  font-family: var(--font-form);
+  font-kerning: none; /* the PDF writer does not kern either */
+}

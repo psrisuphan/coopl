@@ -1,0 +1,58 @@
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.4rem 1rem;
+  align-items: center;
+}
+
+.header h1 {
+  grid-column: 1 / -1;
+  font-size: clamp(1.4rem, 1rem + 1.6vw, 1.75rem);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.4rem;
+}
+
+.form {
+  min-width: 0;
+}
+
+.ink {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1.2rem 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.ink h2 {
+  font-size: var(--text-section);
+}
+
+/* Side by side: a whole page and the download controls fit in the window. */
+.preview {
+  --space-around-page: 21rem;
+  --page-height: calc(100vh - var(--space-around-page));
+  --preview-height: var(--page-height);
+  position: sticky;
+  top: 1.5rem;
+  display: grid;
+  gap: 0.7rem;
+  align-self: start;
+  min-width: 0;
+}
+
+/* Stacked: pages use the full width and scroll with the window. */
+@container (max-width: 50rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .preview {
+    --page-height: 100rem; /* taller than any page, so width decides */
+    --preview-height: none;
+    position: static;
+  }
+}

@@ -1,0 +1,84 @@
+import { useEffect, useMemo, useState } from "react";
+import { documentCatalogService, documentFormService } from "../container";
+import { createDownloadHandler } from "../handlers/downloadHandler";
+import type { DownloadStatus } from "../models/DownloadStatus";
+import type { FormId } from "../models/FormId";
+import type { Student } from "../models/Student";
+import { defaultFileName } from "../rules/fileName";
+import { defaultValues, layoutForm } from "../rules/formLayout";
+import { countFilled, describeProblems, groupIntoRows } from "../rules/formProgress";
+import { DEFAULT_INK, isInkName } from "../rules/inks";
+import { toPreviewPages } from "../rules/previewPages";
+import { PROBLEM_MESSAGES } from "../rules/problemMessages";
+import { usePicturesController } from "./usePicturesController";
+
+/**
+ * State and actions of one fill-in document page. We keep only what the user
+ * typed; the defaults fill in the rest, even when the profile arrives later.
+ */
+export function useDocumentFormController(id: FormId, student?: Student) {
+  const document = documentCatalogService.getDocument(id);
+  const form = documentFormService.getForm(id);
+  const [draft] = useState(() => documentFormService.loadDraft(id));
+  const [typedValues, setTypedValues] = useState(draft.values);
+  const [ink, setInk] = useState(draft.ink);
+  const [typedFileName, setTypedFileName] = useState<string | null>(null);
+  const [downloadStatus, setDownloadStatus] = useState<DownloadStatus>("idle");
+  const { pictures, problems: pictureProblems, ...pictureHandlers } = usePicturesController();
+
+  const values = useMemo(
+    () => ({ ...defaultValues(form, student), ...typedValues }),
+    [form, student, typedValues],
+  );
+  const layout = useMemo(() => layoutForm(form, values, pictures), [form, values, pictures]);
+  const problems = { ...layout.problems, ...pictureProblems };
+  const fileName = typedFileName ?? defaultFileName(document, student);
+
+  useEffect(() => documentFormService.saveDraft(id, { values: typedValues, ink }), [
+    id,
+    typedValues,
+    ink,
+  ]);
+
+  return {
+    title: `${document.code} · ${document.title}`,
+    sections: form.sections.map(({ title, fields }) => ({ title, rows: groupIntoRows(fields) })),
+
+    /** What the control of one field shows. */
+    valueOf: (key: string) => values[key] ?? "",
+    inkOf: (key: string) => (isInkName(values[key]) ? values[key] : DEFAULT_INK),
+    errorOf: (key: string) => problems[key] && PROBLEM_MESSAGES[problems[key]],
+    hasPicture: (key: string) => key in pictures,
+
+    changeValue: (key: string, value: string) =>
+      setTypedValues((current) => ({ ...current, [key]: value })),
+    addPicture: pictureHandlers.addPicture,
+    removePicture: pictureHandlers.removePicture,
+    clear() {
+      setTypedValues({});
+      pictureHandlers.clearPictures();
+    },
+    ink,
+    setInk,
+
+    previewPages: toPreviewPages(form, documentFormService.getPageImages(id), layout, ink),
+    progress: countFilled(form, values, pictures),
+    /** Empty when everything fits. */
+    missingFields: describeProblems(form, problems),
+
+    fileName,
+    setFileName: setTypedFileName,
+    download: createDownloadHandler({
+      formId: id,
+      layout,
+      ink,
+      fileName,
+      setStatus: setDownloadStatus,
+    }),
+    isDownloading: downloadStatus === "working",
+    hasDownloadFailed: downloadStatus === "failed",
+  };
+}
+
+/** Everything the page needs to show and edit one document. */
+export type DocumentEditor = ReturnType<typeof useDocumentFormController>;

@@ -1,0 +1,14 @@
+.pages {
+  max-height: var(--preview-height);
+  overflow-y: auto;
+}
+
+.page + .page {
+  margin-top: 1rem;
+}
+
+.page figcaption {
+  margin-bottom: 0.3rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}

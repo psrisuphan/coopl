@@ -1,0 +1,47 @@
+import { Icon } from "@/shared/components/Icon/Icon";
+import type { DownloadableDocument } from "../../models/DownloadableDocument";
+import styles from "./DownloadRow.module.css";
+
+interface DownloadRowProps {
+  document: DownloadableDocument;
+  onToggle: () => void;
+}
+
+/** One document: click its name to view it, or download a blank file. */
+export function DownloadRow({ document, onToggle }: DownloadRowProps) {
+  const { code, title, files, previewUrl, isOpen } = document;
+
+  return (
+    <li className={styles.row}>
+      <button type="button" className={styles.toggle} aria-expanded={isOpen} onClick={onToggle}>
+        <Icon name="expand_more" />
+        <span>
+          <small>{code}</small>
+          {title}
+        </span>
+      </button>
+      <div className={styles.files}>
+        {files.map(({ url, name, format }) => (
+          <a
+            key={url}
+            href={url}
+            download={name}
+            data-format={format}
+            aria-label={`ดาวน์โหลด ${code} แบบ ${format}`}
+          >
+            <Icon name="download" />
+            {format}
+          </a>
+        ))}
+      </div>
+      {isOpen && (
+        <div className={styles.preview}>
+          <iframe src={previewUrl} title={`${code} ${title}`} />
+          <a href={previewUrl} target="_blank" rel="noreferrer">
+            <Icon name="open_in_new" /> เปิดในแท็บใหม่
+          </a>
+        </div>
+      )}
+    </li>
+  );
+}

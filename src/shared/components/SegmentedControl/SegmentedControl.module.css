@@ -1,0 +1,56 @@
+.control {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.control legend {
+  padding: 0 0 0.35rem;
+  font-size: var(--text-small);
+  font-weight: 550;
+}
+
+.track {
+  display: flex;
+  gap: 0.15rem;
+  padding: 0.2rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-hover);
+}
+
+.option {
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: 0.4rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.15rem;
+  padding: 0.25rem 0.95rem;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-soft);
+  font-size: var(--text-small);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: rgb(255 255 255 / 42%);
+}
+
+.option:has(:checked) {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-control);
+  color: var(--color-text);
+}
+
+.option:has(:focus-visible) {
+  outline: 2px solid var(--color-accent);
+}
+
+/* Keep the radio button for keyboards and screen readers, but draw our own. */
+.option input {
+  position: absolute;
+  opacity: 0;
+}

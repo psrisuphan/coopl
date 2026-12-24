@@ -22,7 +22,7 @@ import ได้เฉพาะ layer ที่อยู่ต่ำกว่า
 | โฟลเดอร์ | เก็บอะไร |
 |---|---|
 | `src/app/` | router, layout และหน้าไม่พบ เป็นที่เดียวที่รู้จักทุก feature |
-| `src/features/` | `documents`, `portal` ห้าม import ข้าม feature |
+| `src/features/` | `documents`, `account`, `portal` ห้าม import ข้าม feature ถ้าต้องใช้ข้อมูลร่วมกันให้ `src/app/` ส่งต่อ เช่น `DocumentRoute` ส่งชื่อนิสิตจากโปรไฟล์ไปให้ฟอร์ม |
 | `src/shared/` | ของที่ใช้ร่วมกัน (`config`, `styles`, `ui`, `lib`, `assets`) |
 
 ## กฎอยู่ที่เดียว
@@ -36,6 +36,9 @@ import ได้เฉพาะ layer ที่อยู่ต่ำกว่า
 | รายชื่อเอกสารและไฟล์เปล่า | `data/documents.json` |
 | ฟอร์มที่กรอกได้ | `FORM_IDS` ใน `domain/types.ts` |
 | path ของทุกหน้า | `shared/config/routes.ts` |
+| กฎของโปรไฟล์ | `account/domain/profile.ts` |
+| คอลัมน์ในฐานข้อมูล | `account/repositories/profileRepository.ts` |
+| ใครเห็นหรือแก้ข้อมูลอะไรได้ | `migrations/005_supabase_auth.sql` ใน repo `coopL-daily` ไม่ใช่โค้ดในเว็บ |
 | ลิงก์ไปแอปเดิม | `shared/config/legacyApp.ts` (ลบหลัง cutover) |
 | พิกัดช่องของฟอร์ม | `data/forms/<id>/form.json` |
 | สีและระยะของหน้าเว็บ | `shared/styles/tokens.css` |

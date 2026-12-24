@@ -21,11 +21,17 @@
   background: var(--color-accent-hover);
 }
 
+.outlined,
 .quiet {
   background: transparent;
   color: var(--color-accent);
 }
 
+.outlined {
+  border: 1px solid var(--color-control-border);
+}
+
+.outlined:hover:enabled,
 .quiet:hover:enabled {
   background: var(--color-accent-soft);
 }

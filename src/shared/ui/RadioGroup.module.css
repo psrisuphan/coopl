@@ -1,0 +1,13 @@
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+}
+
+.option {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  min-height: var(--control-height);
+  cursor: pointer;
+}

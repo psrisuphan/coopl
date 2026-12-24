@@ -1,0 +1,828 @@
+{
+  "pages": [
+    {
+      "width": 595.303955078125,
+      "height": 841.8897705078125
+    },
+    {
+      "width": 595.303955078125,
+      "height": 841.8897705078125
+    },
+    {
+      "width": 595.303955078125,
+      "height": 841.8897705078125
+    },
+    {
+      "width": 595.303955078125,
+      "height": 841.8897705078125
+    }
+  ],
+  "sections": [
+    {
+      "title": "ข้อมูลทั่วไป (General Information)",
+      "fields": [
+        {
+          "key": "student_name",
+          "label": "ชื่อ-นามสกุลนิสิต",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 149.0,
+              "x1": 311.1,
+              "baseline": 352.4
+            }
+          ]
+        },
+        {
+          "key": "student_id",
+          "label": "รหัสประจำตัว",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 372.5,
+              "x1": 534.7,
+              "baseline": 352.4
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "company",
+          "label": "สถานประกอบการ",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 156.4,
+              "x1": 534.8,
+              "baseline": 386.8
+            }
+          ]
+        },
+        {
+          "key": "evaluator_name",
+          "label": "ชื่อ-นามสกุลผู้ประเมิน",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 168.9,
+              "x1": 537.4,
+              "baseline": 404.0
+            }
+          ],
+          "repeatSlot": {
+            "page": 3,
+            "x0": 196.7,
+            "x1": 341.2,
+            "baseline": 664.3
+          }
+        },
+        {
+          "key": "evaluator_position",
+          "label": "ตำแหน่ง",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 111.1,
+              "x1": 268.3,
+              "baseline": 421.2
+            }
+          ]
+        },
+        {
+          "key": "evaluator_department",
+          "label": "แผนก",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 303.3,
+              "x1": 534.2,
+              "baseline": 421.2
+            }
+          ],
+          "inline": true
+        }
+      ]
+    },
+    {
+      "title": "ผลสำเร็จของงาน (Work Achievement)",
+      "fields": [
+        {
+          "key": "score_1",
+          "label": "1. ปริมาณงาน (Workload) (เต็ม 20 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 488.2,
+              "x1": 545.8,
+              "baseline": 537.1
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_2",
+          "label": "2. คุณภาพงาน (Quality of work) (เต็ม 20 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 488.2,
+              "x1": 545.8,
+              "baseline": 628.5
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        }
+      ]
+    },
+    {
+      "title": "ความรู้ความสามารถ (Knowledge and Skills)",
+      "fields": [
+        {
+          "key": "score_3",
+          "label": "3. ทักษะทางวิชาการ (Academic skills) (เต็ม 10 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 488.2,
+              "x1": 545.8,
+              "baseline": 165.2
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_4",
+          "label": "4. ทักษะการเรียนรู้และประยุกต์ความรู้ทางวิชาการ (เต็ม 10 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 488.2,
+              "x1": 545.8,
+              "baseline": 235.3
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_5",
+          "label": "5. ความรู้ความชำนาญด้านปฏิบัติการ (เต็ม 10 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 488.2,
+              "x1": 545.8,
+              "baseline": 299.7
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_6",
+          "label": "6. ทักษะการตัดสินใจ (เต็ม 10 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 488.2,
+              "x1": 545.8,
+              "baseline": 358.1
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_7",
+          "label": "7. การจัดการและวางแผน (Management and Planning) (เต็ม 10 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 488.2,
+              "x1": 545.8,
+              "baseline": 426.0
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_8",
+          "label": "8. ทักษะการสื่อสาร (Communication skills) (เต็ม 10 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 488.2,
+              "x1": 545.8,
+              "baseline": 483.4
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_9",
+          "label": "9. ทักษะด้านภาษาต่างประเทศ (Foreign language skills) (เต็ม 10 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 488.2,
+              "x1": 545.8,
+              "baseline": 568.8
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_10",
+          "label": "10. ความเหมาะสมของงานต่อตำแหน่งงานที่ได้รับมอบหมาย (เต็ม 10 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 489.6,
+              "x1": 547.2,
+              "baseline": 625.9
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        }
+      ]
+    },
+    {
+      "title": "ความรับผิดชอบต่อหน้าที่ (Responsibility)",
+      "fields": [
+        {
+          "key": "score_11",
+          "label": "11. ความรับผิดชอบและเป็นผู้ที่ไว้วางใจได้ (เต็ม 10 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 2,
+              "x0": 488.2,
+              "x1": 545.8,
+              "baseline": 151.5
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_12",
+          "label": "12. ความอุตสาหะในการทำงาน (Work effort) (เต็ม 10 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 2,
+              "x0": 488.2,
+              "x1": 545.8,
+              "baseline": 265.5
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_13",
+          "label": "13. ความสามารถเริ่มต้นทำงานได้ด้วยตนเอง (Initiative) (เต็ม 10 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 2,
+              "x0": 488.2,
+              "x1": 545.8,
+              "baseline": 329.9
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_14",
+          "label": "14. การตอบสนองต่อคำสั่งได้อย่างมีวุฒิภาวะ (เต็ม 10 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 2,
+              "x0": 488.2,
+              "x1": 545.8,
+              "baseline": 388.9
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        }
+      ]
+    },
+    {
+      "title": "ลักษณะส่วนบุคคล (Personality)",
+      "fields": [
+        {
+          "key": "score_15",
+          "label": "15. บุคลิกภาพและการวางตัว (Personality and demeanor) (เต็ม 10 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 2,
+              "x0": 488.2,
+              "x1": 545.8,
+              "baseline": 519.1
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_16",
+          "label": "16. มนุษยสัมพันธ์ (Interpersonal skills) (เต็ม 10 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 2,
+              "x0": 488.2,
+              "x1": 545.8,
+              "baseline": 578.8
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_17",
+          "label": "17. ความมีระเบียบวินัย ปฏิบัติตามวัฒนธรรมขององค์กร (เต็ม 10 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 2,
+              "x0": 488.2,
+              "x1": 545.8,
+              "baseline": 647.5
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_18",
+          "label": "18. คุณธรรมและจริยธรรม (Ethics and morality) (เต็ม 10 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 2,
+              "x0": 488.2,
+              "x1": 545.8,
+              "baseline": 741.0
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        }
+      ]
+    },
+    {
+      "title": "จุดเด่นและข้อควรปรับปรุง",
+      "fields": [
+        {
+          "key": "strength_1",
+          "label": "จุดเด่นของนิสิต ข้อ 1",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 3,
+              "x0": 73.9,
+              "x1": 317.6,
+              "baseline": 108.0
+            }
+          ]
+        },
+        {
+          "key": "improvement_1",
+          "label": "ข้อควรปรับปรุงของนิสิต ข้อ 1",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 3,
+              "x0": 323.6,
+              "x1": 549.9,
+              "baseline": 108.0
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "strength_2",
+          "label": "จุดเด่นของนิสิต ข้อ 2",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 3,
+              "x0": 73.9,
+              "x1": 317.6,
+              "baseline": 126.0
+            }
+          ]
+        },
+        {
+          "key": "improvement_2",
+          "label": "ข้อควรปรับปรุงของนิสิต ข้อ 2",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 3,
+              "x0": 323.6,
+              "x1": 549.9,
+              "baseline": 126.0
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "strength_3",
+          "label": "จุดเด่นของนิสิต ข้อ 3",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 3,
+              "x0": 73.9,
+              "x1": 317.6,
+              "baseline": 143.9
+            }
+          ]
+        },
+        {
+          "key": "improvement_3",
+          "label": "ข้อควรปรับปรุงของนิสิต ข้อ 3",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 3,
+              "x0": 323.6,
+              "x1": 549.9,
+              "baseline": 143.9
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "strength_4",
+          "label": "จุดเด่นของนิสิต ข้อ 4",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 3,
+              "x0": 73.9,
+              "x1": 317.6,
+              "baseline": 161.9
+            }
+          ]
+        },
+        {
+          "key": "improvement_4",
+          "label": "ข้อควรปรับปรุงของนิสิต ข้อ 4",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 3,
+              "x0": 323.6,
+              "x1": 549.9,
+              "baseline": 161.9
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "strength_5",
+          "label": "จุดเด่นของนิสิต ข้อ 5",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 3,
+              "x0": 73.9,
+              "x1": 317.6,
+              "baseline": 179.8
+            }
+          ]
+        },
+        {
+          "key": "improvement_5",
+          "label": "ข้อควรปรับปรุงของนิสิต ข้อ 5",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 3,
+              "x0": 323.6,
+              "x1": 549.9,
+              "baseline": 179.8
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "hire",
+          "label": "หากนิสิตสำเร็จการศึกษาแล้ว จะรับเข้าทำงานหรือไม่",
+          "kind": "choice",
+          "slots": [],
+          "options": [
+            {
+              "value": "yes",
+              "label": "รับ (Yes)",
+              "markSlot": {
+                "page": 3,
+                "x0": 120.4,
+                "x1": 129.4,
+                "baseline": 235.4
+              }
+            },
+            {
+              "value": "unsure",
+              "label": "ไม่แน่ใจ (Not sure)",
+              "markSlot": {
+                "page": 3,
+                "x0": 120.4,
+                "x1": 129.4,
+                "baseline": 253.3
+              }
+            },
+            {
+              "value": "no",
+              "label": "ไม่รับ (No)",
+              "markSlot": {
+                "page": 3,
+                "x0": 120.4,
+                "x1": 129.4,
+                "baseline": 271.2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ข้อคิดเห็นเพิ่มเติม (Additional comments)",
+      "fields": [
+        {
+          "key": "comments",
+          "label": "ข้อคิดเห็นเพิ่มเติม",
+          "kind": "textarea",
+          "slots": [
+            {
+              "page": 3,
+              "x0": 71.0,
+              "x1": 557.0,
+              "baseline": 322.7
+            },
+            {
+              "page": 3,
+              "x0": 71.0,
+              "x1": 557.0,
+              "baseline": 338.7
+            },
+            {
+              "page": 3,
+              "x0": 71.0,
+              "x1": 557.0,
+              "baseline": 354.7
+            },
+            {
+              "page": 3,
+              "x0": 71.0,
+              "x1": 557.0,
+              "baseline": 370.7
+            },
+            {
+              "page": 3,
+              "x0": 71.0,
+              "x1": 557.0,
+              "baseline": 386.7
+            },
+            {
+              "page": 3,
+              "x0": 71.0,
+              "x1": 557.0,
+              "baseline": 402.7
+            },
+            {
+              "page": 3,
+              "x0": 71.0,
+              "x1": 557.0,
+              "baseline": 418.7
+            },
+            {
+              "page": 3,
+              "x0": 71.0,
+              "x1": 557.0,
+              "baseline": 434.7
+            },
+            {
+              "page": 3,
+              "x0": 71.0,
+              "x1": 557.0,
+              "baseline": 450.7
+            },
+            {
+              "page": 3,
+              "x0": 71.0,
+              "x1": 557.0,
+              "baseline": 466.7
+            },
+            {
+              "page": 3,
+              "x0": 71.0,
+              "x1": 557.0,
+              "baseline": 482.7
+            },
+            {
+              "page": 3,
+              "x0": 71.0,
+              "x1": 557.0,
+              "baseline": 498.7
+            },
+            {
+              "page": 3,
+              "x0": 71.0,
+              "x1": 557.0,
+              "baseline": 514.7
+            },
+            {
+              "page": 3,
+              "x0": 71.0,
+              "x1": 557.0,
+              "baseline": 530.7
+            },
+            {
+              "page": 3,
+              "x0": 71.0,
+              "x1": 557.0,
+              "baseline": 546.7
+            },
+            {
+              "page": 3,
+              "x0": 71.0,
+              "x1": 557.0,
+              "baseline": 562.7
+            },
+            {
+              "page": 3,
+              "x0": 71.0,
+              "x1": 557.0,
+              "baseline": 578.7
+            },
+            {
+              "page": 3,
+              "x0": 71.0,
+              "x1": 557.0,
+              "baseline": 594.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ท้ายเอกสาร",
+      "fields": [
+        {
+          "key": "signer_position",
+          "label": "ตำแหน่ง (Position) ของผู้ประเมิน",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 3,
+              "x0": 197.9,
+              "x1": 347.5,
+              "baseline": 682.3
+            }
+          ]
+        },
+        {
+          "key": "sign_date",
+          "label": "วันที่ (Date)",
+          "kind": "date",
+          "slots": [
+            {
+              "page": 3,
+              "x0": 165.5,
+              "x1": 343.0,
+              "baseline": 700.3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scoreTotals": {
+    "groups": [
+      {
+        "scoreKeys": [
+          "score_1",
+          "score_2"
+        ],
+        "divisor": 1,
+        "sumSlot": {
+          "page": 3,
+          "x0": 446.2,
+          "x1": 465.8,
+          "baseline": 647.6
+        },
+        "resultSlot": {
+          "page": 3,
+          "x0": 489.3,
+          "x1": 508.9,
+          "baseline": 647.6
+        }
+      },
+      {
+        "scoreKeys": [
+          "score_3",
+          "score_4",
+          "score_5",
+          "score_6",
+          "score_7",
+          "score_8",
+          "score_9",
+          "score_10"
+        ],
+        "divisor": 4,
+        "sumSlot": {
+          "page": 3,
+          "x0": 446.2,
+          "x1": 465.8,
+          "baseline": 662.7
+        },
+        "resultSlot": {
+          "page": 3,
+          "x0": 489.3,
+          "x1": 508.9,
+          "baseline": 662.7
+        }
+      },
+      {
+        "scoreKeys": [
+          "score_11",
+          "score_12",
+          "score_13",
+          "score_14"
+        ],
+        "divisor": 2,
+        "sumSlot": {
+          "page": 3,
+          "x0": 446.2,
+          "x1": 465.8,
+          "baseline": 677.8
+        },
+        "resultSlot": {
+          "page": 3,
+          "x0": 489.3,
+          "x1": 508.9,
+          "baseline": 677.8
+        }
+      },
+      {
+        "scoreKeys": [
+          "score_15",
+          "score_16",
+          "score_17",
+          "score_18"
+        ],
+        "divisor": 2,
+        "sumSlot": {
+          "page": 3,
+          "x0": 446.2,
+          "x1": 465.8,
+          "baseline": 692.9
+        },
+        "resultSlot": {
+          "page": 3,
+          "x0": 489.3,
+          "x1": 508.9,
+          "baseline": 692.9
+        }
+      }
+    ],
+    "grandTotalSlot": {
+      "page": 3,
+      "x0": 487.5,
+      "x1": 509.4,
+      "baseline": 707.3
+    }
+  }
+}

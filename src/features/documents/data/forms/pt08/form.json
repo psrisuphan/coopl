@@ -1,0 +1,443 @@
+{
+  "pages": [
+    {
+      "width": 595.303955078125,
+      "height": 841.8897705078125
+    },
+    {
+      "width": 595.303955078125,
+      "height": 841.8897705078125
+    }
+  ],
+  "sections": [
+    {
+      "title": "ข้อมูลทั่วไป (General Information)",
+      "fields": [
+        {
+          "key": "student_name",
+          "label": "ชื่อ-นามสกุลนิสิต",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 149.0,
+              "x1": 311.1,
+              "baseline": 357.4
+            }
+          ]
+        },
+        {
+          "key": "student_id",
+          "label": "รหัสประจำตัว",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 372.5,
+              "x1": 534.7,
+              "baseline": 357.4
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "company",
+          "label": "สถานประกอบการ",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 156.4,
+              "x1": 539.7,
+              "baseline": 391.8
+            }
+          ]
+        },
+        {
+          "key": "evaluator_name",
+          "label": "ชื่อ-นามสกุลผู้ประเมิน",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 168.9,
+              "x1": 537.4,
+              "baseline": 409.0
+            }
+          ],
+          "repeatSlot": {
+            "page": 1,
+            "x0": 192.2,
+            "x1": 336.7,
+            "baseline": 683.5
+          }
+        },
+        {
+          "key": "evaluator_position",
+          "label": "ตำแหน่ง",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 111.1,
+              "x1": 268.3,
+              "baseline": 426.2
+            }
+          ]
+        },
+        {
+          "key": "evaluator_department",
+          "label": "แผนก",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 303.3,
+              "x1": 539.1,
+              "baseline": 426.2
+            }
+          ],
+          "inline": true
+        }
+      ]
+    },
+    {
+      "title": "หัวข้อรายงาน (Report title)",
+      "fields": [
+        {
+          "key": "title_th",
+          "label": "ภาษาไทย/Thai",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 135.4,
+              "x1": 538.4,
+              "baseline": 469.3
+            }
+          ]
+        },
+        {
+          "key": "title_en",
+          "label": "ภาษาอังกฤษ/English",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 162.5,
+              "x1": 540.8,
+              "baseline": 486.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "หัวข้อประเมิน (Items)",
+      "fields": [
+        {
+          "key": "score_1",
+          "label": "1. กิตติกรรมประกาศ (Acknowledgement) (เต็ม 5 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 488.2,
+              "x1": 545.8,
+              "baseline": 542.3
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_2",
+          "label": "2. บทคัดย่อ (Abstract) (เต็ม 5 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 488.5,
+              "x1": 546.1,
+              "baseline": 592.9
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_3",
+          "label": "3. สารบัญ สารบัญรูป และสารบัญตาราง (Table of contents) (เต็ม 5 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 488.5,
+              "x1": 546.1,
+              "baseline": 645.4
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_4",
+          "label": "4. วัตถุประสงค์ (Objectives) (เต็ม 5 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 488.5,
+              "x1": 546.1,
+              "baseline": 696.2
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_5",
+          "label": "5. วิธีการศึกษา (Method of Education) (เต็ม 5 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 488.5,
+              "x1": 546.1,
+              "baseline": 748.7
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_6",
+          "label": "6. ผลการศึกษา (Result) (เต็ม 5 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 488.5,
+              "x1": 546.1,
+              "baseline": 124.5
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_7",
+          "label": "7. วิเคราะห์ผลการศึกษา (Analysis) (เต็ม 5 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 488.5,
+              "x1": 546.1,
+              "baseline": 174.8
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_8",
+          "label": "8. สรุปผลการศึกษา (Conclusion) (เต็ม 5 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 488.5,
+              "x1": 546.1,
+              "baseline": 223.8
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_9",
+          "label": "9. ข้อเสนอแนะ (Comment) (เต็ม 5 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 488.5,
+              "x1": 546.1,
+              "baseline": 276.8
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_10",
+          "label": "10. สำนวนการเขียน และการสื่อความหมาย (Idiom and meaning) (เต็ม 5 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 488.5,
+              "x1": 546.1,
+              "baseline": 326.8
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_11",
+          "label": "11. ความถูกต้องตัวสะกด (Spelling) (เต็ม 5 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 488.5,
+              "x1": 546.1,
+              "baseline": 375.3
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_12",
+          "label": "12. รูปแบบ และความสวยงาม ของรูปเล่ม (Pattern) (เต็ม 5 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 488.5,
+              "x1": 546.1,
+              "baseline": 425.9
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_13",
+          "label": "13. เอกสารอ้างอิง (References) (เต็ม 5 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 488.5,
+              "x1": 546.1,
+              "baseline": 475.8
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        },
+        {
+          "key": "score_14",
+          "label": "14. ภาคผนวก (Appendix) (เต็ม 5 คะแนน)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 488.5,
+              "x1": 546.1,
+              "baseline": 528.2
+            }
+          ],
+          "maxChars": 4,
+          "centred": true
+        }
+      ]
+    },
+    {
+      "title": "ข้อคิดเห็นเพิ่มเติม (Other comments)",
+      "fields": [
+        {
+          "key": "comments",
+          "label": "ข้อคิดเห็นเพิ่มเติม",
+          "kind": "textarea",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 71.0,
+              "x1": 557.0,
+              "baseline": 594.6
+            },
+            {
+              "page": 1,
+              "x0": 71.0,
+              "x1": 557.0,
+              "baseline": 610.6
+            },
+            {
+              "page": 1,
+              "x0": 71.0,
+              "x1": 557.0,
+              "baseline": 626.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ท้ายเอกสาร",
+      "fields": [
+        {
+          "key": "signer_position",
+          "label": "ตำแหน่ง/Position ของผู้ประเมิน",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 186.2,
+              "x1": 335.9,
+              "baseline": 701.5
+            }
+          ]
+        },
+        {
+          "key": "sign_date",
+          "label": "วันที่/Date",
+          "kind": "date",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 153.8,
+              "x1": 331.3,
+              "baseline": 719.5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scoreTotals": {
+    "groups": [
+      {
+        "scoreKeys": [
+          "score_1",
+          "score_2",
+          "score_3",
+          "score_4",
+          "score_5",
+          "score_6",
+          "score_7",
+          "score_8",
+          "score_9",
+          "score_10",
+          "score_11",
+          "score_12",
+          "score_13",
+          "score_14"
+        ],
+        "divisor": 1,
+        "sumSlot": {
+          "page": 1,
+          "x0": 479.7,
+          "x1": 499.3,
+          "baseline": 675.7
+        },
+        "resultSlot": null
+      }
+    ],
+    "grandTotalSlot": null
+  }
+}

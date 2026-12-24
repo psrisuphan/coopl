@@ -1,0 +1,28 @@
+import { useState } from "react";
+import { createExportHandlers } from "../handlers/exportHandlers";
+import type { EntryMap } from "../models/Entry";
+import { entriesInRange } from "../rules/entries";
+import { EXPORT_HEADERS, toExportRow } from "../rules/exportTable";
+
+/** State and actions of the CSV and Excel page. */
+export function useExportController(entries: EntryMap) {
+  const [start, setStart] = useState("");
+  const [end, setEnd] = useState("");
+  const [hasFailed, setHasFailed] = useState(false);
+  const isBackwards = Boolean(start && end && start > end);
+  const selected = isBackwards ? [] : entriesInRange(entries, start, end);
+
+  return {
+    start,
+    setStart,
+    end,
+    setEnd,
+    rangeError: isBackwards ? "วันที่เริ่มต้นต้องไม่หลังวันที่สิ้นสุด" : undefined,
+    headers: EXPORT_HEADERS,
+    rows: selected.map(toExportRow),
+    countText: `${selected.length.toLocaleString()} รายการ`,
+    hasNoEntries: entries.size === 0,
+    hasFailed,
+    ...createExportHandlers({ entries: selected, start, end, setHasFailed }),
+  };
+}

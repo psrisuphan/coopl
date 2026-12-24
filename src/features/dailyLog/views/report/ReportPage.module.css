@@ -1,0 +1,12 @@
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.8rem;
+  align-items: end;
+}
+
+@container (max-width: 40rem) {
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

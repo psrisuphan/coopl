@@ -1,0 +1,90 @@
+import { Button } from "@/shared/components/Button/Button";
+import { EmptyState } from "@/shared/components/EmptyState/EmptyState";
+import { FieldRow } from "@/shared/components/Field/FieldRow";
+import { TextField } from "@/shared/components/Field/TextField";
+import { Notice } from "@/shared/components/Notice/Notice";
+import { PageBody } from "@/shared/components/PageBody/PageBody";
+import { Panel } from "@/shared/components/Panel/Panel";
+import { Tabs } from "@/shared/components/Tabs/Tabs";
+import { useExportController } from "../../controllers/useExportController";
+import type { DailyLog } from "../../models/DailyLog";
+import { ExportHero } from "./ExportHero";
+import styles from "./ExportPage.module.css";
+import { EXPORT_TABS } from "./exportTabs";
+
+export function ExportPage({ log }: { log: DailyLog }) {
+  const form = useExportController(log.entries);
+
+  return (
+    <>
+      <ExportHero />
+      <PageBody>
+        <Tabs label="รูปแบบการส่งออก" tabs={EXPORT_TABS} />
+        <Panel title="ช่วงวันที่" note="เว้นว่าง = ไม่จำกัด">
+          <FieldRow>
+            <TextField type="date" label="จากวันที่" value={form.start} onChange={form.setStart} />
+            <TextField
+              type="date"
+              label="ถึงวันที่"
+              value={form.end}
+              onChange={form.setEnd}
+              error={form.rangeError}
+            />
+          </FieldRow>
+        </Panel>
+
+        {form.rows.length > 0 ? (
+          <Panel title="ตัวอย่างข้อมูล" note={form.countText}>
+            <div className={styles.table}>
+              <table>
+                <thead>
+                  <tr>
+                    {form.headers.map((header) => (
+                      <th key={header} scope="col">
+                        {header}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {form.rows.map((row) => (
+                    <tr key={row[0]}>
+                      {row.map((cell, index) => (
+                        <td key={index}>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className={styles.actions}>
+              <Button variant="secondary" icon="csv" onClick={form.downloadCsv}>
+                ดาวน์โหลด CSV
+              </Button>
+              <Button icon="table_view" onClick={form.downloadExcel}>
+                ดาวน์โหลด Excel (.xlsx)
+              </Button>
+            </div>
+            {form.hasFailed && <Notice tone="error">สร้างไฟล์ไม่สำเร็จ กรุณาลองอีกครั้ง</Notice>}
+          </Panel>
+        ) : (
+          <Panel>
+            {form.hasNoEntries ? (
+              <EmptyState
+                icon="inbox"
+                title="ยังไม่มีบันทึกให้ส่งออก"
+                message="บันทึกงานรายวันก่อน แล้วกลับมาดาวน์โหลดได้ที่นี่"
+              />
+            ) : (
+              <EmptyState
+                icon="search"
+                title="ไม่พบบันทึกในช่วงนี้"
+                message="ลองเลือกช่วงวันที่อื่น"
+              />
+            )}
+          </Panel>
+        )}
+      </PageBody>
+    </>
+  );
+}

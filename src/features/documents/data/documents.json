@@ -1,0 +1,83 @@
+[
+  {
+    "id": "pt01",
+    "code": "CPE-PT-01",
+    "title": "ข้อมูลสถานประกอบการ",
+    "blankFiles": [
+      "CPE-PT-01.pdf",
+      "CPE-PT-01.docx"
+    ]
+  },
+  {
+    "id": "pt02",
+    "code": "CPE-PT-02",
+    "title": "ตารางบันทึกการปฏิบัติงาน",
+    "blankFiles": [
+      "CPE-PT-02.pdf",
+      "CPE-PT-02.docx"
+    ]
+  },
+  {
+    "id": "pt03",
+    "code": "CPE-PT-03",
+    "title": "แบบแจ้งรายละเอียดที่พัก",
+    "blankFiles": [
+      "CPE-PT-03.pdf",
+      "CPE-PT-03.docx"
+    ]
+  },
+  {
+    "id": "pt04",
+    "code": "CPE-PT-04",
+    "title": "แบบแจ้งรายละเอียดงาน",
+    "blankFiles": [
+      "CPE-PT-04.pdf",
+      "CPE-PT-04.docx"
+    ]
+  },
+  {
+    "id": "pt05",
+    "code": "CPE-PT-05",
+    "title": "แบบแจ้งแผนปฏิบัติงาน",
+    "blankFiles": [
+      "CPE-PT-05.pdf",
+      "CPE-PT-05.docx"
+    ]
+  },
+  {
+    "id": "pt06",
+    "code": "CPE-PT-06",
+    "title": "แบบแจ้งโครงร่างรายงานการปฏิบัติงาน",
+    "blankFiles": [
+      "CPE-PT-06.pdf",
+      "CPE-PT-06.doc"
+    ]
+  },
+  {
+    "id": "pt07",
+    "code": "CPE-PT-07",
+    "title": "แบบประเมินผลนิสิตสหกิจศึกษา",
+    "blankFiles": [
+      "CPE-PT-07.pdf",
+      "CPE-PT-07.doc"
+    ]
+  },
+  {
+    "id": "pt08",
+    "code": "CPE-PT-08",
+    "title": "แบบประเมินรายงาน",
+    "blankFiles": [
+      "CPE-PT-08.pdf",
+      "CPE-PT-08.doc"
+    ]
+  },
+  {
+    "id": "pt09",
+    "code": "CPE-PT-09",
+    "title": "แบบแจ้งยืนยันส่งรายงานการปฏิบัติงาน",
+    "blankFiles": [
+      "CPE-PT-09.pdf",
+      "CPE-PT-09.doc"
+    ]
+  }
+]

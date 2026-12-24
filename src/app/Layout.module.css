@@ -84,3 +84,15 @@
     padding: var(--space-1);
   }
 }
+
+@media print {
+  /* Leave page breaks to the browser. */
+  .layout {
+    display: block;
+    min-height: 0;
+  }
+
+  .main {
+    container-type: normal;
+  }
+}

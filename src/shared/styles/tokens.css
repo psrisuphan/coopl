@@ -95,12 +95,6 @@
   --sidebar-width: 18.5rem;
   --footer-height: 2.1rem;
 
-  /* Used by the pages that are being replaced. */
-  --color-control-border: #858fa1;
-  --color-sidebar-hover: #202739;
-  --radius: 0.65rem;
-  --radius-large: 1.25rem;
-
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 

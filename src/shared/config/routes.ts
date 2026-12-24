@@ -9,5 +9,4 @@ export const ROUTES = {
   dailyLog: "/daily-log",
   logExport: "/daily-log/export",
   logReport: "/daily-log/export/report",
-  profile: "/profile",
 };

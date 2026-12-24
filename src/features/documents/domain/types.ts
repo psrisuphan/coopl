@@ -1,7 +1,7 @@
 import type { InkName } from "./inks";
 
 /** Forms this site can fill in. */
-export const FORM_IDS = ["pt01", "pt03"] as const;
+export const FORM_IDS = ["pt01", "pt03", "pt04"] as const;
 
 export type FormId = (typeof FORM_IDS)[number];
 

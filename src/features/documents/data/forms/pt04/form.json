@@ -1,0 +1,624 @@
+{
+  "pages": [
+    {
+      "width": 612.0,
+      "height": 792.0
+    },
+    {
+      "width": 612.0,
+      "height": 792.0
+    }
+  ],
+  "sections": [
+    {
+      "title": "1. ชื่อ ที่อยู่ของสถานประกอบการ",
+      "fields": [
+        {
+          "key": "company_th",
+          "label": "สถานประกอบการ (ภาษาไทย)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 225.7,
+              "x1": 524.4,
+              "baseline": 376.6
+            }
+          ]
+        },
+        {
+          "key": "company_en",
+          "label": "สถานประกอบการ (ภาษาอังกฤษ)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 237.5,
+              "x1": 522.2,
+              "baseline": 394.0
+            }
+          ]
+        },
+        {
+          "key": "addr_no",
+          "label": "เลขที่",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 114.9,
+              "x1": 159.1,
+              "baseline": 411.1
+            }
+          ]
+        },
+        {
+          "key": "addr_road",
+          "label": "ถนน",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 177.9,
+              "x1": 271.3,
+              "baseline": 411.1
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "addr_soi",
+          "label": "ซอย",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 288.9,
+              "x1": 387.1,
+              "baseline": 411.1
+            }
+          ]
+        },
+        {
+          "key": "addr_subdistrict",
+          "label": "ตำบล/แขวง",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 435.2,
+              "x1": 518.7,
+              "baseline": 411.1
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "addr_district",
+          "label": "อำเภอ/เขต",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 138.0,
+              "x1": 241.2,
+              "baseline": 428.4
+            }
+          ]
+        },
+        {
+          "key": "addr_province",
+          "label": "จังหวัด",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 269.5,
+              "x1": 402.1,
+              "baseline": 428.4
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "addr_postcode",
+          "label": "รหัสไปรษณีย์",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 456.5,
+              "x1": 515.5,
+              "baseline": 428.4
+            }
+          ],
+          "maxChars": 5
+        },
+        {
+          "key": "addr_phone",
+          "label": "โทรศัพท์",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 127.9,
+              "x1": 314.6,
+              "baseline": 445.5
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "addr_fax",
+          "label": "โทรสาร",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 345.0,
+              "x1": 517.0,
+              "baseline": 445.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "2. ผู้จัดการทั่วไป / ผู้จัดการโรงงาน",
+      "fields": [
+        {
+          "key": "mgr_name",
+          "label": "ชื่อผู้จัดการสถานประกอบการ",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 210.0,
+              "x1": 522.7,
+              "baseline": 522.8
+            }
+          ]
+        },
+        {
+          "key": "mgr_position",
+          "label": "ตำแหน่ง",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 126.9,
+              "x1": 523.5,
+              "baseline": 540.0
+            }
+          ]
+        },
+        {
+          "key": "mgr_phone",
+          "label": "โทรศัพท์",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 128.7,
+              "x1": 208.2,
+              "baseline": 557.2
+            }
+          ]
+        },
+        {
+          "key": "mgr_fax",
+          "label": "โทรสาร",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 237.3,
+              "x1": 344.8,
+              "baseline": 557.2
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "mgr_email",
+          "label": "E-mail",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 372.8,
+              "x1": 522.3,
+              "baseline": 557.2
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "contact_method",
+          "label": "การติดต่อประสานงานกับมหาวิทยาลัย ขอมอบให้",
+          "kind": "choice",
+          "slots": [],
+          "options": [
+            {
+              "value": "direct",
+              "label": "ติดต่อกับผู้จัดการโดยตรง",
+              "markSlot": {
+                "page": 0,
+                "x0": 96.8,
+                "x1": 109.4,
+                "baseline": 597.6
+              }
+            },
+            {
+              "value": "delegate",
+              "label": "มอบหมายให้บุคคลต่อไปนี้ประสานงานแทน",
+              "markSlot": {
+                "page": 0,
+                "x0": 96.8,
+                "x1": 109.4,
+                "baseline": 614.8
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ผู้ได้รับมอบหมายให้ประสานงานแทน",
+      "fields": [
+        {
+          "key": "coord_name",
+          "label": "ชื่อ-นามสกุล",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 182.4,
+              "x1": 523.0,
+              "baseline": 632.0
+            }
+          ]
+        },
+        {
+          "key": "coord_position",
+          "label": "ตำแหน่ง",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 166.6,
+              "x1": 334.7,
+              "baseline": 649.2
+            }
+          ]
+        },
+        {
+          "key": "coord_department",
+          "label": "แผนก",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 358.1,
+              "x1": 521.5,
+              "baseline": 649.2
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "coord_phone",
+          "label": "โทรศัพท์",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 168.4,
+              "x1": 247.9,
+              "baseline": 666.4
+            }
+          ]
+        },
+        {
+          "key": "coord_fax",
+          "label": "โทรสาร",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 277.0,
+              "x1": 384.5,
+              "baseline": 666.4
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "coord_email",
+          "label": "E-mail",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 412.5,
+              "x1": 524.6,
+              "baseline": 666.4
+            }
+          ],
+          "inline": true
+        }
+      ]
+    },
+    {
+      "title": "3. พนักงานที่ปรึกษา (Job Supervisor)",
+      "fields": [
+        {
+          "key": "sup_name",
+          "label": "ชื่อ-นามสกุล",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 142.6,
+              "x1": 520.5,
+              "baseline": 118.8
+            }
+          ]
+        },
+        {
+          "key": "sup_position",
+          "label": "ตำแหน่ง",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 126.9,
+              "x1": 290.3,
+              "baseline": 136.0
+            }
+          ]
+        },
+        {
+          "key": "sup_department",
+          "label": "แผนก",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 313.8,
+              "x1": 523.8,
+              "baseline": 136.0
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "sup_phone",
+          "label": "โทรศัพท์",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 128.7,
+              "x1": 208.2,
+              "baseline": 153.2
+            }
+          ]
+        },
+        {
+          "key": "sup_fax",
+          "label": "โทรสาร",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 237.3,
+              "x1": 344.8,
+              "baseline": 153.2
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "sup_email",
+          "label": "E-mail",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 372.8,
+              "x1": 522.3,
+              "baseline": 153.2
+            }
+          ],
+          "inline": true
+        }
+      ]
+    },
+    {
+      "title": "4. พนักงานฝ่ายบุคคล (Humen Resource)",
+      "fields": [
+        {
+          "key": "hr_name",
+          "label": "ชื่อ-นามสกุล",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 144.9,
+              "x1": 523.2,
+              "baseline": 228.8
+            }
+          ]
+        },
+        {
+          "key": "hr_position",
+          "label": "ตำแหน่ง",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 128.4,
+              "x1": 305.3,
+              "baseline": 246.0
+            }
+          ]
+        },
+        {
+          "key": "hr_department",
+          "label": "แผนก",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 329.4,
+              "x1": 525.9,
+              "baseline": 246.0
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "hr_phone",
+          "label": "โทรศัพท์",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 130.7,
+              "x1": 214.2,
+              "baseline": 263.2
+            }
+          ]
+        },
+        {
+          "key": "hr_fax",
+          "label": "โทรสาร",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 244.6,
+              "x1": 357.5,
+              "baseline": 263.2
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "hr_email",
+          "label": "E-mail",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 387.5,
+              "x1": 525.1,
+              "baseline": 263.2
+            }
+          ],
+          "inline": true
+        }
+      ]
+    },
+    {
+      "title": "5. งานที่มอบหมายนิสิต",
+      "fields": [
+        {
+          "key": "student_name",
+          "label": "ชื่อนิสิต",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 122.2,
+              "x1": 523.4,
+              "baseline": 349.8
+            }
+          ]
+        },
+        {
+          "key": "job_position",
+          "label": "ตำแหน่งงานที่นิสิตปฏิบัติ (Job Position)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 249.2,
+              "x1": 519.9,
+              "baseline": 367.0
+            }
+          ]
+        },
+        {
+          "key": "job_description",
+          "label": "ลักษณะงานที่นิสิตปฏิบัติ (Job Description & Job Assignment)",
+          "kind": "textarea",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 342.4,
+              "x1": 519.8,
+              "baseline": 390.1
+            },
+            {
+              "page": 1,
+              "x0": 93.8,
+              "x1": 523.0,
+              "baseline": 407.4
+            },
+            {
+              "page": 1,
+              "x0": 93.8,
+              "x1": 523.0,
+              "baseline": 424.5
+            },
+            {
+              "page": 1,
+              "x0": 93.8,
+              "x1": 523.0,
+              "baseline": 441.8
+            },
+            {
+              "page": 1,
+              "x0": 93.8,
+              "x1": 523.0,
+              "baseline": 459.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ท้ายเอกสาร",
+      "fields": [
+        {
+          "key": "signer_position",
+          "label": "ตำแหน่ง (ผู้ให้ข้อมูล)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 387.9,
+              "x1": 499.3,
+              "baseline": 530.5
+            }
+          ]
+        },
+        {
+          "key": "sign_date",
+          "label": "วันที่",
+          "kind": "date",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 370.0,
+              "x1": 500.5,
+              "baseline": 550.2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

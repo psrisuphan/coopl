@@ -1,0 +1,50 @@
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--page-padding);
+}
+
+.sheet {
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  width: 100%;
+  max-width: 71rem;
+  overflow: hidden;
+  border-radius: 2.25rem;
+  background: var(--glass-sheet);
+  box-shadow: var(--shadow-popup);
+}
+
+.content {
+  display: grid;
+  gap: 0.9rem;
+  align-content: center;
+  min-height: 40rem;
+  padding: 2.1rem clamp(1.1rem, 4.5vw, 4.2rem);
+  background: radial-gradient(
+    22rem 18rem at 100% 0%,
+    color-mix(in srgb, var(--color-accent) 17%, transparent),
+    transparent 65%
+  );
+}
+
+.content h1 {
+  font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+}
+
+@media (max-width: 56rem) {
+  .sheet {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 38rem;
+    border-radius: 1.5rem;
+  }
+
+  .content {
+    min-height: 0;
+  }
+
+  .art {
+    display: none;
+  }
+}

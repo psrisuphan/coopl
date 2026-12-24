@@ -1,0 +1,53 @@
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form h3 {
+  font-size: 0.95rem;
+}
+
+.period,
+.details {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.period {
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--color-accent-line);
+  border-radius: 1.25rem;
+  background: var(--color-accent-wash);
+}
+
+.policy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+  font-size: 0.82rem;
+}
+
+.policy label {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  min-height: 2rem;
+  cursor: pointer;
+}
+
+.policy input {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.policy button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}

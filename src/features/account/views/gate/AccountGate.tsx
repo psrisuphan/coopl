@@ -1,0 +1,38 @@
+import type { ReactNode } from "react";
+import { Navigate } from "react-router";
+import { Button } from "@/shared/components/Button/Button";
+import { Loading } from "@/shared/components/Loading/Loading";
+import { Notice } from "@/shared/components/Notice/Notice";
+import { PageBody } from "@/shared/components/PageBody/PageBody";
+import { ROUTES } from "@/shared/config/routes";
+import { useAccount } from "../../controllers/accountContext";
+import type { SignedInAccount } from "../../models/Account";
+
+interface AccountGateProps {
+  children: (account: SignedInAccount) => ReactNode;
+}
+
+/** Shows its content only to someone who is signed in. */
+export function AccountGate({ children }: AccountGateProps) {
+  const account = useAccount();
+
+  switch (account.status) {
+    case "signed-in":
+      return children(account);
+    case "loading":
+      return <Loading label="กำลังโหลดบัญชี…" />;
+    case "failed":
+      return (
+        <PageBody>
+          <Notice tone="error">
+            โหลดบัญชีไม่สำเร็จ หน้าเอกสารยังใช้งานได้ตามปกติ
+            <Button variant="quiet" onClick={account.retry}>
+              ลองอีกครั้ง
+            </Button>
+          </Notice>
+        </PageBody>
+      );
+    default:
+      return <Navigate to={ROUTES.login} replace />;
+  }
+}

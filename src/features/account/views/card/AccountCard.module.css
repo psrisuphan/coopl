@@ -1,0 +1,77 @@
+.card {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.6rem 0.5rem;
+  border: 1px solid var(--color-sidebar-line);
+  border-radius: 1.25rem;
+  background: var(--color-sidebar-raised);
+  font-size: var(--text-small);
+  text-align: center;
+}
+
+.profile,
+.action,
+.signOut {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.35rem;
+  padding: 0.3rem 0.5rem;
+  border: 0;
+  border-radius: 0.8rem;
+  background: none;
+  color: var(--color-sidebar-text);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.profile:hover,
+.action:hover,
+.signOut:hover {
+  background: rgb(255 255 255 / 8%);
+}
+
+.name {
+  flex: 1;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name small {
+  display: block;
+  overflow: hidden;
+  color: var(--color-sidebar-text-muted);
+  font-size: 0.74rem;
+  font-weight: 400;
+  text-overflow: ellipsis;
+}
+
+.profile > :last-child {
+  color: var(--color-sidebar-text-muted);
+  transition: transform 300ms ease;
+}
+
+.profile:hover > :last-child {
+  transform: rotate(60deg);
+}
+
+.signOut {
+  color: var(--color-sidebar-danger);
+}
+
+@media (max-width: 56rem) {
+  .card {
+    grid-auto-flow: column;
+    grid-auto-columns: auto;
+    align-items: center;
+    padding: 0.3rem;
+  }
+
+  .profile {
+    min-width: 0;
+  }
+}

@@ -15,6 +15,14 @@
   --color-control-border: #858fa1;
   --color-danger: #b42318;
 
+  /* One pair per status of a day; the Excel export reads these too. */
+  --color-working-soft: #e6f0fb;
+  --color-working-text: #214268;
+  --color-leave-soft: #fdf1d6;
+  --color-leave-text: #715010;
+  --color-public_holiday-soft: #fbe6e2;
+  --color-public_holiday-text: #72382f;
+
   --color-sidebar: #0f172a;
   --color-sidebar-text: #bcbec3;
   --color-sidebar-hover: #202739;
@@ -43,6 +51,22 @@
 /* Documents are green and everything else is blue, as in the original app. */
 [data-tone="green"] {
   --color-accent: var(--color-green);
+}
+
+[data-status="working"] {
+  --status-soft: var(--color-working-soft);
+  --status-text: var(--color-working-text);
+}
+
+[data-status="leave"] {
+  --status-soft: var(--color-leave-soft);
+  --status-text: var(--color-leave-text);
+}
+
+[data-status="public_holiday"],
+[data-status="holiday"] {
+  --status-soft: var(--color-public_holiday-soft);
+  --status-text: var(--color-public_holiday-text);
 }
 
 /* Shades follow the accent of the nearest tone. */

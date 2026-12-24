@@ -1,0 +1,349 @@
+{
+  "period": {
+    "start": "2026-11-02",
+    "end": "2027-03-05"
+  },
+  "entries": [
+    {
+      "day": "2026-10-30",
+      "status": "working",
+      "note": "ก่อนเริ่มฝึกงาน"
+    },
+    {
+      "day": "2026-11-02",
+      "status": "working",
+      "note": "ปฐมนิเทศ, รับอุปกรณ์"
+    },
+    {
+      "day": "2026-11-03",
+      "status": "working",
+      "note": "อ่าน \"คู่มือ\"\nตั้งค่าเครื่อง"
+    },
+    {
+      "day": "2026-11-07",
+      "status": "working",
+      "note": "=1+1"
+    },
+    {
+      "day": "2026-11-09",
+      "status": "leave",
+      "note": ""
+    },
+    {
+      "day": "2026-12-07",
+      "status": "public_holiday",
+      "note": "วันหยุดชดเชย"
+    },
+    {
+      "day": "2026-12-25",
+      "status": "working",
+      "note": "ป้าปิ่น น้ำใจ"
+    },
+    {
+      "day": "2027-01-02",
+      "status": "working",
+      "note": "ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ "
+    }
+  ],
+  "progress": [
+    {
+      "today": "2026-10-01",
+      "phase": "before",
+      "week": 1,
+      "totalWeeks": 18,
+      "recordedDays": 7,
+      "elapsedWorkdays": 0,
+      "totalWorkdays": 84,
+      "elapsedPercent": 0
+    },
+    {
+      "today": "2026-11-02",
+      "phase": "active",
+      "week": 1,
+      "totalWeeks": 18,
+      "recordedDays": 7,
+      "elapsedWorkdays": 1,
+      "totalWorkdays": 84,
+      "elapsedPercent": 1
+    },
+    {
+      "today": "2026-11-11",
+      "phase": "active",
+      "week": 2,
+      "totalWeeks": 18,
+      "recordedDays": 7,
+      "elapsedWorkdays": 8,
+      "totalWorkdays": 84,
+      "elapsedPercent": 8
+    },
+    {
+      "today": "2026-11-20",
+      "phase": "active",
+      "week": 3,
+      "totalWeeks": 18,
+      "recordedDays": 7,
+      "elapsedWorkdays": 15,
+      "totalWorkdays": 84,
+      "elapsedPercent": 15
+    },
+    {
+      "today": "2026-11-29",
+      "phase": "active",
+      "week": 5,
+      "totalWeeks": 18,
+      "recordedDays": 7,
+      "elapsedWorkdays": 20,
+      "totalWorkdays": 84,
+      "elapsedPercent": 23
+    },
+    {
+      "today": "2026-12-08",
+      "phase": "active",
+      "week": 6,
+      "totalWeeks": 18,
+      "recordedDays": 7,
+      "elapsedWorkdays": 26,
+      "totalWorkdays": 84,
+      "elapsedPercent": 30
+    },
+    {
+      "today": "2026-12-17",
+      "phase": "active",
+      "week": 7,
+      "totalWeeks": 18,
+      "recordedDays": 7,
+      "elapsedWorkdays": 31,
+      "totalWorkdays": 84,
+      "elapsedPercent": 37
+    },
+    {
+      "today": "2026-12-26",
+      "phase": "active",
+      "week": 8,
+      "totalWeeks": 18,
+      "recordedDays": 7,
+      "elapsedWorkdays": 37,
+      "totalWorkdays": 84,
+      "elapsedPercent": 44
+    },
+    {
+      "today": "2027-01-04",
+      "phase": "active",
+      "week": 10,
+      "totalWeeks": 18,
+      "recordedDays": 7,
+      "elapsedWorkdays": 41,
+      "totalWorkdays": 84,
+      "elapsedPercent": 52
+    },
+    {
+      "today": "2027-01-13",
+      "phase": "active",
+      "week": 11,
+      "totalWeeks": 18,
+      "recordedDays": 7,
+      "elapsedWorkdays": 48,
+      "totalWorkdays": 84,
+      "elapsedPercent": 59
+    },
+    {
+      "today": "2027-01-22",
+      "phase": "active",
+      "week": 12,
+      "totalWeeks": 18,
+      "recordedDays": 7,
+      "elapsedWorkdays": 55,
+      "totalWorkdays": 84,
+      "elapsedPercent": 66
+    },
+    {
+      "today": "2027-01-31",
+      "phase": "active",
+      "week": 14,
+      "totalWeeks": 18,
+      "recordedDays": 7,
+      "elapsedWorkdays": 60,
+      "totalWorkdays": 84,
+      "elapsedPercent": 73
+    },
+    {
+      "today": "2027-02-09",
+      "phase": "active",
+      "week": 15,
+      "totalWeeks": 18,
+      "recordedDays": 7,
+      "elapsedWorkdays": 67,
+      "totalWorkdays": 84,
+      "elapsedPercent": 81
+    },
+    {
+      "today": "2027-02-18",
+      "phase": "active",
+      "week": 16,
+      "totalWeeks": 18,
+      "recordedDays": 7,
+      "elapsedWorkdays": 74,
+      "totalWorkdays": 84,
+      "elapsedPercent": 88
+    },
+    {
+      "today": "2027-02-27",
+      "phase": "active",
+      "week": 17,
+      "totalWeeks": 18,
+      "recordedDays": 7,
+      "elapsedWorkdays": 79,
+      "totalWorkdays": 84,
+      "elapsedPercent": 95
+    },
+    {
+      "today": "2027-03-05",
+      "phase": "active",
+      "week": 18,
+      "totalWeeks": 18,
+      "recordedDays": 7,
+      "elapsedWorkdays": 84,
+      "totalWorkdays": 84,
+      "elapsedPercent": 100
+    },
+    {
+      "today": "2027-04-01",
+      "phase": "after",
+      "week": 18,
+      "totalWeeks": 18,
+      "recordedDays": 7,
+      "elapsedWorkdays": 84,
+      "totalWorkdays": 84,
+      "elapsedPercent": 100
+    }
+  ],
+  "summaries": [
+    {
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "recorded": 4,
+      "total": 22
+    },
+    {
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "recorded": 2,
+      "total": 20
+    },
+    {
+      "start": "2027-01-01",
+      "end": "2027-01-31",
+      "recorded": 1,
+      "total": 21
+    },
+    {
+      "start": "2026-11-01",
+      "end": "2026-11-07",
+      "recorded": 3,
+      "total": 6
+    },
+    {
+      "start": "2026-11-08",
+      "end": "2026-11-14",
+      "recorded": 1,
+      "total": 5
+    },
+    {
+      "start": "2026-11-15",
+      "end": "2026-11-21",
+      "recorded": 0,
+      "total": 5
+    },
+    {
+      "start": "2026-11-22",
+      "end": "2026-11-28",
+      "recorded": 0,
+      "total": 5
+    },
+    {
+      "start": "2026-11-29",
+      "end": "2026-12-05",
+      "recorded": 0,
+      "total": 5
+    },
+    {
+      "start": "2026-12-06",
+      "end": "2026-12-12",
+      "recorded": 1,
+      "total": 4
+    },
+    {
+      "start": "2026-12-13",
+      "end": "2026-12-19",
+      "recorded": 0,
+      "total": 4
+    },
+    {
+      "start": "2026-12-20",
+      "end": "2026-12-26",
+      "recorded": 1,
+      "total": 5
+    },
+    {
+      "start": "2026-12-27",
+      "end": "2027-01-02",
+      "recorded": 1,
+      "total": 4
+    },
+    {
+      "start": "2027-01-03",
+      "end": "2027-01-09",
+      "recorded": 0,
+      "total": 5
+    },
+    {
+      "start": "2027-01-10",
+      "end": "2027-01-16",
+      "recorded": 0,
+      "total": 5
+    },
+    {
+      "start": "2027-01-17",
+      "end": "2027-01-23",
+      "recorded": 0,
+      "total": 5
+    },
+    {
+      "start": "2027-01-24",
+      "end": "2027-01-30",
+      "recorded": 0,
+      "total": 5
+    },
+    {
+      "start": "2027-01-31",
+      "end": "2027-02-06",
+      "recorded": 0,
+      "total": 5
+    },
+    {
+      "start": "2027-02-07",
+      "end": "2027-02-13",
+      "recorded": 0,
+      "total": 5
+    },
+    {
+      "start": "2027-02-14",
+      "end": "2027-02-20",
+      "recorded": 0,
+      "total": 5
+    },
+    {
+      "start": "2027-02-21",
+      "end": "2027-02-27",
+      "recorded": 0,
+      "total": 4
+    },
+    {
+      "start": "2027-02-28",
+      "end": "2027-03-06",
+      "recorded": 0,
+      "total": 5
+    }
+  ],
+  "csv": "﻿วันที่ (ค.ศ.),วันที่ (ไทย),วัน,สถานะ,โน้ต\r\n2026-10-30,30 ตุลาคม 2569,วันศุกร์,ทำงาน,ก่อนเริ่มฝึกงาน\r\n2026-11-02,2 พฤศจิกายน 2569,วันจันทร์,ทำงาน,\"ปฐมนิเทศ, รับอุปกรณ์\"\r\n2026-11-03,3 พฤศจิกายน 2569,วันอังคาร,ทำงาน,\"อ่าน \"\"คู่มือ\"\"\nตั้งค่าเครื่อง\"\r\n2026-11-07,7 พฤศจิกายน 2569,วันเสาร์,ทำงาน,=1+1\r\n2026-11-09,9 พฤศจิกายน 2569,วันจันทร์,ลา,\r\n2026-12-07,7 ธันวาคม 2569,วันจันทร์,วันหยุดราชการ,วันหยุดชดเชย\r\n2026-12-25,25 ธันวาคม 2569,วันศุกร์,ทำงาน,ป้าปิ่น น้ำใจ\r\n2027-01-02,2 มกราคม 2570,วันเสาร์,ทำงาน,ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ ทำงานวันเสาร์ \r\n"
+}

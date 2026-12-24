@@ -1,0 +1,44 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-5);
+}
+
+.form,
+.preview {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+/* Side by side: the heading, a whole page and the download controls fit in the window. */
+.preview {
+  --space-around-page: 15rem;
+  --page-width: auto;
+  --page-height: calc(100vh - var(--space-around-page));
+  position: sticky;
+  top: var(--space-3);
+  align-self: start;
+}
+
+/* Stacked: the page uses the full width instead. */
+@container (max-width: 50rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .preview {
+    --page-width: 100%;
+    --page-height: auto;
+    position: static;
+  }
+}

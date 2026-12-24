@@ -1,8 +1,8 @@
+import { formatThaiDate } from "@/shared/lib/thaiDate";
 import { isInkName, type InkName } from "./inks";
 import { placeMark, placeText } from "./placement";
 import { layoutScoreTotals } from "./scoreTotals";
 import { isPrintable, normalizeText, splitIntoLines } from "./textFitting";
-import { formatThaiDate } from "./thaiDate";
 import type {
   Area,
   DocumentForm,

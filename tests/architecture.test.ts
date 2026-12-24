@@ -1,0 +1,37 @@
+import { globSync, readFileSync } from "node:fs";
+import { expect, it } from "vitest";
+
+/** Which layers each layer of a feature may import. See docs/ARCHITECTURE.md. */
+const ALLOWED_IMPORTS: Record<string, string[]> = {
+  domain: ["domain", "data"],
+  repositories: ["repositories", "domain", "data"],
+  services: ["services", "repositories", "domain"],
+  controllers: ["controllers", "services", "repositories", "domain"],
+  ui: ["ui", "controllers", "domain"],
+};
+
+const files = globSync("src/features/*/*/**/*.{ts,tsx}");
+
+function importedLayers(file: string): string[] {
+  const source = readFileSync(file, "utf8");
+  const layers = Object.keys(ALLOWED_IMPORTS).concat("data").join("|");
+  const importPath = new RegExp(`(?:from |import\\()"(?:\\.\\./|@/features/\\w+/)(${layers})/`, "g");
+  return [...source.matchAll(importPath)].map((match) => match[1]!);
+}
+
+it("finds the feature files", () => {
+  expect(files.length).toBeGreaterThan(0);
+});
+
+it.each(files)("%s only imports the layers below it", (file) => {
+  const layer = file.split("/")[3]!;
+  for (const imported of importedLayers(file)) {
+    expect(ALLOWED_IMPORTS[layer]).toContain(imported);
+  }
+});
+
+it.each(files)("%s does not import another feature", (file) => {
+  const feature = file.split("/")[2]!;
+  const imported = readFileSync(file, "utf8").matchAll(/"@\/features\/(\w+)\//g);
+  for (const [, otherFeature] of imported) expect(otherFeature).toBe(feature);
+});

@@ -1,0 +1,43 @@
+import type { Profile, ProfileDetails } from "./Profile";
+
+/** This build has no database, so there is nothing to sign in to. */
+interface UnavailableAccount {
+  status: "unavailable";
+}
+
+interface LoadingAccount {
+  status: "loading";
+}
+
+interface SignedOutAccount {
+  status: "signed-out";
+  /** The user just came back from a sign-in that broke. */
+  signInFailed: boolean;
+}
+
+/** Signed in, but the profile could not be loaded. */
+interface FailedAccount {
+  status: "failed";
+  retry: () => void;
+}
+
+interface SignedInState {
+  status: "signed-in";
+  profile: Profile;
+  saveProfile: (details: ProfileDetails) => Promise<void>;
+}
+
+export type AccountState =
+  | UnavailableAccount
+  | LoadingAccount
+  | SignedOutAccount
+  | FailedAccount
+  | SignedInState;
+
+interface AccountActions {
+  signIn: () => Promise<void>;
+  signOut: () => Promise<void>;
+}
+
+export type Account = AccountState & AccountActions;
+export type SignedInAccount = SignedInState & AccountActions;

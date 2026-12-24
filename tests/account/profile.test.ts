@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
+import type { Profile } from "@/features/account/models/Profile";
 import {
   displayName,
   findProfileProblem,
   tidyDetails,
-  type Profile,
-} from "@/features/account/domain/profile";
+} from "@/features/account/rules/profileRules";
 
 const profile: Profile = {
   id: "1",
@@ -31,8 +31,8 @@ describe("internship period", () => {
 
 describe("display name", () => {
   it.each([
-    [{}, "สมชาย ใจดี"],
-    [{ lastName: "" }, "สมชาย"],
+    [{}, "นาย สมชาย ใจดี"],
+    [{ prefix: "", lastName: "" }, "สมชาย"],
     [{ firstName: "", lastName: "" }, "Somchai"],
     [{ firstName: "", lastName: "", googleName: "" }, "somchai@example.com"],
   ])("with %j is %j", (changes, expected) => {

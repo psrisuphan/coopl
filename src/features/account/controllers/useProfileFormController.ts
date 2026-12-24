@@ -1,0 +1,58 @@
+import { useState } from "react";
+import { createProfileFormHandlers, type SaveStatus } from "../handlers/profileFormHandlers";
+import type { SignedInAccount } from "../models/Account";
+import type { ProfileDetails } from "../models/Profile";
+import {
+  findProfileProblem,
+  hasChanges,
+  isProfileComplete,
+  MAX_LENGTHS,
+} from "../rules/profileRules";
+
+/** State and actions of the profile form. */
+export function useProfileFormController(
+  { profile, saveProfile }: SignedInAccount,
+  onSaved: () => void,
+) {
+  const [details, setDetails] = useState<ProfileDetails>(profile);
+  const [status, setStatus] = useState<SaveStatus>("idle");
+  // Agreeing to the privacy notice is part of setting up, not of later edits.
+  const isFirstTime = !isProfileComplete(profile);
+  const [hasAgreed, setHasAgreed] = useState(!isFirstTime);
+  const [isReadingPolicy, setIsReadingPolicy] = useState(false);
+
+  const problem = findProfileProblem(details);
+  const isSaving = status === "saving";
+  const { change, save } = createProfileFormHandlers({
+    details,
+    updateDetails: setDetails,
+    setStatus,
+    saveProfile,
+    onSaved,
+  });
+
+  return {
+    /** Props of the control for one part of the profile. */
+    field: (key: keyof ProfileDetails) => ({
+      value: details[key],
+      onChange: (value: string) => change(key, value),
+    }),
+    maxLengths: MAX_LENGTHS,
+    periodError:
+      problem === "end-before-start" ? "วันที่สิ้นสุดฝึกงานต้องไม่ก่อนวันที่เริ่มฝึกงาน" : undefined,
+    isFirstTime,
+    hasAgreed,
+    setHasAgreed,
+    isReadingPolicy,
+    openPolicy: () => setIsReadingPolicy(true),
+    closePolicy: () => setIsReadingPolicy(false),
+    acceptPolicy() {
+      setHasAgreed(true);
+      setIsReadingPolicy(false);
+    },
+    canSave: !problem && hasAgreed && !isSaving && (isFirstTime || hasChanges(profile, details)),
+    save,
+    hasFailed: status === "failed",
+    submitLabel: isSaving ? "กำลังบันทึก…" : isFirstTime ? "เริ่มใช้งาน" : "บันทึกข้อมูล",
+  };
+}

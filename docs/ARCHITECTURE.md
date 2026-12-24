@@ -22,7 +22,7 @@ import ได้เฉพาะ layer ที่อยู่ต่ำกว่า
 | โฟลเดอร์ | เก็บอะไร |
 |---|---|
 | `src/app/` | router, layout และหน้าไม่พบ เป็นที่เดียวที่รู้จักทุก feature |
-| `src/features/` | `documents`, `account`, `portal` ห้าม import ข้าม feature ถ้าต้องใช้ข้อมูลร่วมกันให้ `src/app/` ส่งต่อ เช่น `DocumentRoute` ส่งชื่อนิสิตจากโปรไฟล์ไปให้ฟอร์ม |
+| `src/features/` | `documents`, `dailyLog`, `account`, `portal` ห้าม import ข้าม feature ถ้าต้องใช้ข้อมูลร่วมกันให้ `src/app/` ส่งต่อ เช่น `DocumentRoute` ส่งชื่อนิสิตจากโปรไฟล์ไปให้ฟอร์ม |
 | `src/shared/` | ของที่ใช้ร่วมกัน (`config`, `styles`, `ui`, `lib`, `assets`) |
 
 ## กฎอยู่ที่เดียว
@@ -39,7 +39,9 @@ import ได้เฉพาะ layer ที่อยู่ต่ำกว่า
 | กฎของโปรไฟล์ | `account/domain/profile.ts` |
 | คอลัมน์ในฐานข้อมูล | `account/repositories/profileRepository.ts` |
 | ใครเห็นหรือแก้ข้อมูลอะไรได้ | `migrations/005_supabase_auth.sql` ใน repo `coopL-daily` ไม่ใช่โค้ดในเว็บ |
-| ลิงก์ไปแอปเดิม | `shared/config/legacyApp.ts` (ลบหลัง cutover) |
+| วันที่และเดือน (ข้อความ `YYYY-MM-DD` ไม่ใช้ `Date`) | `shared/lib/days.ts`, `shared/lib/thaiDate.ts` |
+| วันทำงาน, วันหยุด, จำนวนวันที่บันทึก | `dailyLog/domain/workdays.ts` |
+| ความคืบหน้าการฝึกงาน | `dailyLog/domain/internship.ts` |
 | พิกัดช่องของฟอร์ม | `data/forms/<id>/form.json` |
 | สีและระยะของหน้าเว็บ | `shared/styles/tokens.css` |
 
@@ -62,6 +64,10 @@ import ได้เฉพาะ layer ที่อยู่ต่ำกว่า
 
 1. เพิ่มฟอร์มใน `FORM_IDS` และ `form_rules()` ของ `scripts/export_web_data.py` ใน repo `coopL-daily` แล้วรันสคริปต์
 2. เพิ่มชื่อใน `FORM_IDS` ของ `domain/types.ts` หน้าเว็บ, ลิงก์ และ golden test จะรวมฟอร์มนั้นให้เอง
+
+## วันหยุดราชการ
+
+`dailyLog/data/holidays.json` มาจากสคริปต์ export (Python `holidays`) มีถึงปี 2031 test จะล้มเมื่อไม่มีข้อมูลของปีถัดไป ให้เพิ่มปีใน `HOLIDAY_YEARS` แล้วรันสคริปต์ใหม่ ควรรันซ้ำเมื่อรัฐบาลประกาศวันหยุดเพิ่มด้วย
 
 ## แนวทาง
 

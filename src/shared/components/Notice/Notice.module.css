@@ -1,0 +1,23 @@
+.notice {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.7rem 0.95rem;
+  border-radius: var(--radius-control);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-hover);
+  font-size: var(--text-small);
+}
+
+.notice > :first-child {
+  margin-top: 0.1rem;
+}
+
+.notice[data-kind="warning"] {
+  background: var(--color-leave-soft);
+  color: var(--color-leave-text);
+}
+
+.notice[data-kind="error"] {
+  background: var(--color-public_holiday-soft);
+  color: var(--color-public_holiday-text);
+}

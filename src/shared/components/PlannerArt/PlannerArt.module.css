@@ -1,0 +1,203 @@
+/* Sizes are in em, so one font size scales the whole drawing. */
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  overflow: hidden;
+  background: radial-gradient(
+    120% 100% at 78% 8%,
+    var(--color-forest-light),
+    var(--color-forest) 48%,
+    var(--color-forest-dark)
+  );
+  color: var(--color-text);
+  isolation: isolate;
+}
+
+.art[data-size="small"] {
+  min-height: 18rem;
+  border-radius: var(--radius-card);
+  box-shadow: 0 22px 48px -30px rgb(15 23 42 / 65%);
+  font-size: 0.56rem;
+}
+
+.ring {
+  position: absolute;
+  top: -9em;
+  right: -10em;
+  width: 30em;
+  height: 30em;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 50%;
+}
+
+.sun {
+  position: absolute;
+  bottom: -6em;
+  left: -6em;
+  width: 17em;
+  height: 17em;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--color-yellow), var(--color-orange));
+  animation: float 10s ease-in-out infinite;
+}
+
+.art[data-size="small"] .sun {
+  background: var(--color-orange);
+}
+
+.plant {
+  position: absolute;
+  right: -3em;
+  bottom: -2.4em;
+  width: 14em;
+  height: 20em;
+  rotate: -5deg;
+  transform-origin: 55% 92%;
+  animation: sway 8.5s ease-in-out infinite;
+}
+
+.sheet {
+  position: absolute;
+  width: 20em;
+  height: 24em;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 1.6em;
+  background: rgb(255 255 255 / 10%);
+  rotate: 6.5deg;
+}
+
+.calendar {
+  position: relative;
+  width: 21em;
+  padding: 1.3em 1.35em 1.5em;
+  border-radius: 1.45em;
+  background: var(--color-paper);
+  box-shadow: 0 30px 65px -25px rgb(0 0 0 / 58%);
+  rotate: -3.8deg;
+  animation: float 7.5s ease-in-out infinite;
+}
+
+.header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  margin-bottom: 0.8em;
+}
+
+.header strong {
+  display: block;
+  font-size: 1.4em;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.header small {
+  color: var(--color-text-faint);
+  font-size: 0.8em;
+  letter-spacing: 0.14em;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 2.1em;
+  height: 2.1em;
+  border-radius: 0.65em;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-hover);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.22em;
+}
+
+.weekday,
+.day {
+  display: grid;
+  place-items: center;
+}
+
+.weekday {
+  color: var(--color-text-faint);
+  font-size: 0.64em;
+}
+
+.day {
+  aspect-ratio: 1;
+  border-radius: 0.6em;
+  font-size: 0.76em;
+  font-weight: 550;
+}
+
+.day[data-look="outside"] {
+  opacity: 0.28;
+}
+
+.day[data-look="weekend"] {
+  color: var(--color-text-faint);
+}
+
+.day[data-look="past"] {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-hover);
+  animation: fill 0.4s ease-out backwards;
+}
+
+.day[data-look="today"] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 700;
+  animation: fill 0.4s ease-out backwards;
+}
+
+.check {
+  position: absolute;
+  top: 13%;
+  right: 11%;
+  display: grid;
+  place-items: center;
+  width: 3.3em;
+  height: 3.3em;
+  border: 0.3em solid var(--color-accent-line);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 80%);
+  color: var(--color-accent);
+  animation: float 4.8s ease-in-out infinite;
+}
+
+.note {
+  position: absolute;
+  top: 15%;
+  left: 8%;
+  padding: 0.45em 0.8em;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 80%);
+  color: var(--color-text-soft);
+  font-size: 0.85em;
+  font-weight: 600;
+  rotate: -6deg;
+  animation: float 6.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-0.5em);
+  }
+}
+
+@keyframes sway {
+  50% {
+    transform: rotate(2.7deg);
+  }
+}
+
+@keyframes fill {
+  from {
+    background: transparent;
+    color: inherit;
+  }
+}

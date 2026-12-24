@@ -1,0 +1,31 @@
+.loading {
+  display: grid;
+  gap: var(--space-3);
+  max-width: calc(var(--content-width) + 2 * var(--page-padding));
+  margin: 0 auto;
+  padding: 2.1rem var(--page-padding);
+}
+
+.label {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.block {
+  height: 9rem;
+  border-radius: var(--radius-panel);
+  background: linear-gradient(90deg, var(--color-line) 30%, var(--color-surface) 50%, var(--color-line) 70%)
+    0 0 / 250% 100%;
+  opacity: 0.6;
+  animation: shimmer 1.3s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 125% 0;
+  }
+
+  to {
+    background-position: -25% 0;
+  }
+}

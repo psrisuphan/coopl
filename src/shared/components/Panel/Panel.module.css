@@ -1,0 +1,39 @@
+.panel {
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--radius-panel);
+  background: var(--glass-panel);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(10px) saturate(175%);
+}
+
+.header {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.header h2 {
+  font-size: 0.98rem;
+}
+
+.header span {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 48rem) {
+  .panel {
+    padding: 0.8rem;
+  }
+}
+
+@media print {
+  .panel {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+}

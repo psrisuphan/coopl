@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 import styles from "./Button.module.css";
 
 interface ButtonProps extends ComponentProps<"button"> {
-  variant?: "primary" | "outlined" | "quiet";
+  variant?: "primary" | "danger" | "outlined" | "quiet";
 }
 
 export function Button({ variant = "primary", type = "button", ...props }: ButtonProps) {

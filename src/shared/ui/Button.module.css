@@ -12,9 +12,14 @@
   cursor: default;
 }
 
-.primary {
+.primary,
+.danger {
   background: var(--color-accent);
   color: var(--color-on-accent);
+}
+
+.danger {
+  background: var(--color-danger);
 }
 
 .primary:hover:enabled {

@@ -3,7 +3,6 @@ import { layoutForm } from "@/features/documents/domain/formLayout";
 import { textWidth } from "@/features/documents/domain/textFitting";
 import {
   FORM_IDS,
-  type FormId,
   type FormValues,
   type PlacedText,
   type Slot,
@@ -30,11 +29,11 @@ const goldenFiles = import.meta.glob<GoldenCase[]>("../golden/*.json", {
   import: "default",
 });
 
-function goldenCases(id: FormId): GoldenCase[] {
+/** Forms that existed in the original app, with their cases. */
+const goldenForms = FORM_IDS.flatMap((id) => {
   const cases = goldenFiles[`../golden/${id}.json`];
-  if (!cases) throw new Error(`No golden file for ${id}`);
-  return cases;
-}
+  return cases ? [{ id, cases }] : [];
+});
 
 /** Where the original app starts writing: 2 pt in, or centred in the slot. */
 function expectedX({ text, fontSize, centred, slot }: Placement): number {
@@ -53,9 +52,16 @@ function describeTexts(texts: ComparedText[]): string[] {
     .sort();
 }
 
-/** The golden files are what the original Python app produces. */
-describe.each(FORM_IDS)("%s matches the original app", (id) => {
-  it.each(goldenCases(id))("$name", ({ values, placements, overflow }) => {
+it("finds the golden files", () => {
+  expect(goldenForms.length).toBeGreaterThan(0);
+});
+
+/**
+ * The golden files are what the original Python app produced. That app is
+ * retired, so edit them by hand when a form changes on purpose.
+ */
+describe.each(goldenForms)("$id matches the original app", ({ id, cases }) => {
+  it.each(cases)("$name", ({ values, placements, overflow }) => {
     const { texts, problems } = layoutForm(getForm(id), values);
 
     const expected = placements.map((placement) => ({

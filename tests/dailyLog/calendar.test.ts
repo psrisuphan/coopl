@@ -57,7 +57,7 @@ describe("holidays", () => {
     expect(holidayName("2027-01-09")).toBeUndefined();
   });
 
-  it("still covers next year (if not, run the export script again)", () => {
+  it("still covers next year (if not, run scripts/update_holidays.py)", () => {
     const nextYear = Number(today().slice(0, 4)) + 1;
 
     expect(Object.keys(holidays).some((day) => day.startsWith(`${nextYear}-`))).toBe(true);

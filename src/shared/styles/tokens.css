@@ -1,0 +1,54 @@
+/* Every colour, size and shared measure lives here. Components only use these. */
+:root {
+  --color-blue: #1d4ed8;
+  --color-green: #2b8a62;
+
+  --color-accent: var(--color-blue);
+  --color-on-accent: #ffffff;
+
+  --color-background: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-text: #0f172a;
+  --color-text-soft: #334155;
+  --color-text-muted: #64748b;
+  --color-line: #e2e8f0;
+  --color-control-border: #858fa1;
+  --color-danger: #b42318;
+
+  --color-sidebar: #0f172a;
+  --color-sidebar-text: #bcbec3;
+  --color-sidebar-hover: #202739;
+
+  --font-interface: system-ui, sans-serif;
+  --font-form: "TH Sarabun New", sans-serif;
+
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-section: 1.125rem;
+  --text-title: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+
+  --space-1: 0.375rem;
+  --space-2: 0.75rem;
+  --space-3: 1.25rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+
+  --radius: 0.65rem;
+  --radius-large: 1.25rem;
+  --control-height: 2.75rem;
+  --content-width: 75rem;
+  --sidebar-width: 15rem;
+}
+
+/* Documents are green and everything else is blue, as in the original app. */
+[data-tone="green"] {
+  --color-accent: var(--color-green);
+}
+
+/* Shades follow the accent of the nearest tone. */
+:root,
+[data-tone] {
+  --color-accent-hover: color-mix(in srgb, var(--color-accent), black 14%);
+  --color-accent-soft: color-mix(in srgb, var(--color-accent), white 90%);
+  --color-accent-line: color-mix(in srgb, var(--color-accent), white 72%);
+}

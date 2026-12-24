@@ -6,6 +6,4 @@ const LEGACY_APP_URL = "https://coopl-daily.streamlit.app";
 
 export const LEGACY_LINKS = {
   dailyLog: `${LEGACY_APP_URL}/log`,
-  /** @param code for example "CPE-PT-03" */
-  document: (code: string) => `${LEGACY_APP_URL}/doc-${code.toLowerCase()}`,
 };

@@ -3,13 +3,14 @@ import {
   listBlankDocuments,
   listFillableDocuments,
 } from "@/features/documents/controllers/documentLists";
+import { FORM_IDS } from "@/features/documents/domain/types";
 
 function linkOf(id: string) {
   return listFillableDocuments().find((document) => document.id === id)?.to;
 }
 
-it("opens a supported form here and the daily log in the original app", () => {
-  expect(linkOf("pt01")).toBe("/documents/pt01");
+it("opens every form here, and the daily log in the original app", () => {
+  for (const id of FORM_IDS) expect(linkOf(id)).toBe(`/documents/${id}`);
   expect(linkOf("pt02")).toBe("https://coopl-daily.streamlit.app/log");
 });
 

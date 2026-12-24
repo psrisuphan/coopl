@@ -4,21 +4,17 @@ import { blankFileName, blankPdf, fileExtension } from "../domain/fileName";
 import { isFormId, type DocumentInfo } from "../domain/types";
 import { getBlankFileUrl, listDocuments } from "../repositories/documentRepository";
 
-/** This document is the daily log itself, so it has no form to fill in. */
-const DAILY_LOG_DOCUMENT_ID = "pt02";
-
 const FORMAT_LABELS: Record<string, string> = {
   ".pdf": "PDF",
   ".doc": "Word",
   ".docx": "Word",
 };
 
-function openingLink({ id, code }: DocumentInfo): { to: string; action: string } {
-  if (isFormId(id)) return { to: ROUTES.document(id), action: "เริ่มกรอก" };
-  if (id === DAILY_LOG_DOCUMENT_ID) {
-    return { to: LEGACY_LINKS.dailyLog, action: "เปิดบันทึกรายวันในระบบเดิม" };
-  }
-  return { to: LEGACY_LINKS.document(code), action: "กรอกในระบบเดิม" };
+/** CPE-PT-02 has no form to fill in: it is the daily log itself. */
+function openingLink({ id }: DocumentInfo): { to: string; action: string } {
+  return isFormId(id)
+    ? { to: ROUTES.document(id), action: "เริ่มกรอก" }
+    : { to: LEGACY_LINKS.dailyLog, action: "เปิดบันทึกรายวันในระบบเดิม" };
 }
 
 /** Every document with the place where it can be filled in. */

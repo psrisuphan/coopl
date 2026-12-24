@@ -1,78 +1,159 @@
 /* Every colour, size and shared measure lives here. Components only use these. */
 :root {
+  /* Palette */
   --color-blue: #1d4ed8;
   --color-green: #2b8a62;
+  --color-sky: #5ba4f5;
+  --color-sky-ink: #0b1f44;
+  --color-orange: #ff8a3d;
+  --color-yellow: #f7c948;
+  --color-brown: #733e1b;
+  --color-forest-light: #2d5c49;
+  --color-forest: #16402d;
+  --color-forest-dark: #0b2a1c;
+  --color-white: #ffffff;
 
-  --color-accent: var(--color-blue);
-  --color-on-accent: #ffffff;
-
+  /* Neutrals */
   --color-background: #f4f6fa;
   --color-surface: #ffffff;
+  --color-paper: #fafbfd;
+  --color-table-head: #eff2f6;
   --color-text: #0f172a;
   --color-text-soft: #334155;
   --color-text-muted: #64748b;
+  --color-text-faint: #8391a7;
   --color-line: #e2e8f0;
-  --color-control-border: #858fa1;
-  --color-danger: #b42318;
+  --color-line-strong: #cbd5e1;
+  --color-hairline: rgb(15 23 42 / 8%);
+  --color-hover: rgb(15 23 42 / 5.5%);
+  --color-danger: #ab5346;
+  --color-disabled: #e5eaf2;
+  --color-disabled-text: #8492a8;
 
   /* One pair per status of a day; the Excel export reads these too. */
+  --color-working: #3f7fc8;
   --color-working-soft: #e6f0fb;
   --color-working-text: #214268;
+  --color-leave: #d99a1f;
   --color-leave-soft: #fdf1d6;
   --color-leave-text: #715010;
+  --color-public_holiday: #db6b5a;
   --color-public_holiday-soft: #fbe6e2;
   --color-public_holiday-text: #72382f;
 
-  --color-sidebar: #0f172a;
-  --color-sidebar-text: #bcbec3;
-  --color-sidebar-hover: #202739;
+  /* File formats */
+  --color-pdf: #c0392b;
+  --color-word: #2b5f9e;
 
-  --font-interface: system-ui, sans-serif;
+  /* Sidebar */
+  --color-sidebar: #0f172a;
+  --color-sidebar-raised: #202739;
+  --color-sidebar-line: #313748;
+  --color-sidebar-text: #f5f6f6;
+  --color-sidebar-text-soft: #bcbec3;
+  --color-sidebar-text-muted: #9a9faa;
+  --color-sidebar-danger: #e38c7e;
+
+  /* Glass: panels let the page background shine through. */
+  --glass-panel: rgb(255 255 255 / 55%);
+  --glass-sheet: rgb(252 253 255 / 98%);
+  --glass-control: rgb(15 23 42 / 3.5%);
+  --glass-button: rgb(255 255 255 / 70%);
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 4%), 0 20px 40px -32px rgb(15 23 42 / 38%);
+  --shadow-panel: 0 0 0 1px rgb(15 23 42 / 7%), 0 1px 2px rgb(15 23 42 / 4%),
+    0 18px 48px -24px rgb(15 23 42 / 28%);
+  --shadow-popup: 0 0 0 1px rgb(15 23 42 / 8%), 0 24px 64px -20px rgb(15 23 42 / 36%);
+  --shadow-control: 0 1px 2px rgb(15 23 42 / 7%), inset 0 1px 0 rgb(255 255 255 / 82%);
+
+  --font-interface: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Sukhumvit Set", "Thonburi",
+    "Noto Sans Thai", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-form: "TH Sarabun New", sans-serif;
 
-  --text-small: 0.875rem;
+  --text-tiny: 0.76rem;
+  --text-small: 0.86rem;
   --text-body: 1rem;
-  --text-section: 1.125rem;
-  --text-title: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  --text-section: 1.05rem;
+  --text-heading: 1.65rem;
+  --text-title: clamp(1.75rem, 1.3rem + 1.6vw, 2.4rem);
 
-  --space-1: 0.375rem;
-  --space-2: 0.75rem;
-  --space-3: 1.25rem;
-  --space-4: 2rem;
-  --space-5: 3rem;
+  --space-1: 0.35rem;
+  --space-2: 0.7rem;
+  --space-3: 1.1rem;
+  --space-4: 1.75rem;
+  --space-5: 2.8rem;
 
+  --radius-control: 0.85rem;
+  --radius-card: 1.3rem;
+  --radius-panel: 1.5rem;
+  --radius-sheet: 1.75rem;
+  --radius-pill: 999px;
+
+  --control-height: 2.6rem;
+  --content-width: 70rem;
+  --page-padding: 2.1rem;
+  --sidebar-width: 18.5rem;
+  --footer-height: 2.1rem;
+
+  /* Used by the pages that are being replaced. */
+  --color-control-border: #858fa1;
+  --color-sidebar-hover: #202739;
   --radius: 0.65rem;
   --radius-large: 1.25rem;
-  --control-height: 2.75rem;
-  --content-width: 75rem;
-  --sidebar-width: 15rem;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Documents are green and everything else is blue, as in the original app. */
+@media (max-width: 48rem) {
+  :root {
+    --page-padding: 1.1rem;
+  }
+}
+
+/* Tones: documents are green, the welcome pages sky blue, everything else blue. */
+:root,
+[data-tone="blue"] {
+  --color-accent: var(--color-blue);
+  --color-on-accent: #ffffff;
+  --color-warm: var(--color-sky);
+}
+
 [data-tone="green"] {
   --color-accent: var(--color-green);
+  --color-on-accent: #ffffff;
+  --color-warm: var(--color-brown);
+}
+
+[data-tone="sky"] {
+  --color-accent: var(--color-sky);
+  --color-on-accent: var(--color-sky-ink);
+  --color-warm: var(--color-blue);
+}
+
+/* Shades follow the accent of the nearest tone. */
+:root,
+[data-tone] {
+  --color-accent-hover: color-mix(in srgb, var(--color-accent), black 16%);
+  --color-accent-soft: color-mix(in srgb, var(--color-accent), white 90%);
+  --color-accent-line: color-mix(in srgb, var(--color-accent), white 72%);
+  --color-accent-wash: color-mix(in srgb, var(--color-accent), white 95%);
 }
 
 [data-status="working"] {
+  --status-color: var(--color-working);
   --status-soft: var(--color-working-soft);
   --status-text: var(--color-working-text);
 }
 
 [data-status="leave"] {
+  --status-color: var(--color-leave);
   --status-soft: var(--color-leave-soft);
   --status-text: var(--color-leave-text);
 }
 
 [data-status="public_holiday"],
 [data-status="holiday"] {
+  --status-color: var(--color-public_holiday);
   --status-soft: var(--color-public_holiday-soft);
   --status-text: var(--color-public_holiday-text);
-}
-
-/* Shades follow the accent of the nearest tone. */
-:root,
-[data-tone] {
-  --color-accent-hover: color-mix(in srgb, var(--color-accent), black 14%);
-  --color-accent-soft: color-mix(in srgb, var(--color-accent), white 90%);
-  --color-accent-line: color-mix(in srgb, var(--color-accent), white 72%);
 }

@@ -10,11 +10,30 @@
   box-sizing: border-box;
 }
 
+html {
+  font-size: 106.25%; /* 17px, easier to read in Thai */
+}
+
 body {
   margin: 0;
-  background: var(--color-background);
+  background-color: var(--color-background);
+  background-image:
+    radial-gradient(48rem 36rem at 102% -8%, rgb(86 122 226 / 22%), transparent 64%),
+    radial-gradient(42rem 34rem at -10% 108%, rgb(91 164 245 / 11%), transparent 62%),
+    url("../assets/art/page-backdrop.svg");
+  background-repeat: no-repeat;
+  background-position:
+    0 0,
+    0 0,
+    right -5rem bottom -4rem;
+  background-size:
+    100% 100%,
+    100% 100%,
+    min(76rem, 112vw) auto;
+  background-attachment: fixed;
   color: var(--color-text);
   font: var(--text-body) / 1.5 var(--font-interface);
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
@@ -22,14 +41,23 @@ h2,
 h3,
 p,
 ul,
+dl,
+dd,
+figure,
 fieldset {
   margin: 0;
 }
 
-h1 {
-  font-size: var(--text-title);
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
   line-height: 1.3;
   text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-title);
 }
 
 ul {
@@ -42,13 +70,24 @@ a {
 }
 
 button,
-input {
+input,
+select,
+textarea {
   font: inherit;
 }
 
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 @page {

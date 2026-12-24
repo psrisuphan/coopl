@@ -1,0 +1,467 @@
+{
+  "pages": [
+    {
+      "width": 595.303955078125,
+      "height": 841.8897705078125
+    },
+    {
+      "width": 595.303955078125,
+      "height": 841.8897705078125
+    }
+  ],
+  "sections": [
+    {
+      "title": "ผู้ให้ข้อมูล",
+      "fields": [
+        {
+          "key": "student_name",
+          "label": "ชื่อ-นามสกุล (นิสิต)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 155.9,
+              "x1": 372.0,
+              "baseline": 463.7
+            }
+          ],
+          "repeatSlot": {
+            "page": 1,
+            "x0": 109.4,
+            "x1": 246.8,
+            "baseline": 595.6
+          }
+        },
+        {
+          "key": "student_id",
+          "label": "รหัสประจำตัว",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 430.8,
+              "x1": 543.8,
+              "baseline": 463.7
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "company",
+          "label": "ปฏิบัติงานสหกิจศึกษา ณ สถานประกอบการ",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 439.5,
+              "x1": 547.3,
+              "baseline": 498.1
+            },
+            {
+              "page": 0,
+              "x0": 79.5,
+              "x1": 547.4,
+              "baseline": 515.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ที่อยู่สถานประกอบการ",
+      "fields": [
+        {
+          "key": "addr_no",
+          "label": "เลขที่",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 127.6,
+              "x1": 173.4,
+              "baseline": 535.1
+            }
+          ]
+        },
+        {
+          "key": "addr_road",
+          "label": "ถนน",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 191.1,
+              "x1": 301.0,
+              "baseline": 535.1
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "addr_soi",
+          "label": "ซอย",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 317.5,
+              "x1": 409.2,
+              "baseline": 535.1
+            }
+          ]
+        },
+        {
+          "key": "addr_subdistrict",
+          "label": "ตำบล/แขวง",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 454.1,
+              "x1": 550.3,
+              "baseline": 535.1
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "addr_district",
+          "label": "อำเภอ/เขต",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 149.1,
+              "x1": 263.6,
+              "baseline": 555.1
+            }
+          ]
+        },
+        {
+          "key": "addr_province",
+          "label": "จังหวัด",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 290.1,
+              "x1": 418.4,
+              "baseline": 555.1
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "addr_postcode",
+          "label": "รหัสไปรษณีย์",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 469.3,
+              "x1": 547.1,
+              "baseline": 555.1
+            }
+          ],
+          "maxChars": 5
+        },
+        {
+          "key": "addr_phone",
+          "label": "โทรศัพท์",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 151.5,
+              "x1": 269.4,
+              "baseline": 575.1
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "addr_fax",
+          "label": "โทรสาร",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 299.8,
+              "x1": 452.0,
+              "baseline": 575.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "1. หัวข้อรายงาน (Report Title)",
+      "fields": [
+        {
+          "key": "title_th",
+          "label": "ภาษาไทย",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 139.8,
+              "x1": 545.7,
+              "baseline": 662.0
+            },
+            {
+              "page": 0,
+              "x0": 100.8,
+              "x1": 544.0,
+              "baseline": 688.6
+            }
+          ]
+        },
+        {
+          "key": "title_en",
+          "label": "ภาษาอังกฤษ",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 152.4,
+              "x1": 544.3,
+              "baseline": 709.2
+            },
+            {
+              "page": 0,
+              "x0": 100.8,
+              "x1": 548.7,
+              "baseline": 741.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "2. รายละเอียดเนื้อหาของรายงาน",
+      "fields": [
+        {
+          "key": "outline",
+          "label": "รายละเอียดเนื้อหาของรายงาน",
+          "kind": "textarea",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 144.5
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 159.2
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 173.8
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 188.5
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 203.1
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 217.8
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 232.4
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 247.1
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 261.7
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 276.4
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 291.0
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 305.7
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 320.3
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 335.0
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 349.6
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 364.3
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 378.9
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 393.6
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 408.2
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 422.9
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 437.5
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 452.2
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 466.8
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 481.5
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 496.1
+            },
+            {
+              "page": 1,
+              "x0": 100.8,
+              "x1": 530.0,
+              "baseline": 510.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ท้ายเอกสาร",
+      "fields": [
+        {
+          "key": "supervisor_name",
+          "label": "ชื่อพนักงานที่ปรึกษา (ในวงเล็บใต้ลายเซ็น)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 333.7,
+              "x1": 471.1,
+              "baseline": 585.0
+            }
+          ],
+          "centred": true
+        },
+        {
+          "key": "supervisor_position",
+          "label": "ตำแหน่ง (พนักงานที่ปรึกษา)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 328.6,
+              "x1": 546.0,
+              "baseline": 602.0
+            }
+          ]
+        },
+        {
+          "key": "sup_sign_date",
+          "label": "วันที่ (พนักงานที่ปรึกษา)",
+          "kind": "date",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 340.2,
+              "x1": 478.9,
+              "baseline": 625.0
+            }
+          ]
+        },
+        {
+          "key": "sign_date",
+          "label": "วันที่ (นิสิต)",
+          "kind": "date",
+          "slots": [
+            {
+              "page": 1,
+              "x0": 120.2,
+              "x1": 257.6,
+              "baseline": 612.6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

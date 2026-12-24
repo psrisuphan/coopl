@@ -1,0 +1,151 @@
+{
+  "pages": [
+    {
+      "width": 595.303955078125,
+      "height": 841.8897705078125
+    }
+  ],
+  "sections": [
+    {
+      "title": "ผู้ให้ข้อมูล",
+      "fields": [
+        {
+          "key": "university",
+          "label": "เรียน หัวหน้าโครงการสหกิจศึกษา มหาวิทยาลัย…",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 366.4,
+              "x1": 530.2,
+              "baseline": 268.5
+            }
+          ],
+          "defaultValue": "เกษตรศาสตร์"
+        },
+        {
+          "key": "student_name",
+          "label": "ชื่อ-นามสกุล (นิสิต)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 155.9,
+              "x1": 352.4,
+              "baseline": 297.3
+            }
+          ],
+          "repeatSlot": {
+            "page": 0,
+            "x0": 353.6,
+            "x1": 536.5,
+            "baseline": 458.1
+          }
+        },
+        {
+          "key": "student_id",
+          "label": "รหัสประจำตัว",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 411.1,
+              "x1": 553.6,
+              "baseline": 297.3
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "company",
+          "label": "ปฏิบัติงานสหกิจศึกษา ณ (ชื่อสถานประกอบการ)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 281.9,
+              "x1": 552.8,
+              "baseline": 331.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "หัวข้อเรื่องรายงาน",
+      "fields": [
+        {
+          "key": "report_title",
+          "label": "หัวข้อเรื่อง (ภาษาไทยหรือภาษาอังกฤษ)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 79.5,
+              "x1": 551.2,
+              "baseline": 389.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ท้ายเอกสาร",
+      "fields": [
+        {
+          "key": "advisor_name",
+          "label": "ชื่ออาจารย์ที่ปรึกษาสหกิจศึกษา (ในวงเล็บใต้ลายเซ็น)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 115.6,
+              "x1": 298.6,
+              "baseline": 560.1
+            }
+          ],
+          "centred": true
+        },
+        {
+          "key": "advisor_sign_date",
+          "label": "วันที่ (อาจารย์ที่ปรึกษา)",
+          "kind": "date",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 150.5,
+              "x1": 280.4,
+              "baseline": 594.1
+            }
+          ]
+        },
+        {
+          "key": "sign_date",
+          "label": "วันที่ (นิสิต)",
+          "kind": "date",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 388.5,
+              "x1": 518.4,
+              "baseline": 492.1
+            }
+          ]
+        },
+        {
+          "key": "staff_date",
+          "label": "วันที่รับเอกสาร (สำหรับเจ้าหน้าที่)",
+          "kind": "date",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 426.2,
+              "x1": 520.4,
+              "baseline": 566.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

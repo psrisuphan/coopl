@@ -1,0 +1,52 @@
+# Database
+
+PostgreSQL, hosted by Supabase. The browser connects through the Data API, so permissions in the database are the only thing that separates one user's data from another's.
+
+| Table | Contents |
+|---|---|
+| [`app_user`](app_user.md) | One row per user, with their profile |
+| [`day_entry`](day_entry.md) | One row per recorded day |
+
+## Relationships
+
+```mermaid
+erDiagram
+  AUTH_USERS |o--o| APP_USER : "auth_user_id"
+  APP_USER ||--o{ DAY_ENTRY : "user_id"
+```
+
+`auth.users` belongs to Supabase Auth. `app_user.id` and `auth.users.id` are different values: `day_entry.user_id` refers to `app_user.id`, never to the ID of the auth user.
+
+## Access model
+
+Requests run as one of two roles:
+
+| Role | Used for | Access |
+|---|---|---|
+| `anon` | Visitors who have not signed in | None |
+| `authenticated` | Signed-in users | Their own rows only |
+
+Two mechanisms work together:
+
+1. **Privileges** decide which operations and columns a role may use.
+2. **Row level security** decides which rows. Each policy compares `app_user.auth_user_id` with `auth.uid()`, the ID in the signed session token.
+
+Supabase may suggest granting access to `anon` when a request is refused. Do not follow that suggestion: being refused is the intended behaviour.
+
+## Migrations
+
+`migrations/` contains the whole structure. Files run in numerical order and can safely be run again.
+
+| File | Change |
+|---|---|
+| `001_init.sql` | Creates the tables |
+| `002_user_profile.sql` | Adds the profile columns |
+| `003_remove_sharing.sql` | Removes calendar sharing |
+| `004_enable_rls.sql` | Enables row level security |
+| `005_supabase_auth.sql` | Links users to Supabase Auth and adds the access rules |
+
+Never edit a migration that production has already run; add a new file. Production has run 001 to 005.
+
+## Tests
+
+`npm test` applies every migration to an in-process PostgreSQL and checks the access rules as different users. See `tests/database/`.

@@ -1,0 +1,63 @@
+# API
+
+coopl has no server of its own. These are the requests its front end makes to Supabase, through `@supabase/supabase-js`.
+
+| Operation | Request |
+|---|---|
+| [Sign in with Google](sign-in.md) | `GET /auth/v1/authorize` |
+| [Sign out](sign-out.md) | `POST /auth/v1/logout` |
+| [Create or link the user](ensure-app-user.md) | `POST /rest/v1/rpc/ensure_app_user` |
+| [Get the profile](get-profile.md) | `GET /rest/v1/app_user` |
+| [Update the profile](update-profile.md) | `PATCH /rest/v1/app_user` |
+| [List entries](list-entries.md) | `GET /rest/v1/day_entry` |
+| [Save an entry](save-entry.md) | `POST /rest/v1/day_entry` |
+| [Delete an entry](delete-entry.md) | `DELETE /rest/v1/day_entry` |
+
+Making documents involves no API: the browser does all of it.
+
+## Base URL
+
+```text
+https://<project-ref>.supabase.co
+```
+
+## Headers
+
+The client library adds these to every `/rest/v1` request:
+
+| Header | Value |
+|---|---|
+| `apikey` | The publishable key. It identifies the project and grants no access by itself |
+| `Authorization` | `Bearer <access token>` of the signed-in user |
+| `Content-Type` | `application/json`, when there is a body |
+
+## Data formats
+
+- Dates are `YYYY-MM-DD`.
+- IDs are UUIDs.
+- An empty profile value is `null` in the database and an empty string in the front end.
+
+## Errors
+
+Failed `/rest/v1` requests return JSON:
+
+```json
+{
+  "code": "42501",
+  "message": "permission denied for table app_user",
+  "details": null,
+  "hint": null
+}
+```
+
+| Code | Meaning |
+|---|---|
+| `42501` | Not signed in, or not allowed |
+| `23505` | A unique value already exists |
+| `23514` | A value breaks a check constraint |
+| `PGRST116` | One row was expected, but none matched |
+| `PGRST202` | The function does not exist; a migration is missing |
+
+A request for another user's rows usually succeeds and returns nothing, because row level security hides them.
+
+Repositories throw every error. Controllers log it and show the user a message.

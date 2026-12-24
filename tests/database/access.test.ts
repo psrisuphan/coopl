@@ -1,0 +1,153 @@
+import type { PGlite } from "@electric-sql/pglite";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { createDatabase, Visitor } from "./testDatabase";
+
+/**
+ * The browser talks to the database directly, so these rules are the only thing
+ * that keeps one user's data away from another.
+ */
+let database: PGlite;
+
+beforeAll(async () => {
+  database = await createDatabase();
+}, 30_000);
+
+afterAll(() => database.close());
+
+/** Run a test in a transaction that is undone afterwards. */
+function asVisitor(test: (visitor: Visitor) => Promise<void>) {
+  return () =>
+    database.transaction(async (transaction) => {
+      await test(new Visitor(transaction));
+      await transaction.rollback();
+    });
+}
+
+describe("opening the site after signing in", () => {
+  it(
+    "creates one user, however often it happens",
+    asVisitor(async (visitor) => {
+      await visitor.signUp("new");
+      await visitor.query("select public.ensure_app_user()");
+
+      expect(await visitor.query("select name from app_user")).toEqual([{ name: "Test User" }]);
+    }),
+  );
+
+  it(
+    "gives users from the original app their old records",
+    asVisitor(async (visitor) => {
+      const [oldUser] = await visitor.query<{ id: string }>(
+        `insert into app_user (google_sub, email, name)
+         values ('old', 'old@example.invalid', 'Old Name') returning id`,
+      );
+      await visitor.addEntry(oldUser!.id);
+
+      const { userId } = await visitor.signUp("old");
+
+      expect(userId).toBe(oldUser!.id);
+      expect(await visitor.visibleNotes()).toEqual(["secret"]);
+    }),
+  );
+
+  it(
+    "never hands a linked account to another sign-in",
+    asVisitor(async (visitor) => {
+      const { authId } = await visitor.signUp("taken");
+      await visitor.becomeOwner();
+      await visitor.query("delete from auth.identities where user_id = $1", [authId]);
+      await visitor.become(await visitor.register("taken"));
+
+      expect(await visitor.isRefused("select public.ensure_app_user()")).toBe(true);
+    }),
+  );
+
+  it(
+    "only accepts Google accounts",
+    asVisitor(async (visitor) => {
+      await visitor.become(await visitor.register("someone", "email"));
+
+      expect(await visitor.isRefused("select public.ensure_app_user()")).toBe(true);
+    }),
+  );
+});
+
+describe("one user and another", () => {
+  it(
+    "cannot see or change each other's data",
+    asVisitor(async (visitor) => {
+      const first = await visitor.signUp("first");
+      await visitor.addEntry(first.userId);
+
+      const second = await visitor.signUp("second");
+
+      expect(second.userId).not.toBe(first.userId);
+      expect(await visitor.visibleNotes()).toEqual([]);
+      expect(await visitor.change("update day_entry set note = 'changed'")).toBe(0);
+      expect(await visitor.change("delete from day_entry")).toBe(0);
+      expect(
+        await visitor.change("update app_user set student_id = '1' where id = $1", [first.userId]),
+      ).toBe(0);
+      expect(
+        await visitor.isRefused(
+          "insert into day_entry (user_id, entry_date, status) values ($1, '2026-01-06', 'leave')",
+          [first.userId],
+        ),
+      ).toBe(true);
+
+      await visitor.become(first);
+      expect(await visitor.visibleNotes()).toEqual(["secret"]);
+    }),
+  );
+
+  it(
+    "cannot give an entry away",
+    asVisitor(async (visitor) => {
+      const first = await visitor.signUp("first");
+      const second = await visitor.signUp("second");
+      await visitor.addEntry(second.userId);
+
+      expect(await visitor.isRefused("update day_entry set user_id = $1", [first.userId])).toBe(
+        true,
+      );
+    }),
+  );
+});
+
+describe("a user's own profile", () => {
+  it(
+    "can be edited, but users cannot be added or deleted",
+    asVisitor(async (visitor) => {
+      await visitor.signUp("me");
+
+      expect(await visitor.change("update app_user set student_id = '6512345678'")).toBe(1);
+      expect(await visitor.isRefused("delete from app_user")).toBe(true);
+      expect(
+        await visitor.isRefused("insert into app_user (google_sub, email) values ('x', 'x')"),
+      ).toBe(true);
+    }),
+  );
+
+  it.each(["google_sub", "email", "name", "auth_user_id", "id"])("keeps %s fixed", (column) =>
+    asVisitor(async (visitor) => {
+      await visitor.signUp("me");
+
+      expect(await visitor.isRefused(`update app_user set ${column} = null`)).toBe(true);
+    })(),
+  );
+});
+
+describe("someone who has not signed in", () => {
+  it.each([
+    "select id from app_user",
+    "select id from day_entry",
+    "delete from day_entry",
+    "select public.ensure_app_user()",
+  ])("is refused: %s", (sql) =>
+    asVisitor(async (visitor) => {
+      await visitor.becomeAnonymous();
+
+      expect(await visitor.isRefused(sql)).toBe(true);
+    })(),
+  );
+});

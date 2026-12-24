@@ -35,3 +35,12 @@ it.each(files)("%s does not import another feature", (file) => {
   const imported = readFileSync(file, "utf8").matchAll(/"@\/features\/(\w+)\//g);
   for (const [, otherFeature] of imported) expect(otherFeature).toBe(feature);
 });
+
+it("only repositories talk to the database", () => {
+  const users = globSync("src/{app,features}/**/*.{ts,tsx}").filter((file) =>
+    readFileSync(file, "utf8").includes("shared/lib/supabase"),
+  );
+
+  expect(users.length).toBeGreaterThan(0);
+  for (const file of users) expect(file).toContain("/repositories/");
+});

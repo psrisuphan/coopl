@@ -4,6 +4,8 @@
  */
 export type Day = string;
 
+export const DAYS_PER_WEEK = 7;
+
 const DAY_IN_MS = 24 * 60 * 60 * 1000;
 const TIME_ZONE = "Asia/Bangkok";
 
@@ -26,6 +28,11 @@ export function addDays(day: Day, count: number): Day {
   return fromTime(toTime(day) + count * DAY_IN_MS);
 }
 
+/** The time in Thailand as "HH:MM". */
+export function timeOfDay(now = new Date()): string {
+  return new Intl.DateTimeFormat("sv-SE", { timeZone: TIME_ZONE, timeStyle: "short" }).format(now);
+}
+
 /** How many days after `start` the day `end` is. */
 export function daysApart(start: Day, end: Day): number {
   return (toTime(end) - toTime(start)) / DAY_IN_MS;
@@ -39,6 +46,11 @@ export function daysBetween(start: Day, end: Day): Day[] {
 /** 0 for Sunday to 6 for Saturday. */
 export function weekdayOf(day: Day): number {
   return new Date(toTime(day)).getUTCDay();
+}
+
+/** Saturday or Sunday. */
+export function isWeekendDay(day: Day): boolean {
+  return weekdayOf(day) % (DAYS_PER_WEEK - 1) === 0;
 }
 
 /** The Sunday that starts the week of `day`. */
@@ -56,6 +68,21 @@ export function monthOf(day: Day): Month {
 export function addMonths(month: Month, count: number): Month {
   const [year = 0, number = 1] = month.split("-").map(Number);
   return fromTime(Date.UTC(year, number - 1 + count, 1)).slice(0, 7);
+}
+
+/** The seven days of the week starting on `firstDay`. */
+export function weekFrom(firstDay: Day): Day[] {
+  return daysBetween(firstDay, addDays(firstDay, DAYS_PER_WEEK - 1));
+}
+
+/** Full weeks, Sunday to Saturday, that cover a month. */
+export function monthWeeks(month: Month): Day[][] {
+  const { start, end } = monthRange(month);
+  const weeks: Day[][] = [];
+  for (let day = weekStart(start); day <= end; day = addDays(day, DAYS_PER_WEEK)) {
+    weeks.push(weekFrom(day));
+  }
+  return weeks;
 }
 
 /** The first and last day of a month. */

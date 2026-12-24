@@ -1,6 +1,10 @@
-import { monthRange, weekdayOf, type Day, type Month } from "./days";
+import { type Day, type Month, monthRange, weekdayOf } from "./days";
 
 const BUDDHIST_ERA_OFFSET = 543;
+
+export function toBuddhistYear(year: number): number {
+  return year + BUDDHIST_ERA_OFFSET;
+}
 
 const MONTH_NAMES = [
   "มกราคม",
@@ -17,7 +21,7 @@ const MONTH_NAMES = [
   "ธันวาคม",
 ];
 
-const SHORT_MONTH_NAMES = [
+export const SHORT_MONTH_NAMES = [
   "ม.ค.",
   "ก.พ.",
   "มี.ค.",
@@ -50,7 +54,7 @@ function format(day: Day, monthNames: string[], withYear: boolean): string {
   const [year, month, date] = day.split("-").map(Number);
   const monthName = monthNames[(month ?? 0) - 1];
   if (!year || !monthName || !date) return "";
-  return `${date} ${monthName}${withYear ? ` ${year + BUDDHIST_ERA_OFFSET}` : ""}`;
+  return `${date} ${monthName}${withYear ? ` ${toBuddhistYear(year)}` : ""}`;
 }
 
 /** "5 มกราคม 2569". Anything that is not a day gives "". */
@@ -77,7 +81,8 @@ export function formatThaiMonth(month: Month): string {
   return formatThaiDate(monthRange(month).start).replace(/^1 /, "");
 }
 
-/** "2 พฤศจิกายน 2569 – 5 มีนาคม 2570" */
+/** "2 พ.ย. 2569 – 5 มี.ค. 2570" */
 export function formatThaiDateRange(start: Day, end: Day): string {
-  return `${formatThaiDate(start)} – ${formatThaiDate(end)}`;
+  const [from, to] = [start, end].map((day) => format(day, SHORT_MONTH_NAMES, true));
+  return `${from} – ${to}`;
 }

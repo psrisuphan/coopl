@@ -8,11 +8,7 @@ import {
   weekdayOf,
   weekStart,
 } from "@/shared/lib/days";
-import {
-  formatThaiDate,
-  formatThaiDateWithWeekday,
-  formatThaiMonth,
-} from "@/shared/lib/thaiDate";
+import { formatThaiDate, formatThaiDateWithWeekday, formatThaiMonth } from "@/shared/lib/thaiDate";
 
 describe("days", () => {
   it("crosses months, years and leap days", () => {

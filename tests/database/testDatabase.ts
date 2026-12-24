@@ -1,5 +1,5 @@
-import { readdirSync, readFileSync } from "node:fs";
 import { PGlite, type Transaction } from "@electric-sql/pglite";
+import { readdirSync, readFileSync } from "node:fs";
 
 const MIGRATIONS_FOLDER = "migrations";
 const INSUFFICIENT_PRIVILEGE = "42501";

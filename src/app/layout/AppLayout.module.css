@@ -1,0 +1,31 @@
+.layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: 100vh;
+  padding-bottom: var(--footer-height);
+}
+
+/* Pages adapt to the space beside the sidebar, not to the window. */
+.main {
+  container-type: inline-size;
+}
+
+@media (max-width: 56rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+}
+
+@media print {
+  /* Leave page breaks to the browser. */
+  .layout {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .main {
+    container-type: normal;
+  }
+}

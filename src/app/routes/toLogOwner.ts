@@ -1,5 +1,6 @@
-import { displayName, isProfileComplete, type Profile } from "@/features/account/domain/profile";
-import type { LogOwner } from "@/features/dailyLog/domain/owner";
+import type { Profile } from "@/features/account/models/Profile";
+import { displayName, isProfileComplete } from "@/features/account/rules/profileRules";
+import type { LogOwner } from "@/features/dailyLog/models/LogOwner";
 
 /** The daily log's view of a profile, or null until the internship dates are set. */
 export function toLogOwner(profile: Profile): LogOwner | null {

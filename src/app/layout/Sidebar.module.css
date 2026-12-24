@@ -1,0 +1,98 @@
+.sidebar {
+  --color-accent: color-mix(in srgb, var(--color-blue), white 6%);
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--footer-height));
+  padding: 1.7rem 1.1rem 0.6rem;
+  overflow-y: auto;
+  border-right: 1px solid var(--color-sidebar-line);
+  background: linear-gradient(var(--color-sidebar-raised), var(--color-sidebar) 38%);
+  color: var(--color-sidebar-text);
+}
+
+.title {
+  padding: 0 0.45rem 0.9rem;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.back {
+  margin-bottom: 0.6rem;
+}
+
+.links {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: auto;
+  padding-bottom: 1rem;
+}
+
+.back + .links {
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--color-sidebar-line);
+}
+
+.back,
+.links a {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  min-height: 2.6rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.9rem;
+  color: var(--color-sidebar-text-soft);
+  font-size: 0.93rem;
+  font-weight: 550;
+  text-decoration: none;
+  transition: background 160ms ease;
+}
+
+.back:hover,
+.links a:hover {
+  background: rgb(255 255 255 / 6%);
+  color: var(--color-sidebar-text);
+}
+
+.links a[aria-current="page"] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 650;
+}
+
+.sidebar :focus-visible {
+  outline-color: var(--color-sidebar-text);
+  outline-offset: -2px;
+}
+
+@media (max-width: 56rem) {
+  .sidebar {
+    position: static;
+    height: auto;
+    padding: 0.7rem var(--page-padding);
+    border: 0;
+  }
+
+  .title {
+    display: none;
+  }
+
+  .back {
+    margin-bottom: 0.3rem;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    padding-bottom: 0.7rem;
+  }
+
+  .back,
+  .links a {
+    min-height: 2.4rem;
+    padding: 0.35rem 0.7rem;
+    font-size: var(--text-small);
+  }
+}

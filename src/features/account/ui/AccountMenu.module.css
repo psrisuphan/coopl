@@ -1,0 +1,10 @@
+.menu {
+  display: contents; /* the navigation lays its items out */
+}
+
+.note {
+  padding: var(--space-1) var(--space-2);
+  color: var(--color-sidebar-text);
+  font-size: var(--text-small);
+  white-space: nowrap;
+}

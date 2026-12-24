@@ -1,4 +1,5 @@
 import { NavLink, Outlet, ScrollRestoration } from "react-router";
+import { AccountMenu } from "@/features/account/ui/AccountMenu";
 import { LEGACY_LINKS } from "@/shared/config/legacyApp";
 import { ROUTES } from "@/shared/config/routes";
 import styles from "./Layout.module.css";
@@ -14,6 +15,7 @@ export function Layout() {
         <NavLink to={ROUTES.documents}>ระบบทำเอกสาร</NavLink>
         <NavLink to={ROUTES.downloads}>เอกสารเปล่า</NavLink>
         <a href={LEGACY_LINKS.dailyLog}>บันทึกงานรายวัน</a>
+        <AccountMenu />
       </nav>
       <main className={styles.main}>
         <Outlet />

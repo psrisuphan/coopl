@@ -1,0 +1,26 @@
+.notice {
+  color: var(--color-text-soft);
+  font-size: var(--text-small);
+}
+
+.notice summary {
+  min-height: var(--control-height);
+  color: var(--color-accent);
+  line-height: var(--control-height);
+  cursor: pointer;
+}
+
+.notice section {
+  margin-bottom: var(--space-2);
+}
+
+.notice h3 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: inherit;
+}
+
+.notice ul {
+  padding-left: var(--space-3);
+  list-style: disc;
+}

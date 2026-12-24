@@ -1,0 +1,399 @@
+{
+  "pages": [
+    {
+      "width": 612.0,
+      "height": 792.0
+    }
+  ],
+  "sections": [
+    {
+      "title": "ผู้ให้ข้อมูล",
+      "fields": [
+        {
+          "key": "university",
+          "label": "เรียน หัวหน้าโครงการสหกิจศึกษา มหาวิทยาลัย…",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 364.6,
+              "x1": 492.9,
+              "baseline": 181.2
+            }
+          ],
+          "defaultValue": "เกษตรศาสตร์"
+        },
+        {
+          "key": "name",
+          "label": "ชื่อ-นามสกุล",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 123.2,
+              "x1": 349.2,
+              "baseline": 213.3
+            }
+          ],
+          "repeatSlot": {
+            "page": 0,
+            "x0": 340.8,
+            "x1": 507.8,
+            "baseline": 674.2
+          }
+        },
+        {
+          "key": "student_id",
+          "label": "เลขรหัสประจำตัว",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 420.0,
+              "x1": 533.0,
+              "baseline": 213.3
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "company",
+          "label": "ชื่อสถานประกอบการ (ไทย หรือ อังกฤษ)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 236.6,
+              "x1": 531.4,
+              "baseline": 247.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ที่พักระหว่างปฏิบัติงาน",
+      "fields": [
+        {
+          "key": "home_no",
+          "label": "เลขที่",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 128.3,
+              "x1": 174.1,
+              "baseline": 284.3
+            }
+          ]
+        },
+        {
+          "key": "home_road",
+          "label": "ถนน",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 192.1,
+              "x1": 311.1,
+              "baseline": 284.3
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "home_soi",
+          "label": "ซอย",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 328.0,
+              "x1": 419.7,
+              "baseline": 284.3
+            }
+          ]
+        },
+        {
+          "key": "home_subdistrict",
+          "label": "ตำบล",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 442.8,
+              "x1": 534.4,
+              "baseline": 284.3
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "home_district",
+          "label": "อำเภอ",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 134.8,
+              "x1": 252.6,
+              "baseline": 301.3
+            }
+          ]
+        },
+        {
+          "key": "home_province",
+          "label": "จังหวัด",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 281.0,
+              "x1": 413.6,
+              "baseline": 301.3
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "home_postcode",
+          "label": "รหัสไปรษณีย์",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 468.0,
+              "x1": 531.8,
+              "baseline": 301.3
+            }
+          ],
+          "maxChars": 5
+        },
+        {
+          "key": "home_phone",
+          "label": "โทรศัพท์",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 144.1,
+              "x1": 262.0,
+              "baseline": 318.3
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "home_fax",
+          "label": "โทรสาร",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 292.4,
+              "x1": 444.6,
+              "baseline": 318.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ผู้ติดต่อกรณีฉุกเฉิน",
+      "fields": [
+        {
+          "key": "emg_name",
+          "label": "ชื่อที่อยู่ ผู้ที่สามารถติดต่อได้ในกรณีฉุกเฉิน",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 247.4,
+              "x1": 531.3,
+              "baseline": 341.1
+            }
+          ]
+        },
+        {
+          "key": "emg_no",
+          "label": "เลขที่",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 128.3,
+              "x1": 174.1,
+              "baseline": 358.6
+            }
+          ]
+        },
+        {
+          "key": "emg_road",
+          "label": "ถนน",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 192.1,
+              "x1": 311.1,
+              "baseline": 358.6
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "emg_soi",
+          "label": "ซอย",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 328.0,
+              "x1": 419.7,
+              "baseline": 358.6
+            }
+          ]
+        },
+        {
+          "key": "emg_subdistrict",
+          "label": "ตำบล",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 442.8,
+              "x1": 534.4,
+              "baseline": 358.6
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "emg_district",
+          "label": "อำเภอ",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 134.8,
+              "x1": 252.6,
+              "baseline": 375.6
+            }
+          ]
+        },
+        {
+          "key": "emg_province",
+          "label": "จังหวัด",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 281.0,
+              "x1": 413.6,
+              "baseline": 375.6
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "emg_postcode",
+          "label": "รหัสไปรษณีย์",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 468.0,
+              "x1": 531.8,
+              "baseline": 375.6
+            }
+          ],
+          "maxChars": 5
+        },
+        {
+          "key": "emg_phone",
+          "label": "โทรศัพท์",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 144.1,
+              "x1": 262.0,
+              "baseline": 392.6
+            }
+          ],
+          "inline": true
+        },
+        {
+          "key": "emg_fax",
+          "label": "โทรสาร",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 292.4,
+              "x1": 444.6,
+              "baseline": 392.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "แผนที่แสดงตำแหน่งที่พัก",
+      "fields": [
+        {
+          "key": "map_image",
+          "label": "รูปแผนที่ (PNG หรือ JPG)",
+          "kind": "image",
+          "slots": [],
+          "imageArea": {
+            "page": 0,
+            "x": 74.4,
+            "y": 454.5,
+            "width": 460.80000000000007,
+            "height": 174.79999999999995
+          }
+        },
+        {
+          "key": "map_note",
+          "label": "ข้อความบนแผนที่ (ไม่บังคับ)",
+          "kind": "text",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 75.9,
+              "x1": 533.7,
+              "baseline": 470.3
+            }
+          ],
+          "maxChars": 80,
+          "inkKey": "map_ink"
+        },
+        {
+          "key": "map_ink",
+          "label": "สีข้อความบนแผนที่",
+          "kind": "ink",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "title": "ท้ายเอกสาร",
+      "fields": [
+        {
+          "key": "sign_date",
+          "label": "วันที่",
+          "kind": "date",
+          "slots": [
+            {
+              "page": 0,
+              "x0": 348.1,
+              "x1": 503.1,
+              "baseline": 708.2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

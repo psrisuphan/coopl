@@ -8,10 +8,9 @@ function linkOf(id: string) {
   return listFillableDocuments().find((document) => document.id === id)?.to;
 }
 
-it("opens a supported form here and the others in the original app", () => {
+it("opens a supported form here and the daily log in the original app", () => {
   expect(linkOf("pt01")).toBe("/documents/pt01");
   expect(linkOf("pt02")).toBe("https://coopl-daily.streamlit.app/log");
-  expect(linkOf("pt03")).toBe("https://coopl-daily.streamlit.app/doc-cpe-pt-03");
 });
 
 it("offers every document as a PDF and a Word file with a readable name", () => {

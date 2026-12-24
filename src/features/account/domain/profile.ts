@@ -9,6 +9,7 @@ export interface ProfileDetails {
 }
 
 export interface Profile extends ProfileDetails {
+  id: string;
   /** From the Google account. */
   googleName: string;
   email: string;

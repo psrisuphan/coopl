@@ -15,6 +15,7 @@ const DETAIL_COLUMNS: Record<keyof ProfileDetails, string> = {
 };
 const COLUMNS: Record<keyof Profile, string> = {
   ...DETAIL_COLUMNS,
+  id: "id",
   googleName: "name",
   email: "email",
 };

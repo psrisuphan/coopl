@@ -27,6 +27,8 @@ export type Account = AccountState & {
   signOut: () => Promise<void>;
 };
 
+export type SignedInAccount = Extract<Account, { status: "signed-in" }>;
+
 const AccountContext = createContext<Account | null>(null);
 
 function useAccountState(signInFailed: boolean): AccountState {

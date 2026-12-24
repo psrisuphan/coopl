@@ -7,6 +7,7 @@ import {
 } from "@/features/account/domain/profile";
 
 const profile: Profile = {
+  id: "1",
   googleName: "Somchai",
   email: "somchai@example.com",
   internshipStart: "2026-11-02",

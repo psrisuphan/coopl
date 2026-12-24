@@ -24,7 +24,8 @@
               "x1": 311.1,
               "baseline": 357.4
             }
-          ]
+          ],
+          "studentKey": "name"
         },
         {
           "key": "student_id",
@@ -38,7 +39,8 @@
               "baseline": 357.4
             }
           ],
-          "inline": true
+          "inline": true,
+          "studentKey": "studentId"
         },
         {
           "key": "company",

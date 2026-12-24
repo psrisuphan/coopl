@@ -535,7 +535,8 @@
               "x1": 523.4,
               "baseline": 349.8
             }
-          ]
+          ],
+          "studentKey": "name"
         },
         {
           "key": "job_position",

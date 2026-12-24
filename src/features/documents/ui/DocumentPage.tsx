@@ -7,7 +7,7 @@ import { PageBody } from "@/shared/ui/PageBody";
 import { PageTitle } from "@/shared/ui/PageTitle";
 import { useDocumentForm } from "../controllers/useDocumentForm";
 import { fieldPage } from "../domain/formLayout";
-import type { Field, FormId } from "../domain/types";
+import type { Field, FormId, Student } from "../domain/types";
 import styles from "./DocumentPage.module.css";
 import { DocumentPreview, type PageTarget } from "./DocumentPreview";
 import { DownloadPanel } from "./DownloadPanel";
@@ -18,10 +18,12 @@ const INK_LABEL = "สีตัวอักษรในเอกสาร";
 
 interface DocumentPageProps {
   formId: FormId;
+  /** Fills in the name and student id. */
+  student?: Student;
 }
 
-export function DocumentPage({ formId }: DocumentPageProps) {
-  const editor = useDocumentForm(formId);
+export function DocumentPage({ formId, student }: DocumentPageProps) {
+  const editor = useDocumentForm(formId, student);
   const [previewTarget, setPreviewTarget] = useState<PageTarget>({ page: 0 });
   const title = `${editor.document.code} · ${editor.document.title}`;
 

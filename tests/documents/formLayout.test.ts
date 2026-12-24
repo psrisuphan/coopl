@@ -46,6 +46,15 @@ describe("PT-03 map", () => {
   it("starts with the university filled in", () => {
     expect(defaultValues(form)).toEqual({ university: "เกษตรศาสตร์" });
   });
+
+  it("fills in what the profile knows about the student", () => {
+    const student = { name: "สมชาย ใจดี", studentId: "" };
+
+    expect(defaultValues(form, student)).toEqual({
+      university: "เกษตรศาสตร์",
+      name: "สมชาย ใจดี",
+    });
+  });
 });
 
 describe("PT-05 work plan", () => {

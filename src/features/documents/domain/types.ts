@@ -47,6 +47,12 @@ export interface Area extends Size {
   y: number;
 }
 
+/** What we know about the student who is signed in. */
+export interface Student {
+  name: string;
+  studentId: string;
+}
+
 export interface FieldOption {
   value: string;
   label: string;
@@ -66,6 +72,8 @@ export interface Field {
   inline?: boolean;
   maxChars?: number;
   defaultValue?: string;
+  /** Filled in from the signed-in student's profile. */
+  studentKey?: keyof Student;
   /** Written in the middle of its slot instead of at the start. */
   centred?: boolean;
   /** The text is printed again here, centred, e.g. under a signature line. */

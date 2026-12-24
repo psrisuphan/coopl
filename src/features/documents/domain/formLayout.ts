@@ -14,6 +14,7 @@ import type {
   Picture,
   PlacedPicture,
   PlacedText,
+  Student,
 } from "./types";
 import { layoutWorkPlan } from "./workPlan";
 
@@ -22,9 +23,13 @@ export function formFields(form: DocumentForm): Field[] {
 }
 
 /** What an untouched form contains. */
-export function defaultValues(form: DocumentForm): FormValues {
-  const fields = formFields(form).filter((field) => field.defaultValue);
-  return Object.fromEntries(fields.map((field) => [field.key, field.defaultValue!]));
+export function defaultValues(form: DocumentForm, student?: Student): FormValues {
+  const values: FormValues = {};
+  for (const { key, defaultValue, studentKey } of formFields(form)) {
+    const value = (studentKey && student?.[studentKey]) || defaultValue;
+    if (value) values[key] = value;
+  }
+  return values;
 }
 
 /** The page a field is printed on, if it is printed at all. */

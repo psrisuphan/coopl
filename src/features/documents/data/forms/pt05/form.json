@@ -25,6 +25,7 @@
               "baseline": 157.8
             }
           ],
+          "studentKey": "name",
           "repeatSlot": {
             "page": 1,
             "x0": 204.5,
@@ -44,7 +45,8 @@
               "baseline": 157.8
             }
           ],
-          "inline": true
+          "inline": true,
+          "studentKey": "studentId"
         },
         {
           "key": "company",

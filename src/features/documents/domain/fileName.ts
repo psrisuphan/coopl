@@ -1,13 +1,14 @@
-import type { DocumentInfo } from "./types";
+import type { DocumentInfo, Student } from "./types";
 
 const PDF_SUFFIX = ".pdf";
 const FALLBACK_NAME = "document";
 const UNSAFE_CHARACTERS = /[\\/:*?"<>|\x00-\x1f]/g;
 const SPACES_OR_DOTS_AT_ENDS = /^[ .]+|[ .]+$/g;
 
-/** Suggested name; the student replaces the placeholder words. */
-export function defaultFileName(document: DocumentInfo): string {
-  return `${document.code.replace("CPE-", "")}_รหัสนิสิต_ชื่อ`;
+/** Suggested name, with placeholder words for what we do not know. */
+export function defaultFileName(document: DocumentInfo, student?: Student): string {
+  const shortCode = document.code.replace("CPE-", "");
+  return `${shortCode}_${student?.studentId || "รหัสนิสิต"}_${student?.name || "ชื่อ"}`;
 }
 
 export function fileExtension(fileName: string): string {

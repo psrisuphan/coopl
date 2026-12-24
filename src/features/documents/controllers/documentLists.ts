@@ -1,4 +1,3 @@
-import { LEGACY_LINKS } from "@/shared/config/legacyApp";
 import { ROUTES } from "@/shared/config/routes";
 import { blankFileName, blankPdf, fileExtension } from "../domain/fileName";
 import { isFormId, type DocumentInfo } from "../domain/types";
@@ -14,7 +13,7 @@ const FORMAT_LABELS: Record<string, string> = {
 function openingLink({ id }: DocumentInfo): { to: string; action: string } {
   return isFormId(id)
     ? { to: ROUTES.document(id), action: "เริ่มกรอก" }
-    : { to: LEGACY_LINKS.dailyLog, action: "เปิดบันทึกรายวันในระบบเดิม" };
+    : { to: ROUTES.dailyLog, action: "เปิดบันทึกงานรายวัน" };
 }
 
 /** Every document with the place where it can be filled in. */

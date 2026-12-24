@@ -1,0 +1,47 @@
+import { Panel } from "@/shared/components/Panel/Panel";
+import type { Day } from "@/shared/lib/days";
+import type { CalendarWeek } from "../../models/CalendarWeek";
+import styles from "./MonthView.module.css";
+
+interface MonthViewProps {
+  weeks: CalendarWeek[];
+  onOpen: (day: Day) => void;
+}
+
+/** A month as a wall calendar. Clicking a day opens its record. */
+export function MonthView({ weeks, onOpen }: MonthViewProps) {
+  return (
+    <Panel>
+      <div className={styles.month}>
+        {weeks[0]?.days.map(({ day, weekday }) => (
+          // Every day button already says its weekday.
+          <span key={day} className={styles.weekday} aria-hidden="true">
+            {weekday}
+          </span>
+        ))}
+        {weeks.flatMap(({ days }) =>
+          days.map((day) => (
+            <button
+              key={day.day}
+              type="button"
+              className={styles.day}
+              data-kind={day.kind}
+              data-outside={day.isOutside || undefined}
+              aria-current={day.isToday ? "date" : undefined}
+              aria-label={day.description}
+              title={day.text}
+              onClick={() => onOpen(day.day)}
+            >
+              <span className={styles.number}>{day.label}</span>
+              {day.text && (
+                <span className={styles.entry} data-status={day.kind}>
+                  {day.text}
+                </span>
+              )}
+            </button>
+          )),
+        )}
+      </div>
+    </Panel>
+  );
+}

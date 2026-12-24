@@ -1,0 +1,40 @@
+.toolbar {
+  position: relative;
+  z-index: 1; /* keeps the month picker above the calendar */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.8rem 1rem;
+  align-items: center;
+}
+
+.toolbar > :nth-child(even) {
+  justify-self: end;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+  align-items: center;
+  font-size: var(--text-heading);
+}
+
+.title span {
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--glass-button);
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+@container (max-width: 40rem) {
+  .toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .toolbar > :nth-child(even) {
+    justify-self: stretch;
+  }
+}

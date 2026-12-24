@@ -1,0 +1,19 @@
+.picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  align-items: center;
+  text-align: center;
+}
+
+.picker button {
+  padding-inline: 0.4rem;
+}
+
+.picker strong {
+  white-space: nowrap;
+}
+
+.today {
+  grid-column: 1 / -1;
+}

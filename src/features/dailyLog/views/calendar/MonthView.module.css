@@ -1,0 +1,107 @@
+.month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--color-line); /* shows through the gaps as grid lines */
+}
+
+.weekday {
+  padding: 0.6rem 0.3rem;
+  background: var(--color-background);
+  color: var(--color-text-muted);
+  font-size: var(--text-tiny);
+  font-weight: 650;
+  text-align: center;
+}
+
+.weekday:nth-child(7n + 1),
+.day:nth-child(7n + 1),
+.weekday:nth-child(7n),
+.day:nth-child(7n) {
+  background: color-mix(in srgb, var(--color-background), var(--color-line) 55%);
+}
+
+.weekday:nth-child(7n + 1),
+.weekday:nth-child(7n) {
+  color: var(--color-public_holiday-text);
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  align-items: stretch;
+  min-height: 6.3rem;
+  padding: 0.4rem 0.35rem;
+  border: 0;
+  background: var(--color-paper);
+  text-align: left;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.day:hover,
+.day:nth-child(n):hover {
+  background: var(--color-accent-wash);
+}
+
+.day:focus-visible {
+  outline-offset: -3px;
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  align-self: start;
+  min-width: 1.8rem;
+  height: 1.8rem;
+  padding: 0 0.3rem;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-soft);
+  font-size: 0.8rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.day[data-outside] {
+  opacity: 0.45;
+}
+
+.day[aria-current="date"] .number {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 650;
+}
+
+.entry {
+  overflow: hidden;
+  padding: 0.25rem 0.5rem;
+  border-left: 3px solid color-mix(in srgb, var(--status-color), white 20%);
+  border-radius: 0.6rem;
+  background: var(--status-soft);
+  color: var(--status-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A holiday that nobody recorded is only a hint. */
+.day[data-kind="holiday"] .entry {
+  background: color-mix(in srgb, var(--status-soft), white 45%);
+}
+
+@container (max-width: 40rem) {
+  .day {
+    min-height: 4.4rem;
+    padding: 0.25rem 0.15rem;
+  }
+
+  .entry {
+    padding: 0.15rem 0.25rem;
+    font-size: 0.62rem;
+  }
+}

@@ -1,0 +1,29 @@
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.counts li {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-pill);
+  background: var(--glass-button);
+  color: var(--color-text-soft);
+  font-size: 0.8rem;
+}
+
+.counts li::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--status-color);
+}
+
+.counts strong {
+  color: var(--color-text);
+}

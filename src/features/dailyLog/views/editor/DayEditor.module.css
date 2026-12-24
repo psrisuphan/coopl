@@ -1,0 +1,27 @@
+.editor {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.hints span {
+  padding: 0.25rem 0.65rem;
+  border-radius: 0.8rem;
+  background: var(--status-soft, var(--color-line));
+  color: var(--status-text, var(--color-text-muted));
+  font-size: 0.78rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.actions > :first-child {
+  flex: 1;
+}

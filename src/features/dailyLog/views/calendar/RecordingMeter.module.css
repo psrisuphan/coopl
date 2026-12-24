@@ -1,0 +1,83 @@
+.meter {
+  display: grid;
+  gap: 0.45rem;
+  max-width: 31rem;
+  padding: 0.6rem 1.05rem 0.7rem;
+  border-radius: var(--radius-card);
+  background: var(--glass-panel);
+  box-shadow: var(--shadow-panel);
+}
+
+.meter dl {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+}
+
+.meter dl > div + div {
+  padding-left: 1rem;
+  border-left: 1px solid var(--color-hairline);
+}
+
+.meter dt {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.meter [data-figure="recorded"] dt::before,
+.meter [data-figure="pending"] dt::before {
+  content: "";
+  width: 0.48rem;
+  height: 0.48rem;
+  border: 1.5px solid var(--color-text-faint);
+  border-radius: 50%;
+}
+
+.meter [data-figure="recorded"] dt::before {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+.meter dd {
+  font-size: 1.55rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.meter [data-figure="recorded"] dd {
+  color: var(--color-accent);
+}
+
+.meter [data-figure="pending"] dd {
+  color: var(--color-leave-text);
+}
+
+.meter small {
+  margin-left: 0.25rem;
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+@media (max-width: 48rem) {
+  .meter {
+    padding-inline: 0.7rem;
+  }
+
+  .meter dl > div + div {
+    padding-left: 0.6rem;
+  }
+
+  .meter dt {
+    font-size: 0.66rem;
+  }
+
+  .meter dd {
+    font-size: 1.2rem;
+  }
+}

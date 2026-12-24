@@ -1,29 +1,41 @@
 # coopl
 
-เว็บกรอกเอกสารสหกิจศึกษา CPE-PT สร้าง PDF ในเบราว์เซอร์ ข้อมูลที่กรอกในแบบฟอร์มไม่ถูกส่งออกจากเครื่อง
+A web app for cooperative education students. The interface is in Thai.
 
-เข้าสู่ระบบด้วย Google เพื่อบันทึกงานรายวัน และให้เว็บช่วยกรอกชื่อกับรหัสนิสิต ข้อมูลสองส่วนนี้เก็บใน Supabase
+Live site: https://psrisuphan.github.io/coopl/
 
-- **เอกสาร:** กรอกได้ทุกแบบฟอร์ม (CPE-PT-01 และ 03–09) โดยไม่ต้องเข้าสู่ระบบ
-- **บันทึกงานรายวัน (CPE-PT-02):** ปฏิทิน, ส่งออก CSV/Excel และรายงานรายเดือน ต้องเข้าสู่ระบบ
+- **Documents:** fill in forms CPE-PT-01 and CPE-PT-03 to 09 with a live preview, then download a PDF. No account is needed. The PDF is made in the browser, and what you type into a form never leaves your device.
+- **Daily log (CPE-PT-02):** record each day on a calendar, export it to CSV or Excel, and print monthly reports. This requires signing in with Google.
+- **Profile:** the internship dates used by the daily log, and the name and student ID that fill in the forms.
 
-## เริ่มใช้งาน
+This is a personal project, not an official university system.
+
+## Getting started
+
+Requires Node.js 24 or later.
 
 ```bash
 npm install
 npm run dev
 ```
 
-| คำสั่ง | ใช้ทำอะไร |
+Documents work right away. To enable sign-in and the daily log, follow [docs/SETUP.md](docs/SETUP.md).
+
+| Command | Purpose |
 |---|---|
-| `npm run dev` | เปิดเว็บระหว่างพัฒนา |
-| `npm test` | ตรวจกฎ, PDF และทิศทาง import |
-| `npm run build` | ตรวจ type แล้วสร้างไฟล์ใน `dist/` |
+| `npm run dev` | Start the development server |
+| `npm test` | Test the rules, PDF output, database access and layer boundaries |
+| `npm run build` | Type-check, then build the site into `dist/` |
 
-## Deploy
+## Deployment
 
-`.github/workflows/site.yml` ทดสอบทุก PR และเผยแพร่ `main` ไป GitHub Pages ต้องตั้ง **Settings → Pages → Source** เป็น **GitHub Actions** หนึ่งครั้ง
+Every push to `main` is tested and published to GitHub Pages by `.github/workflows/site.yml`. Pull requests are tested but not published.
 
-ถ้ายังไม่ได้ตั้งค่า Supabase เว็บจะทำงานตามปกติโดยไม่มีปุ่มเข้าสู่ระบบ ขั้นตอนอยู่ที่ [docs/SETUP_LOGIN.md](docs/SETUP_LOGIN.md)
+## Documentation
 
-โครงสร้างและแนวทางการเขียนโค้ดอยู่ที่ [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+| Document | Contents |
+|---|---|
+| [Architecture](docs/ARCHITECTURE.md) | Layers, where each rule lives, and how to change forms |
+| [Setup](docs/SETUP.md) | Configuring Supabase, Google sign-in and GitHub |
+| [Database](docs/database/README.md) | Tables, access rules and migrations |
+| [API](docs/api/README.md) | Every request the site makes |

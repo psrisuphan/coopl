@@ -3,10 +3,17 @@ import { expect, it } from "vitest";
 
 /** Which layers each layer of a feature may import. See docs/ARCHITECTURE.md. */
 const ALLOWED_IMPORTS: Record<string, string[]> = {
+  models: ["models"],
+  interfaces: ["models"],
+  rules: ["rules", "models", "data"],
+  repositories: ["repositories", "interfaces", "models", "rules", "domain", "data"],
+  services: ["services", "interfaces", "models", "rules", "repositories", "domain"],
+  "container.ts": ["services", "repositories"],
+  handlers: ["services", "models", "rules"],
+  controllers: ["controllers", "handlers", "services", "models", "rules", "repositories", "domain"],
+  views: ["views", "controllers", "models", "rules", "data"],
+  // The folders below are being replaced by the ones above.
   domain: ["domain", "data"],
-  repositories: ["repositories", "domain", "data"],
-  services: ["services", "repositories", "domain"],
-  controllers: ["controllers", "services", "repositories", "domain"],
   ui: ["ui", "controllers", "domain"],
 };
 

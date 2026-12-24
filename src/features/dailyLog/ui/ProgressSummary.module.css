@@ -1,0 +1,41 @@
+.summary {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 32rem;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+
+.stats div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.stats dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.stats dd {
+  margin: 0;
+  font-size: var(--text-title);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.progress {
+  color: var(--color-text-soft);
+  font-size: var(--text-small);
+}
+
+.progress progress {
+  display: block;
+  width: 100%;
+  accent-color: var(--color-accent);
+}

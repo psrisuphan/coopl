@@ -4,7 +4,7 @@ import { CardGrid } from "@/shared/ui/CardGrid";
 import { LinkCard } from "@/shared/ui/LinkCard";
 import { PageBody } from "@/shared/ui/PageBody";
 import { PageHero } from "@/shared/ui/PageHero";
-import heroArt from "../assets/hero-daily-log.svg";
+import heroArt from "@/shared/assets/art/hero-daily-log.svg";
 import dailyLogArt from "../assets/portal-daily-log.svg";
 import documentsArt from "../assets/portal-documents.svg";
 

@@ -42,11 +42,23 @@ import ได้เฉพาะ layer ที่อยู่ต่ำกว่า
 
 ตัวอย่างบนจอและ PDF วาดจากผลของ `layoutForm()` ชุดเดียวกัน จึงไม่ต้องแก้ตำแหน่งสองที่
 
+## ฟอร์มเป็นข้อมูล ไม่ใช่โค้ด
+
+ไม่มีโค้ดแยกรายฟอร์ม ความต่างของแต่ละฟอร์มอยู่ใน `form.json` และกฎแต่ละแบบมีโค้ดชุดเดียว
+
+| ใน `form.json` | ผล | กฎอยู่ที่ |
+|---|---|---|
+| `centred` | จัดกลางช่อง | `domain/placement.ts` |
+| `repeatSlot` | พิมพ์ซ้ำในวงเล็บใต้ลายเซ็น | `domain/formLayout.ts` |
+| `options[].markSlot` | กา X หน้าตัวเลือก | `domain/formLayout.ts` |
+| `imageArea`, `inkKey` | วางรูปในกรอบ, สีเฉพาะช่อง | `domain/formLayout.ts` |
+| `workPlan` | กา X ตามช่วงสัปดาห์ (PT-05) | `domain/workPlan.ts` |
+| `scoreTotals` | รวมคะแนนของเจ้าหน้าที่ (PT-07, PT-08) | `domain/scoreTotals.ts` |
+
 ## เพิ่มฟอร์ม
 
-1. เพิ่มฟอร์มใน `FORM_IDS` ของ `scripts/export_web_data.py` ใน repo `coopL-daily` แล้วรันสคริปต์
-2. เพิ่มชื่อใน `FORM_IDS` (`domain/types.ts`) และไฟล์ของฟอร์มใน `repositories/formRepository.ts`
-3. เพิ่ม golden test ของฟอร์มนั้น
+1. เพิ่มฟอร์มใน `FORM_IDS` และ `form_rules()` ของ `scripts/export_web_data.py` ใน repo `coopL-daily` แล้วรันสคริปต์
+2. เพิ่มชื่อใน `FORM_IDS` ของ `domain/types.ts` หน้าเว็บ, ลิงก์ และ golden test จะรวมฟอร์มนั้นให้เอง
 
 ## แนวทาง
 

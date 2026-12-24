@@ -1,0 +1,20 @@
+import type { DraftRepository } from "../interfaces/DraftRepository";
+import type { FormRepository } from "../interfaces/FormRepository";
+import type { Draft } from "../models/Draft";
+import type { FormId } from "../models/FormId";
+import { DEFAULT_INK, isInkName } from "../rules/inks";
+
+/** Opens forms, and remembers what was typed into them. */
+export function createDocumentFormService(forms: FormRepository, drafts: DraftRepository) {
+  return {
+    getForm: forms.getForm,
+    getPageImages: forms.getPageImages,
+    saveDraft: drafts.save,
+
+    /** The saved draft, or an empty one. */
+    loadDraft(id: FormId): Draft {
+      const { values = {}, ink } = drafts.load(id);
+      return { values, ink: isInkName(ink) ? ink : DEFAULT_INK };
+    },
+  };
+}

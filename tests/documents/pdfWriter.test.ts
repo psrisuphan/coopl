@@ -1,9 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { PDFDocument } from "pdf-lib";
 import { expect, it } from "vitest";
-import { layoutForm } from "@/features/documents/domain/formLayout";
-import { FORM_IDS } from "@/features/documents/domain/types";
-import { getForm } from "@/features/documents/repositories/formRepository";
+import { FORM_IDS } from "@/features/documents/models/FormId";
+import { bundledFormRepository } from "@/features/documents/repositories/bundledFormRepository";
+import { layoutForm } from "@/features/documents/rules/formLayout";
 import { writePdf } from "@/features/documents/services/pdfWriter";
 
 const MAX_ADDED_SIZE = 300_000; // the font must be subset, not embedded whole
@@ -14,7 +14,7 @@ function readTemplate(id: string) {
 }
 
 it.each(FORM_IDS)("writes %s with the same pages as the blank form", async (id) => {
-  const form = getForm(id);
+  const form = bundledFormRepository.getForm(id);
   const [template, font] = await Promise.all([
     readTemplate(id),
     readFile("src/shared/assets/fonts/THSarabunNew.ttf"),

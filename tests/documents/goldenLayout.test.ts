@@ -1,13 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { layoutForm } from "@/features/documents/domain/formLayout";
-import { textWidth } from "@/features/documents/domain/textFitting";
-import {
-  FORM_IDS,
-  type FormValues,
-  type PlacedText,
-  type Slot,
-} from "@/features/documents/domain/types";
-import { getForm } from "@/features/documents/repositories/formRepository";
+import { FORM_IDS } from "@/features/documents/models/FormId";
+import type { PlacedText } from "@/features/documents/models/FormLayout";
+import type { FormValues } from "@/features/documents/models/FormValues";
+import type { Slot } from "@/features/documents/models/Slot";
+import { bundledFormRepository } from "@/features/documents/repositories/bundledFormRepository";
+import { layoutForm } from "@/features/documents/rules/formLayout";
+import { textWidth } from "@/features/documents/rules/textFitting";
 
 interface Placement {
   text: string;
@@ -62,7 +60,7 @@ it("finds the golden files", () => {
  */
 describe.each(goldenForms)("$id matches the original app", ({ id, cases }) => {
   it.each(cases)("$name", ({ values, placements, overflow }) => {
-    const { texts, problems } = layoutForm(getForm(id), values);
+    const { texts, problems } = layoutForm(bundledFormRepository.getForm(id), values);
 
     const expected = placements.map((placement) => ({
       ...placement,

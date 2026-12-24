@@ -1,7 +1,8 @@
 import fontkit from "@pdf-lib/fontkit";
 import { PDFDocument, rgb, type RGB } from "pdf-lib";
-import { INKS, type InkName } from "../domain/inks";
-import type { FormLayout } from "../domain/types";
+import type { FormLayout } from "../models/FormLayout";
+import type { InkName } from "../models/InkName";
+import { INKS } from "../rules/inks";
 
 interface PdfInput {
   template: ArrayBuffer | Uint8Array;

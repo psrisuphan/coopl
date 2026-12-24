@@ -1,0 +1,29 @@
+import type { Day } from "@/shared/lib/days";
+import type { Updater } from "@/shared/lib/updater";
+import { entryService } from "../container";
+import type { Entry, EntryMap } from "../models/Entry";
+import { withEntry, withoutDay } from "../rules/entries";
+
+interface Dependencies {
+  ownerId: string;
+  updateEntries: Updater<EntryMap>;
+  /** Called before a change is sent, so that older data is not shown over it. */
+  onChange: () => void;
+}
+
+/** Changes an entry in the database first, then on screen. */
+export function createEntryHandlers({ ownerId, updateEntries, onChange }: Dependencies) {
+  return {
+    async save(entry: Entry): Promise<void> {
+      onChange();
+      const saved = await entryService.saveEntry(ownerId, entry);
+      updateEntries((entries) => withEntry(entries, saved));
+    },
+
+    async remove(day: Day): Promise<void> {
+      onChange();
+      await entryService.removeEntry(ownerId, day);
+      updateEntries((entries) => withoutDay(entries, day));
+    },
+  };
+}

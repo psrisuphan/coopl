@@ -1,0 +1,43 @@
+import type { Day } from "@/shared/lib/days";
+import type { Entry, EntryMap, EntryStatus } from "../models/Entry";
+import type { StatusCount } from "../models/StatusCount";
+
+/** Names of the statuses, in the order shown to the user. */
+export const STATUS_LABELS: Record<EntryStatus, string> = {
+  working: "ทำงาน",
+  leave: "ลา",
+  public_holiday: "วันหยุดราชการ",
+};
+
+export const STATUSES = Object.keys(STATUS_LABELS) as EntryStatus[];
+
+export const DEFAULT_STATUS: EntryStatus = "working";
+
+export function toEntryMap(entries: Iterable<Entry>): EntryMap {
+  const sorted = [...entries].sort((a, b) => (a.day < b.day ? -1 : 1));
+  return new Map(sorted.map((entry) => [entry.day, entry]));
+}
+
+export function withEntry(entries: EntryMap, entry: Entry): EntryMap {
+  return toEntryMap([...withoutDay(entries, entry.day).values(), entry]);
+}
+
+export function withoutDay(entries: EntryMap, day: Day): EntryMap {
+  return toEntryMap([...entries.values()].filter((entry) => entry.day !== day));
+}
+
+/** How many of the days are recorded with each status, in display order. */
+export function countStatuses(days: Day[], entries: EntryMap): StatusCount[] {
+  return STATUSES.map((status) => ({
+    status,
+    label: STATUS_LABELS[status],
+    count: days.filter((day) => entries.get(day)?.status === status).length,
+  }));
+}
+
+/** Entries from `start` to `end`. An empty bound means no limit. */
+export function entriesInRange(entries: EntryMap, start: Day, end: Day): Entry[] {
+  return [...entries.values()].filter(
+    ({ day }) => (!start || day >= start) && (!end || day <= end),
+  );
+}

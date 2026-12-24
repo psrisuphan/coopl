@@ -1,0 +1,11 @@
+import type { Day } from "@/shared/lib/days";
+import type { Entry } from "../models/Entry";
+
+/** Where entries are kept. `ownerId` is the id of the owner's profile. */
+export interface EntryRepository {
+  /** Every entry of one owner, oldest first. */
+  list(ownerId: string): Promise<Entry[]>;
+  /** Adds the entry, or replaces the one already on that day. */
+  save(ownerId: string, entry: Entry): Promise<void>;
+  remove(ownerId: string, day: Day): Promise<void>;
+}

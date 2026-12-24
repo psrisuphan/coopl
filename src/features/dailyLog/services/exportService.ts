@@ -1,7 +1,8 @@
 import { readColorToken } from "@/shared/lib/colorToken";
-import type { Entry, EntryStatus } from "../domain/entry";
-import { toCsv } from "../domain/exportTable";
-import { buildWorkbook, type WorkbookColors } from "./workbook";
+import type { Entry, EntryStatus } from "../models/Entry";
+import type { WorkbookColors } from "../models/WorkbookColors";
+import { toCsv } from "../rules/exportTable";
+import { buildWorkbook } from "./workbook";
 
 export function createCsv(entries: Entry[]): Blob {
   return new Blob([toCsv(entries)], { type: "text/csv;charset=utf-8" });

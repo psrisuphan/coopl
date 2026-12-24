@@ -1,14 +1,7 @@
 import type { Cell, Row, SheetData } from "write-excel-file/browser";
-import type { Entry, EntryStatus } from "../domain/entry";
-import { EXPORT_HEADERS, toExportRow } from "../domain/exportTable";
-
-/** Colours as "#RRGGBB". */
-export interface WorkbookColors {
-  accent: string;
-  onAccent: string;
-  line: string;
-  status: Record<EntryStatus, { soft: string; text: string }>;
-}
+import type { Entry } from "../models/Entry";
+import type { WorkbookColors } from "../models/WorkbookColors";
+import { EXPORT_HEADERS, toExportRow } from "../rules/exportTable";
 
 const SHEET_NAME = "บันทึกของฉัน";
 const FONT = "Tahoma";

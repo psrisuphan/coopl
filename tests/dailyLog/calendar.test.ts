@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { dayKind, internshipWeeks, monthWeeks } from "@/features/dailyLog/domain/calendar";
-import { entriesInRange, toEntryMap, type Entry } from "@/features/dailyLog/domain/entry";
-import { holidayName } from "@/features/dailyLog/domain/workdays";
 import holidays from "@/features/dailyLog/data/holidays.json";
-import { today } from "@/shared/lib/days";
+import type { Entry } from "@/features/dailyLog/models/Entry";
+import { dayKind, internshipWeeks } from "@/features/dailyLog/rules/calendar";
+import { entriesInRange, toEntryMap } from "@/features/dailyLog/rules/entries";
+import { holidayName } from "@/features/dailyLog/rules/workdays";
+import { monthWeeks, today } from "@/shared/lib/days";
 
 const entry = (day: string, status: Entry["status"] = "working"): Entry => ({
   day,

@@ -1,0 +1,38 @@
+import type { Day } from "@/shared/lib/days";
+import type { EntryMap } from "../models/Entry";
+import type { InternshipPeriod } from "../models/InternshipPeriod";
+import type { InternshipPhase } from "../models/InternshipProgress";
+import type { ProgressSummary } from "../models/ProgressSummary";
+import { STATUS_LABELS } from "./entries";
+import { measureProgress } from "./internship";
+
+/** What to say about today when nothing is recorded. */
+const UNRECORDED_TODAY: Record<InternshipPhase, ProgressSummary["today"]> = {
+  before: { tone: "off", text: "ยังไม่ถึงช่วงฝึกงาน" },
+  active: { tone: "todo", text: "วันนี้ยังไม่ได้บันทึก" },
+  after: { tone: "off", text: "วันนี้อยู่นอกช่วงฝึกงาน" },
+};
+
+/** Put the progress of an internship into words. */
+export function summarizeProgress(
+  period: InternshipPeriod,
+  entries: EntryMap,
+  today: Day,
+): ProgressSummary {
+  const progress = measureProgress(period, entries, today);
+  const entry = entries.get(today);
+  const isActive = progress.phase === "active";
+
+  return {
+    stats: [
+      { label: "สัปดาห์", value: isActive ? `${progress.week}/${progress.totalWeeks}` : "—" },
+      { label: "บันทึกแล้ว", value: String(progress.recordedDays) },
+      { label: "วันทำงาน", value: `${progress.elapsedWorkdays}/${progress.totalWorkdays}` },
+    ],
+    percent: progress.elapsedPercent,
+    today: entry
+      ? { tone: "done", text: `วันนี้บันทึกแล้ว · ${STATUS_LABELS[entry.status]}` }
+      : UNRECORDED_TODAY[progress.phase],
+    nextStep: !isActive ? "เปิดบันทึกงาน" : entry ? "ดูบันทึกวันนี้" : "บันทึกวันนี้",
+  };
+}

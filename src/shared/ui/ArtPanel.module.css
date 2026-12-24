@@ -1,0 +1,11 @@
+.panel {
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--color-accent-soft), var(--color-surface));
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

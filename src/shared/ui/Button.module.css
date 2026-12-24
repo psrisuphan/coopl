@@ -1,0 +1,31 @@
+.button {
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.primary:hover:enabled {
+  background: var(--color-accent-hover);
+}
+
+.quiet {
+  background: transparent;
+  color: var(--color-accent);
+}
+
+.quiet:hover:enabled {
+  background: var(--color-accent-soft);
+}

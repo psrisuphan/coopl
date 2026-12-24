@@ -1,15 +1,20 @@
+import { useState } from "react";
 import { Link } from "react-router";
 import { ROUTES } from "@/shared/config/routes";
 import { Button } from "@/shared/ui/Button";
+import { FieldGroup } from "@/shared/ui/FieldGroup";
 import { PageBody } from "@/shared/ui/PageBody";
 import { PageTitle } from "@/shared/ui/PageTitle";
 import { useDocumentForm } from "../controllers/useDocumentForm";
-import type { FormId } from "../domain/types";
+import { fieldPage } from "../domain/formLayout";
+import type { Field, FormId } from "../domain/types";
 import styles from "./DocumentPage.module.css";
+import { DocumentPreview, type PageTarget } from "./DocumentPreview";
 import { DownloadPanel } from "./DownloadPanel";
 import { FormSection } from "./FormSection";
 import { InkPicker } from "./InkPicker";
-import { PagePreview } from "./PagePreview";
+
+const INK_LABEL = "สีตัวอักษรในเอกสาร";
 
 interface DocumentPageProps {
   formId: FormId;
@@ -17,8 +22,13 @@ interface DocumentPageProps {
 
 export function DocumentPage({ formId }: DocumentPageProps) {
   const editor = useDocumentForm(formId);
-  const { document, form, layout } = editor;
-  const title = `${document.code} · ${document.title}`;
+  const [previewTarget, setPreviewTarget] = useState<PageTarget>({ page: 0 });
+  const title = `${editor.document.code} · ${editor.document.title}`;
+
+  function showPageOf(field: Field) {
+    const page = fieldPage(field);
+    if (page !== undefined) setPreviewTarget({ page });
+  }
 
   return (
     <PageBody>
@@ -33,29 +43,21 @@ export function DocumentPage({ formId }: DocumentPageProps) {
 
       <div className={styles.columns}>
         <form className={styles.form} onSubmit={(event) => event.preventDefault()}>
-          {form.sections.map((section) => (
+          {editor.form.sections.map((section) => (
             <FormSection
               key={section.title}
               section={section}
-              values={editor.values}
-              problems={layout.problems}
-              onChange={editor.changeValue}
+              editor={editor}
+              onFocusField={showPageOf}
             />
           ))}
-          <InkPicker value={editor.ink} onChange={editor.setInk} />
+          <FieldGroup title={INK_LABEL}>
+            <InkPicker label={INK_LABEL} value={editor.ink} onChange={editor.setInk} />
+          </FieldGroup>
         </form>
 
         <aside className={styles.preview} aria-label="ตัวอย่างเอกสาร">
-          {form.pages.map((size, index) => (
-            <PagePreview
-              key={index}
-              pageNumber={index + 1}
-              size={size}
-              image={editor.pageImages[index]}
-              texts={layout.texts.filter((text) => text.page === index)}
-              ink={editor.ink}
-            />
-          ))}
+          <DocumentPreview editor={editor} target={previewTarget} />
           <DownloadPanel
             fileName={editor.fileName}
             onFileNameChange={editor.setFileName}

@@ -2,7 +2,7 @@ import fontAdvances from "../data/fontAdvances.json";
 import type { Slot } from "./types";
 
 const DEFAULT_FONT_SIZE = 16;
-const MIN_FONT_SIZE = 11;
+export const MIN_FONT_SIZE = 11;
 const FONT_SIZE_STEP = 0.5;
 
 /** Gap between the start of a dotted line and the text written on it. */
@@ -21,7 +21,7 @@ export function isPrintable(text: string): boolean {
   return [...text].every((character) => advances.has(character));
 }
 
-function textWidth(text: string, fontSize: number): number {
+export function textWidth(text: string, fontSize: number): number {
   const units = [...text].reduce(
     (total, character) => total + (advances.get(character) ?? 0),
     0,

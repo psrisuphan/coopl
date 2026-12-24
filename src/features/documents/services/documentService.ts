@@ -1,14 +1,12 @@
-import { layoutForm } from "../domain/formLayout";
-import { INKS, type InkName } from "../domain/inks";
-import type { FormId, FormValues } from "../domain/types";
-import { loadFormFont } from "../repositories/fontRepository";
+import type { InkName } from "../domain/inks";
+import type { FormId, FormLayout } from "../domain/types";
 import { getDocument, loadBlankPdf } from "../repositories/documentRepository";
-import { getForm } from "../repositories/formRepository";
+import { loadFormFont } from "../repositories/fontRepository";
 
 /** Build the finished document as a PDF file, entirely in the browser. */
 export async function createDocument(
   id: FormId,
-  values: FormValues,
+  layout: FormLayout,
   ink: InkName,
 ): Promise<Blob> {
   const [template, font, { writePdf }] = await Promise.all([
@@ -16,7 +14,6 @@ export async function createDocument(
     loadFormFont(),
     import("./pdfWriter"), // the PDF library is large, so load it on demand
   ]);
-  const { texts } = layoutForm(getForm(id), values);
-  const pdf = await writePdf({ template, font, texts, color: INKS[ink].color });
+  const pdf = await writePdf({ template, font, layout, ink });
   return new Blob([pdf], { type: "application/pdf" });
 }

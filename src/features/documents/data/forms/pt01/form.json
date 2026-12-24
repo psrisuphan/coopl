@@ -13,8 +13,6 @@
           "key": "name_th",
           "label": "ภาษาไทย",
           "kind": "text",
-          "inline": false,
-          "maxChars": null,
           "slots": [
             {
               "page": 0,
@@ -28,8 +26,6 @@
           "key": "name_en",
           "label": "ภาษาอังกฤษ",
           "kind": "text",
-          "inline": false,
-          "maxChars": null,
           "slots": [
             {
               "page": 0,
@@ -48,8 +44,6 @@
           "key": "address",
           "label": "ที่อยู่",
           "kind": "text",
-          "inline": false,
-          "maxChars": null,
           "slots": [
             {
               "page": 0,
@@ -69,8 +63,6 @@
           "key": "postcode",
           "label": "รหัสไปรษณีย์",
           "kind": "text",
-          "inline": false,
-          "maxChars": 5,
           "slots": [
             {
               "page": 0,
@@ -78,14 +70,13 @@
               "x1": 334,
               "baseline": 283.8
             }
-          ]
+          ],
+          "maxChars": 5
         },
         {
           "key": "website",
           "label": "เว็บไซต์หน่วยงาน (ถ้ามี)",
           "kind": "text",
-          "inline": true,
-          "maxChars": null,
           "slots": [
             {
               "page": 0,
@@ -93,14 +84,13 @@
               "x1": 520,
               "baseline": 283.8
             }
-          ]
+          ],
+          "inline": true
         },
         {
           "key": "department",
           "label": "หน่วยงานที่รับผิดชอบนิสิตสหกิจศึกษา",
           "kind": "text",
-          "inline": false,
-          "maxChars": null,
           "slots": [
             {
               "page": 0,
@@ -119,8 +109,6 @@
           "key": "co_name",
           "label": "ชื่อผู้ประสานงาน",
           "kind": "text",
-          "inline": false,
-          "maxChars": null,
           "slots": [
             {
               "page": 0,
@@ -134,8 +122,6 @@
           "key": "co_position",
           "label": "ตำแหน่ง",
           "kind": "text",
-          "inline": true,
-          "maxChars": null,
           "slots": [
             {
               "page": 0,
@@ -143,14 +129,13 @@
               "x1": 520,
               "baseline": 331.9
             }
-          ]
+          ],
+          "inline": true
         },
         {
           "key": "co_address",
           "label": "ที่อยู่/สถานที่ติดต่อ",
           "kind": "text",
-          "inline": false,
-          "maxChars": null,
           "slots": [
             {
               "page": 0,
@@ -170,8 +155,6 @@
           "key": "co_postcode",
           "label": "รหัสไปรษณีย์",
           "kind": "text",
-          "inline": false,
-          "maxChars": 5,
           "slots": [
             {
               "page": 0,
@@ -179,14 +162,13 @@
               "x1": 357,
               "baseline": 380.0
             }
-          ]
+          ],
+          "maxChars": 5
         },
         {
           "key": "co_phone",
           "label": "โทรศัพท์",
           "kind": "text",
-          "inline": true,
-          "maxChars": null,
           "slots": [
             {
               "page": 0,
@@ -194,14 +176,13 @@
               "x1": 518,
               "baseline": 380.0
             }
-          ]
+          ],
+          "inline": true
         },
         {
           "key": "co_email",
           "label": "E-mail",
           "kind": "text",
-          "inline": false,
-          "maxChars": null,
           "slots": [
             {
               "page": 0,
@@ -220,8 +201,6 @@
           "key": "ad_name",
           "label": "ชื่อพนักงานที่ปรึกษา",
           "kind": "text",
-          "inline": false,
-          "maxChars": null,
           "slots": [
             {
               "page": 0,
@@ -235,8 +214,6 @@
           "key": "ad_position",
           "label": "ตำแหน่ง",
           "kind": "text",
-          "inline": true,
-          "maxChars": null,
           "slots": [
             {
               "page": 0,
@@ -244,14 +221,13 @@
               "x1": 520,
               "baseline": 428.1
             }
-          ]
+          ],
+          "inline": true
         },
         {
           "key": "ad_address",
           "label": "ที่อยู่/สถานที่ติดต่อ",
           "kind": "text",
-          "inline": false,
-          "maxChars": null,
           "slots": [
             {
               "page": 0,
@@ -271,8 +247,6 @@
           "key": "ad_postcode",
           "label": "รหัสไปรษณีย์",
           "kind": "text",
-          "inline": false,
-          "maxChars": 5,
           "slots": [
             {
               "page": 0,
@@ -280,14 +254,13 @@
               "x1": 353,
               "baseline": 476.2
             }
-          ]
+          ],
+          "maxChars": 5
         },
         {
           "key": "ad_phone",
           "label": "โทรศัพท์",
           "kind": "text",
-          "inline": true,
-          "maxChars": null,
           "slots": [
             {
               "page": 0,
@@ -295,14 +268,13 @@
               "x1": 495,
               "baseline": 476.2
             }
-          ]
+          ],
+          "inline": true
         },
         {
           "key": "ad_email",
           "label": "E-mail",
           "kind": "text",
-          "inline": false,
-          "maxChars": null,
           "slots": [
             {
               "page": 0,

@@ -1,5 +1,7 @@
+import type { InkName } from "./inks";
+
 /** Forms this site can fill in. */
-const FORM_IDS = ["pt01"] as const;
+export const FORM_IDS = ["pt01"] as const;
 
 export type FormId = (typeof FORM_IDS)[number];
 
@@ -16,7 +18,7 @@ export interface DocumentInfo {
   blankFiles: string[];
 }
 
-/** One dotted line on the printed form, in PDF points from the top left. */
+/** One line of writing space on the page, in PDF points from the top left. */
 export interface Slot {
   page: number;
   x0: number;
@@ -24,15 +26,46 @@ export interface Slot {
   baseline: number;
 }
 
+export interface Size {
+  width: number;
+  height: number;
+}
+
+/** A box on a page, in PDF points from the top left. */
+export interface Area extends Size {
+  page: number;
+  x: number;
+  y: number;
+}
+
+export interface FieldOption {
+  value: string;
+  label: string;
+  /** Where to put an "X" when this option is chosen. */
+  markSlot?: Slot;
+}
+
+export type FieldKind = "text" | "textarea" | "date" | "choice" | "select" | "ink" | "image";
+
 export interface Field {
   key: string;
   label: string;
-  kind: "text";
-  /** Shares a row with the previous field on screen. */
-  inline: boolean;
-  maxChars: number | null;
+  kind: FieldKind;
   /** Long text continues from one slot to the next. */
   slots: Slot[];
+  /** Shares a row with the previous field on screen. */
+  inline?: boolean;
+  maxChars?: number;
+  defaultValue?: string;
+  /** Written in the middle of its slot instead of at the start. */
+  centred?: boolean;
+  /** The text is printed again here, centred, e.g. under a signature line. */
+  repeatSlot?: Slot;
+  /** Key of the "ink" field that colours this text. */
+  inkKey?: string;
+  /** Box that the uploaded picture must fit in. */
+  imageArea?: Area;
+  options?: FieldOption[];
 }
 
 export interface Section {
@@ -40,21 +73,55 @@ export interface Section {
   fields: Field[];
 }
 
-export interface PageSize {
-  width: number;
-  height: number;
+/** One topic of the PT-05 work plan and its row of week cells. */
+export interface WorkPlanRow {
+  topicKey: string;
+  startKey: string;
+  endKey: string;
+  numberSlot: Slot;
+  weekSlots: Slot[];
+}
+
+/** Scores that are added up, then divided to give the group its weight. */
+export interface ScoreGroup {
+  scoreKeys: string[];
+  divisor: number;
+  sumSlot: Slot;
+  resultSlot: Slot | null;
+}
+
+export interface ScoreTotals {
+  groups: ScoreGroup[];
+  grandTotalSlot: Slot | null;
 }
 
 export interface DocumentForm {
-  pages: PageSize[];
+  pages: Size[];
   sections: Section[];
+  workPlan?: WorkPlanRow[];
+  scoreTotals?: ScoreTotals;
 }
 
-/** What the user typed, by field key. */
+/** What the user entered, by field key. Dates are "YYYY-MM-DD". */
 export type FormValues = Record<string, string>;
 
-/** Why a field's text was left off the document. */
-export type FieldProblem = "too-long" | "unsupported-character";
+/** An uploaded picture, ready to put on the page. */
+export interface Picture extends Size {
+  /** JPEG as a data URL. */
+  url: string;
+}
+
+/** Uploaded pictures, by field key. */
+export type FormPictures = Record<string, Picture>;
+
+/** Why something the user entered was left off the document. */
+export type FieldProblem =
+  | "too-long"
+  | "unsupported-character"
+  | "end-before-start"
+  | "unreadable-picture";
+
+export type FieldProblems = Record<string, FieldProblem>;
 
 /** Text at its final position. The preview and the PDF both draw these. */
 export interface PlacedText {
@@ -63,9 +130,17 @@ export interface PlacedText {
   x: number;
   baseline: number;
   fontSize: number;
+  /** Overrides the colour chosen for the whole document. */
+  ink?: InkName;
+}
+
+/** A picture at its final position. */
+export interface PlacedPicture extends Area {
+  url: string;
 }
 
 export interface FormLayout {
   texts: PlacedText[];
-  problems: Record<string, FieldProblem>;
+  pictures: PlacedPicture[];
+  problems: FieldProblems;
 }

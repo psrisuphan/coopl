@@ -1,0 +1,9 @@
+/* A plain block, not a grid: grid rows ignore the pages' aspect ratio. */
+.pages {
+  max-height: var(--preview-height);
+  overflow-y: auto;
+}
+
+.pages > * + * {
+  margin-top: var(--space-2);
+}

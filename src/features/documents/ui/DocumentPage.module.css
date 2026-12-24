@@ -23,22 +23,22 @@
 /* Side by side: the heading, a whole page and the download controls fit in the window. */
 .preview {
   --space-around-page: 15rem;
-  --page-width: auto;
   --page-height: calc(100vh - var(--space-around-page));
+  --preview-height: var(--page-height);
   position: sticky;
   top: var(--space-3);
   align-self: start;
 }
 
-/* Stacked: the page uses the full width instead. */
+/* Stacked: pages use the full width and scroll with the window. */
 @container (max-width: 50rem) {
   .columns {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .preview {
-    --page-width: 100%;
-    --page-height: auto;
+    --page-height: 100rem; /* taller than any page, so width decides */
+    --preview-height: none;
     position: static;
   }
 }

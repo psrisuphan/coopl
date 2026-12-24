@@ -2,24 +2,24 @@
   {
     "name": "blank",
     "values": {
-      "name_th": "   ",
-      "name_en": "   ",
-      "address": "   ",
-      "postcode": "   ",
-      "website": "   ",
-      "department": "   ",
-      "co_name": "   ",
-      "co_position": "   ",
-      "co_address": "   ",
-      "co_postcode": "   ",
-      "co_phone": "   ",
-      "co_email": "   ",
-      "ad_name": "   ",
-      "ad_position": "   ",
-      "ad_address": "   ",
-      "ad_postcode": "   ",
-      "ad_phone": "   ",
-      "ad_email": "   "
+      "name_th": "",
+      "name_en": "",
+      "address": "",
+      "postcode": "",
+      "website": "",
+      "department": "",
+      "co_name": "",
+      "co_position": "",
+      "co_address": "",
+      "co_postcode": "",
+      "co_phone": "",
+      "co_email": "",
+      "ad_name": "",
+      "ad_position": "",
+      "ad_address": "",
+      "ad_postcode": "",
+      "ad_phone": "",
+      "ad_email": ""
     },
     "placements": [],
     "overflow": []
@@ -50,6 +50,8 @@
       {
         "text": "ที่ปรึกษา",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 116,
@@ -60,6 +62,8 @@
       {
         "text": "ที่ปรึกษา",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 131,
@@ -70,6 +74,8 @@
       {
         "text": "ที่ปรึกษา",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 89,
@@ -80,6 +86,8 @@
       {
         "text": "ที่ปรึกษา",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 279,
@@ -90,6 +98,8 @@
       {
         "text": "ที่ปรึกษา",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 428,
@@ -100,6 +110,8 @@
       {
         "text": "ที่ปรึกษา",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 218,
@@ -110,6 +122,8 @@
       {
         "text": "ที่ปรึกษา",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 136,
@@ -120,6 +134,8 @@
       {
         "text": "ที่ปรึกษา",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 324,
@@ -130,6 +146,8 @@
       {
         "text": "ที่ปรึกษา",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 143,
@@ -140,6 +158,8 @@
       {
         "text": "ที่ปรึกษา",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 288,
@@ -150,6 +170,8 @@
       {
         "text": "ที่ปรึกษา",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 389,
@@ -160,6 +182,8 @@
       {
         "text": "ที่ปรึกษา",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 103,
@@ -170,6 +194,8 @@
       {
         "text": "ที่ปรึกษา",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 150,
@@ -180,6 +206,8 @@
       {
         "text": "ที่ปรึกษา",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 371,
@@ -190,6 +218,8 @@
       {
         "text": "ที่ปรึกษา",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 143,
@@ -200,6 +230,8 @@
       {
         "text": "ที่ปรึกษา",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 293,
@@ -210,6 +242,8 @@
       {
         "text": "ที่ปรึกษา",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 385,
@@ -220,6 +254,8 @@
       {
         "text": "ที่ปรึกษา",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 103,
@@ -256,6 +292,8 @@
       {
         "text": "ป้าปิ่น น้ำใจ กตัญญู ผู้นิเทศ ปี่ ฝั่ง ฟ้า",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 116,
@@ -266,6 +304,8 @@
       {
         "text": "ป้าปิ่น น้ำใจ กตัญญู ผู้นิเทศ ปี่ ฝั่ง ฟ้า",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 131,
@@ -276,6 +316,8 @@
       {
         "text": "ป้าปิ่น น้ำใจ กตัญญู ผู้นิเทศ ปี่ ฝั่ง ฟ้า",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 89,
@@ -286,6 +328,8 @@
       {
         "text": "ป้าปิ่น น้ำใจ กตัญญู ผู้นิเทศ ปี่ ฝั่ง ฟ้า",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 218,
@@ -296,6 +340,8 @@
       {
         "text": "ป้าปิ่น น้ำใจ กตัญญู ผู้นิเทศ ปี่ ฝั่ง ฟ้า",
         "fontSize": 15.5,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 136,
@@ -306,6 +352,8 @@
       {
         "text": "ป้าปิ่น น้ำใจ กตัญญู ผู้นิเทศ ปี่ ฝั่ง ฟ้า",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 324,
@@ -316,6 +364,8 @@
       {
         "text": "ป้าปิ่น น้ำใจ กตัญญู ผู้นิเทศ ปี่ ฝั่ง ฟ้า",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 143,
@@ -326,6 +376,8 @@
       {
         "text": "ป้าปิ่น น้ำใจ กตัญญู ผู้นิเทศ ปี่ ฝั่ง ฟ้า",
         "fontSize": 13.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 389,
@@ -336,6 +388,8 @@
       {
         "text": "ป้าปิ่น น้ำใจ กตัญญู ผู้นิเทศ ปี่ ฝั่ง ฟ้า",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 103,
@@ -346,6 +400,8 @@
       {
         "text": "ป้าปิ่น น้ำใจ กตัญญู ผู้นิเทศ ปี่ ฝั่ง ฟ้า",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 150,
@@ -356,6 +412,8 @@
       {
         "text": "ป้าปิ่น น้ำใจ กตัญญู ผู้นิเทศ ปี่ ฝั่ง ฟ้า",
         "fontSize": 15.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 371,
@@ -366,6 +424,8 @@
       {
         "text": "ป้าปิ่น น้ำใจ กตัญญู ผู้นิเทศ ปี่ ฝั่ง ฟ้า",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 143,
@@ -376,6 +436,8 @@
       {
         "text": "ป้าปิ่น น้ำใจ กตัญญู ผู้นิเทศ ปี่ ฝั่ง ฟ้า",
         "fontSize": 11.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 385,
@@ -386,6 +448,8 @@
       {
         "text": "ป้าปิ่น น้ำใจ กตัญญู ผู้นิเทศ ปี่ ฝั่ง ฟ้า",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 103,
@@ -427,6 +491,8 @@
       {
         "text": "บริษัท ทดสอบ จำกัด",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 116,
@@ -437,6 +503,8 @@
       {
         "text": "บริษัท ทดสอบ จำกัด",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 131,
@@ -447,6 +515,8 @@
       {
         "text": "บริษัท ทดสอบ จำกัด",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 89,
@@ -457,6 +527,8 @@
       {
         "text": "บริษัท ทดสอบ จำกัด",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 428,
@@ -467,6 +539,8 @@
       {
         "text": "บริษัท ทดสอบ จำกัด",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 218,
@@ -477,6 +551,8 @@
       {
         "text": "บริษัท ทดสอบ จำกัด",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 136,
@@ -487,6 +563,8 @@
       {
         "text": "บริษัท ทดสอบ จำกัด",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 324,
@@ -497,6 +575,8 @@
       {
         "text": "บริษัท ทดสอบ จำกัด",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 143,
@@ -507,6 +587,8 @@
       {
         "text": "บริษัท ทดสอบ จำกัด",
         "fontSize": 12.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 288,
@@ -517,6 +599,8 @@
       {
         "text": "บริษัท ทดสอบ จำกัด",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 389,
@@ -527,6 +611,8 @@
       {
         "text": "บริษัท ทดสอบ จำกัด",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 103,
@@ -537,6 +623,8 @@
       {
         "text": "บริษัท ทดสอบ จำกัด",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 150,
@@ -547,6 +635,8 @@
       {
         "text": "บริษัท ทดสอบ จำกัด",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 371,
@@ -557,6 +647,8 @@
       {
         "text": "บริษัท ทดสอบ จำกัด",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 143,
@@ -567,6 +659,8 @@
       {
         "text": "บริษัท ทดสอบ จำกัด",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 385,
@@ -577,6 +671,8 @@
       {
         "text": "บริษัท ทดสอบ จำกัด",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 103,
@@ -616,6 +712,8 @@
       {
         "text": "Example Company (Thailand) Co., Ltd.",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 116,
@@ -626,6 +724,8 @@
       {
         "text": "Example Company (Thailand) Co., Ltd.",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 131,
@@ -636,6 +736,8 @@
       {
         "text": "Example Company (Thailand) Co., Ltd.",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 89,
@@ -646,6 +748,8 @@
       {
         "text": "Example Company (Thailand) Co., Ltd.",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 218,
@@ -656,6 +760,8 @@
       {
         "text": "Example Company (Thailand) Co., Ltd.",
         "fontSize": 13.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 136,
@@ -666,6 +772,8 @@
       {
         "text": "Example Company (Thailand) Co., Ltd.",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 324,
@@ -676,6 +784,8 @@
       {
         "text": "Example Company (Thailand) Co., Ltd.",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 143,
@@ -686,6 +796,8 @@
       {
         "text": "Example Company (Thailand) Co., Ltd.",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 103,
@@ -696,6 +808,8 @@
       {
         "text": "Example Company (Thailand) Co., Ltd.",
         "fontSize": 15.5,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 150,
@@ -706,6 +820,8 @@
       {
         "text": "Example Company (Thailand) Co., Ltd.",
         "fontSize": 12.5,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 371,
@@ -716,6 +832,8 @@
       {
         "text": "Example Company (Thailand) Co., Ltd.",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 143,
@@ -726,6 +844,8 @@
       {
         "text": "Example Company (Thailand) Co., Ltd.",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 103,
@@ -769,6 +889,8 @@
       {
         "text": "เลขที่ 123/45 หมู่ 6 ถนนมิตรภาพ ตำบลในเมือง อำเภอเมืองขอนแก่น จังหวัดขอนแก่น ใกล้สี่แยกโรงพยาบาลศรีนครินทร์",
         "fontSize": 12.5,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 116,
@@ -779,6 +901,8 @@
       {
         "text": "เลขที่ 123/45 หมู่ 6 ถนนมิตรภาพ ตำบลในเมือง อำเภอเมืองขอนแก่น จังหวัดขอนแก่น ใกล้สี่แยกโรงพยาบาลศรีนครินทร์",
         "fontSize": 12.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 131,
@@ -789,6 +913,8 @@
       {
         "text": "เลขที่ 123/45 หมู่ 6 ถนนมิตรภาพ ตำบลในเมือง อำเภอเมืองขอนแก่น จังหวัดขอนแก่น",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 89,
@@ -799,6 +925,8 @@
       {
         "text": "ใกล้สี่แยกโรงพยาบาลศรีนครินทร์",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 72,
@@ -809,6 +937,8 @@
       {
         "text": "เลขที่ 123/45 หมู่ 6 ถนนมิตรภาพ ตำบลในเมือง อำเภอเมืองขอนแก่น จังหวัดขอนแก่น",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 143,
@@ -819,6 +949,8 @@
       {
         "text": "ใกล้สี่แยกโรงพยาบาลศรีนครินทร์",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 72,
@@ -829,6 +961,8 @@
       {
         "text": "เลขที่ 123/45 หมู่ 6 ถนนมิตรภาพ ตำบลในเมือง อำเภอเมืองขอนแก่น จังหวัดขอนแก่น ใกล้สี่แยกโรงพยาบาลศรีนครินทร์",
         "fontSize": 12.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 103,
@@ -839,6 +973,8 @@
       {
         "text": "เลขที่ 123/45 หมู่ 6 ถนนมิตรภาพ ตำบลในเมือง อำเภอเมืองขอนแก่น จังหวัดขอนแก่น",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 143,
@@ -849,6 +985,8 @@
       {
         "text": "ใกล้สี่แยกโรงพยาบาลศรีนครินทร์",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 72,
@@ -859,6 +997,8 @@
       {
         "text": "เลขที่ 123/45 หมู่ 6 ถนนมิตรภาพ ตำบลในเมือง อำเภอเมืองขอนแก่น จังหวัดขอนแก่น ใกล้สี่แยกโรงพยาบาลศรีนครินทร์",
         "fontSize": 11.5,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 103,
@@ -907,6 +1047,8 @@
       {
         "text": "เลขที่123/45หมู่6ถนนมิตรภาพตำบลในเมืองอำเภอเมืองขอนแก่นจังหวัดขอนแก่นใกล้สี่แยกโรงพยาบาลศรีนครินทร์",
         "fontSize": 13.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 116,
@@ -917,6 +1059,8 @@
       {
         "text": "เลขที่123/45หมู่6ถนนมิตรภาพตำบลในเมืองอำเภอเมืองขอนแก่นจังหวัดขอนแก่นใกล้สี่แยกโรงพยาบาลศรีนครินทร์",
         "fontSize": 12.5,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 131,
@@ -927,6 +1071,8 @@
       {
         "text": "เลขที่123/45หมู่6ถนนมิตรภาพตำบลในเมืองอำเภอเมืองขอนแก่นจังหวัดขอนแก่นใกล้สี่แยกโรงพยาบา",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 89,
@@ -937,6 +1083,8 @@
       {
         "text": "ลศรีนครินทร์",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 72,
@@ -947,6 +1095,8 @@
       {
         "text": "เลขที่123/45หมู่6ถนนมิตรภาพตำบลในเมืองอำเภอเมืองขอนแก่นจังหวัดขอนแก่นใกล้สี่แ",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 143,
@@ -957,6 +1107,8 @@
       {
         "text": "ยกโรงพยาบาลศรีนครินทร์",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 72,
@@ -967,6 +1119,8 @@
       {
         "text": "เลขที่123/45หมู่6ถนนมิตรภาพตำบลในเมืองอำเภอเมืองขอนแก่นจังหวัดขอนแก่นใกล้สี่แยกโรงพยาบาลศรีนครินทร์",
         "fontSize": 13.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 103,
@@ -977,6 +1131,8 @@
       {
         "text": "เลขที่123/45หมู่6ถนนมิตรภาพตำบลในเมืองอำเภอเมืองขอนแก่นจังหวัดขอนแก่นใกล้สี่แ",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 143,
@@ -987,6 +1143,8 @@
       {
         "text": "ยกโรงพยาบาลศรีนครินทร์",
         "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 72,
@@ -997,6 +1155,8 @@
       {
         "text": "เลขที่123/45หมู่6ถนนมิตรภาพตำบลในเมืองอำเภอเมืองขอนแก่นจังหวัดขอนแก่นใกล้สี่แยกโรงพยาบาลศรีนครินทร์",
         "fontSize": 12.5,
+        "centred": false,
+        "ink": null,
         "slot": {
           "page": 0,
           "x0": 103,
@@ -1062,5 +1222,489 @@
       "ad_phone",
       "ad_email"
     ]
+  },
+  {
+    "name": "decimal score",
+    "values": {
+      "name_th": "9.7",
+      "name_en": "9.7",
+      "address": "9.7",
+      "postcode": "9.7",
+      "website": "9.7",
+      "department": "9.7",
+      "co_name": "9.7",
+      "co_position": "9.7",
+      "co_address": "9.7",
+      "co_postcode": "9.7",
+      "co_phone": "9.7",
+      "co_email": "9.7",
+      "ad_name": "9.7",
+      "ad_position": "9.7",
+      "ad_address": "9.7",
+      "ad_postcode": "9.7",
+      "ad_phone": "9.7",
+      "ad_email": "9.7"
+    },
+    "placements": [
+      {
+        "text": "9.7",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 116,
+          "x1": 519,
+          "baseline": 211.6
+        }
+      },
+      {
+        "text": "9.7",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 131,
+          "x1": 516,
+          "baseline": 235.7
+        }
+      },
+      {
+        "text": "9.7",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 89,
+          "x1": 520,
+          "baseline": 259.7
+        }
+      },
+      {
+        "text": "9.7",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 279,
+          "x1": 334,
+          "baseline": 283.8
+        }
+      },
+      {
+        "text": "9.7",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 428,
+          "x1": 520,
+          "baseline": 283.8
+        }
+      },
+      {
+        "text": "9.7",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 218,
+          "x1": 521,
+          "baseline": 307.8
+        }
+      },
+      {
+        "text": "9.7",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 136,
+          "x1": 292,
+          "baseline": 331.9
+        }
+      },
+      {
+        "text": "9.7",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 324,
+          "x1": 520,
+          "baseline": 331.9
+        }
+      },
+      {
+        "text": "9.7",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 143,
+          "x1": 515,
+          "baseline": 355.9
+        }
+      },
+      {
+        "text": "9.7",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 288,
+          "x1": 357,
+          "baseline": 380.0
+        }
+      },
+      {
+        "text": "9.7",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 389,
+          "x1": 518,
+          "baseline": 380.0
+        }
+      },
+      {
+        "text": "9.7",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 103,
+          "x1": 495,
+          "baseline": 404.0
+        }
+      },
+      {
+        "text": "9.7",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 150,
+          "x1": 333,
+          "baseline": 428.1
+        }
+      },
+      {
+        "text": "9.7",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 371,
+          "x1": 520,
+          "baseline": 428.1
+        }
+      },
+      {
+        "text": "9.7",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 143,
+          "x1": 517,
+          "baseline": 452.1
+        }
+      },
+      {
+        "text": "9.7",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 293,
+          "x1": 353,
+          "baseline": 476.2
+        }
+      },
+      {
+        "text": "9.7",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 385,
+          "x1": 495,
+          "baseline": 476.2
+        }
+      },
+      {
+        "text": "9.7",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 103,
+          "x1": 484,
+          "baseline": 500.2
+        }
+      }
+    ],
+    "overflow": []
+  },
+  {
+    "name": "whole score",
+    "values": {
+      "name_th": "10",
+      "name_en": "10",
+      "address": "10",
+      "postcode": "10",
+      "website": "10",
+      "department": "10",
+      "co_name": "10",
+      "co_position": "10",
+      "co_address": "10",
+      "co_postcode": "10",
+      "co_phone": "10",
+      "co_email": "10",
+      "ad_name": "10",
+      "ad_position": "10",
+      "ad_address": "10",
+      "ad_postcode": "10",
+      "ad_phone": "10",
+      "ad_email": "10"
+    },
+    "placements": [
+      {
+        "text": "10",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 116,
+          "x1": 519,
+          "baseline": 211.6
+        }
+      },
+      {
+        "text": "10",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 131,
+          "x1": 516,
+          "baseline": 235.7
+        }
+      },
+      {
+        "text": "10",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 89,
+          "x1": 520,
+          "baseline": 259.7
+        }
+      },
+      {
+        "text": "10",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 279,
+          "x1": 334,
+          "baseline": 283.8
+        }
+      },
+      {
+        "text": "10",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 428,
+          "x1": 520,
+          "baseline": 283.8
+        }
+      },
+      {
+        "text": "10",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 218,
+          "x1": 521,
+          "baseline": 307.8
+        }
+      },
+      {
+        "text": "10",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 136,
+          "x1": 292,
+          "baseline": 331.9
+        }
+      },
+      {
+        "text": "10",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 324,
+          "x1": 520,
+          "baseline": 331.9
+        }
+      },
+      {
+        "text": "10",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 143,
+          "x1": 515,
+          "baseline": 355.9
+        }
+      },
+      {
+        "text": "10",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 288,
+          "x1": 357,
+          "baseline": 380.0
+        }
+      },
+      {
+        "text": "10",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 389,
+          "x1": 518,
+          "baseline": 380.0
+        }
+      },
+      {
+        "text": "10",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 103,
+          "x1": 495,
+          "baseline": 404.0
+        }
+      },
+      {
+        "text": "10",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 150,
+          "x1": 333,
+          "baseline": 428.1
+        }
+      },
+      {
+        "text": "10",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 371,
+          "x1": 520,
+          "baseline": 428.1
+        }
+      },
+      {
+        "text": "10",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 143,
+          "x1": 517,
+          "baseline": 452.1
+        }
+      },
+      {
+        "text": "10",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 293,
+          "x1": 353,
+          "baseline": 476.2
+        }
+      },
+      {
+        "text": "10",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 385,
+          "x1": 495,
+          "baseline": 476.2
+        }
+      },
+      {
+        "text": "10",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 0,
+          "x0": 103,
+          "x1": 484,
+          "baseline": 500.2
+        }
+      }
+    ],
+    "overflow": []
   }
 ]

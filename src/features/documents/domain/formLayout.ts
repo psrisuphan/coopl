@@ -1,57 +1,121 @@
-import {
-  fitFontSize,
-  isPrintable,
-  normalizeText,
-  splitIntoLines,
-  TEXT_INSET,
-} from "./textFitting";
+import { isInkName, type InkName } from "./inks";
+import { placeMark, placeText } from "./placement";
+import { layoutScoreTotals } from "./scoreTotals";
+import { isPrintable, normalizeText, splitIntoLines } from "./textFitting";
+import { formatThaiDate } from "./thaiDate";
 import type {
+  Area,
   DocumentForm,
   Field,
   FieldProblem,
   FormLayout,
+  FormPictures,
   FormValues,
+  Picture,
+  PlacedPicture,
   PlacedText,
-  Slot,
 } from "./types";
-
-/** Lifts text so it sits just above the dotted line instead of on it. */
-const LINE_CLEARANCE = 1.5;
-
-function placeLine(text: string, slot: Slot): PlacedText | null {
-  const fontSize = fitFontSize(text, slot);
-  if (fontSize === null) return null;
-  return {
-    page: slot.page,
-    text,
-    x: slot.x0 + TEXT_INSET,
-    baseline: slot.baseline - LINE_CLEARANCE,
-    fontSize,
-  };
-}
-
-function placeField(field: Field, value: string): PlacedText[] | FieldProblem {
-  const text = normalizeText(value);
-  if (!isPrintable(text)) return "unsupported-character";
-
-  const lines = splitIntoLines(text, field.slots);
-  if (lines === null) return "too-long";
-
-  // splitIntoLines never returns more lines than there are slots.
-  return lines.flatMap((line, index) => placeLine(line, field.slots[index]!) ?? []);
-}
+import { layoutWorkPlan } from "./workPlan";
 
 export function formFields(form: DocumentForm): Field[] {
   return form.sections.flatMap((section) => section.fields);
 }
 
-/** Decide where every typed value goes, and which ones cannot be printed. */
-export function layoutForm(form: DocumentForm, values: FormValues): FormLayout {
-  const layout: FormLayout = { texts: [], problems: {} };
-  for (const field of formFields(form)) {
-    const result = placeField(field, values[field.key] ?? "");
-    if (typeof result === "string") layout.problems[field.key] = result;
-    else layout.texts.push(...result);
+/** What an untouched form contains. */
+export function defaultValues(form: DocumentForm): FormValues {
+  const fields = formFields(form).filter((field) => field.defaultValue);
+  return Object.fromEntries(fields.map((field) => [field.key, field.defaultValue!]));
+}
+
+/** The page a field is printed on, if it is printed at all. */
+export function fieldPage(field: Field): number | undefined {
+  const target = field.slots[0] ?? field.imageArea ?? field.options?.[0]?.markSlot;
+  return target?.page;
+}
+
+/** The text of a field as it should be printed. */
+function printedText(field: Field, value: string): string {
+  switch (field.kind) {
+    case "text":
+    case "textarea":
+      return normalizeText(value);
+    case "date":
+      return formatThaiDate(value);
+    default:
+      return "";
   }
+}
+
+interface FieldTextLayout {
+  texts: PlacedText[];
+  problem?: FieldProblem;
+}
+
+/** Place a field's own text, and its copy under the signature line if any. */
+function layoutFieldText(field: Field, value: string): FieldTextLayout {
+  const text = printedText(field, value);
+  if (!text) return { texts: [] };
+  if (!isPrintable(text)) return { texts: [], problem: "unsupported-character" };
+
+  const align = field.centred ? "centre" : "start";
+  const lines = splitIntoLines(text, field.slots);
+  // splitIntoLines never returns more lines than there are slots.
+  const placed = lines?.map((line, index) => placeText(line, field.slots[index]!, align)) ?? [null];
+  if (field.repeatSlot) placed.push(placeText(text, field.repeatSlot, "centre"));
+
+  const texts = placed.filter((item) => item !== null);
+  return texts.length === placed.length ? { texts } : { texts, problem: "too-long" };
+}
+
+function fieldInk(field: Field, values: FormValues): InkName | undefined {
+  const ink = field.inkKey && values[field.inkKey];
+  return isInkName(ink) ? ink : undefined;
+}
+
+/** Make a picture as large as the area allows, centred, without stretching it. */
+function placePicture(picture: Picture, area: Area): PlacedPicture {
+  const scale = Math.min(area.width / picture.width, area.height / picture.height);
+  const width = picture.width * scale;
+  const height = picture.height * scale;
+  return {
+    page: area.page,
+    url: picture.url,
+    width,
+    height,
+    x: area.x + (area.width - width) / 2,
+    y: area.y + (area.height - height) / 2,
+  };
+}
+
+/** Decide where everything the user entered goes, and what cannot be printed. */
+export function layoutForm(
+  form: DocumentForm,
+  values: FormValues,
+  pictures: FormPictures = {},
+): FormLayout {
+  const layout: FormLayout = { texts: [], pictures: [], problems: {} };
+
+  for (const field of formFields(form)) {
+    const value = values[field.key] ?? "";
+    const { texts, problem } = layoutFieldText(field, value);
+    const ink = fieldInk(field, values);
+    layout.texts.push(...texts.map((text) => (ink ? { ...text, ink } : text)));
+    if (problem) layout.problems[field.key] = problem;
+
+    const markSlot = field.options?.find((option) => option.value === value)?.markSlot;
+    if (markSlot) layout.texts.push(placeMark("X", markSlot));
+
+    const picture = pictures[field.key];
+    if (picture && field.imageArea) {
+      layout.pictures.push(placePicture(picture, field.imageArea));
+    }
+  }
+
+  if (form.workPlan) {
+    const { texts, problems } = layoutWorkPlan(form.workPlan, values);
+    layout.texts.push(...texts);
+    Object.assign(layout.problems, problems);
+  }
+  if (form.scoreTotals) layout.texts.push(...layoutScoreTotals(form.scoreTotals, values));
   return layout;
 }

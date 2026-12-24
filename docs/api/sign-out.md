@@ -8,7 +8,7 @@ POST /auth/v1/logout?scope=local
 
 | | |
 |---|---|
-| Code | `signOut()` in `account/repositories/authRepository.ts` |
+| Code | `signOut()` in `account/repositories/supabaseAuthRepository.ts` |
 | Authentication | Required |
 
 ## Response

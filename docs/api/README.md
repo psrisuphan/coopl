@@ -60,4 +60,4 @@ Failed `/rest/v1` requests return JSON:
 
 A request for another user's rows usually succeeds and returns nothing, because row level security hides them.
 
-Repositories throw every error. Controllers log it and show the user a message.
+Repositories throw every error. Handlers and controllers log it, and the view shows the user a message.

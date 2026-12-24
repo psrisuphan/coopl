@@ -8,7 +8,7 @@ DELETE /rest/v1/day_entry
 
 | | |
 |---|---|
-| Code | `deleteEntry()` in `dailyLog/repositories/entryRepository.ts` |
+| Code | `remove()` in `dailyLog/repositories/supabaseEntryRepository.ts` |
 | Authentication | Required |
 
 ## Query parameters

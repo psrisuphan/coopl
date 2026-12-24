@@ -8,7 +8,7 @@ POST /rest/v1/day_entry?on_conflict=user_id,entry_date
 
 | | |
 |---|---|
-| Code | `saveEntry()` in `dailyLog/repositories/entryRepository.ts` |
+| Code | `save()` in `dailyLog/repositories/supabaseEntryRepository.ts` |
 | Authentication | Required |
 
 The header `Prefer: resolution=merge-duplicates` turns the insert into an update when the day already has a record.

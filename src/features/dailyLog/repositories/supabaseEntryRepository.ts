@@ -1,6 +1,6 @@
+import type { EntryRepository } from "@/interfaces/dailyLog/EntryRepository";
 import type { Entry } from "@/models/dailyLog/Entry";
 import { requireSupabase } from "@/shared/lib/supabase";
-import type { EntryRepository } from "../interfaces/EntryRepository";
 
 const TABLE = "day_entry";
 const COLUMNS = "day:entry_date,status,note";

@@ -1,5 +1,5 @@
+import type { AuthRepository } from "@/interfaces/account/AuthRepository";
 import { requireSupabase, supabase } from "@/shared/lib/supabase";
-import type { AuthRepository } from "../interfaces/AuthRepository";
 
 export const supabaseAuthRepository: AuthRepository = {
   isAvailable: () => supabase !== null,

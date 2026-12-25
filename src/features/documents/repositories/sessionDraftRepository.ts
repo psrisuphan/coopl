@@ -1,5 +1,5 @@
+import type { DraftRepository } from "@/interfaces/documents/DraftRepository";
 import type { FormId } from "@/models/documents/FormId";
-import type { DraftRepository } from "../interfaces/DraftRepository";
 
 function storageKey(id: FormId): string {
   return `coopl:draft:${id}`;

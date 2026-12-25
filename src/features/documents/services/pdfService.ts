@@ -1,7 +1,7 @@
+import type { FileRepository } from "@/interfaces/documents/FileRepository";
 import type { FormId } from "@/models/documents/FormId";
 import type { FormLayout } from "@/models/documents/FormLayout";
 import type { InkName } from "@/models/documents/InkName";
-import type { FileRepository } from "../interfaces/FileRepository";
 import type { DocumentCatalogService } from "./documentCatalogService";
 
 /** Builds finished documents as PDF files, entirely in the browser. */

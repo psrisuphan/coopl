@@ -1,7 +1,7 @@
+import type { DraftRepository } from "@/interfaces/documents/DraftRepository";
+import type { FormRepository } from "@/interfaces/documents/FormRepository";
 import type { Draft } from "@/models/documents/Draft";
 import type { FormId } from "@/models/documents/FormId";
-import type { DraftRepository } from "../interfaces/DraftRepository";
-import type { FormRepository } from "../interfaces/FormRepository";
 import { DEFAULT_INK, isInkName } from "../rules/inks";
 
 /** Opens forms, and remembers what was typed into them. */

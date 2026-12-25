@@ -1,5 +1,5 @@
+import type { DocumentRepository } from "@/interfaces/documents/DocumentRepository";
 import documents from "../data/documents.json";
-import type { DocumentRepository } from "../interfaces/DocumentRepository";
 
 const BLANK_FOLDER = "../data/blank/";
 

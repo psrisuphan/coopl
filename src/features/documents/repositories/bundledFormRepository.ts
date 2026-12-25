@@ -1,6 +1,6 @@
+import type { FormRepository } from "@/interfaces/documents/FormRepository";
 import type { DocumentForm } from "@/models/documents/DocumentForm";
 import type { FormId } from "@/models/documents/FormId";
-import type { FormRepository } from "../interfaces/FormRepository";
 
 // Vite lists the files here when building.
 const forms = import.meta.glob<DocumentForm>("../data/forms/*/form.json", {

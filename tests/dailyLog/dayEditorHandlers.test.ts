@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createDayEditorHandlers } from "@/features/dailyLog/handlers/dayEditorHandlers";
+import { createDayEditorHandlers } from "@/handlers/dailyLog/dayEditorHandlers";
 import type { DailyLog } from "@/models/dailyLog/DailyLog";
 import type { Entry } from "@/models/dailyLog/Entry";
 

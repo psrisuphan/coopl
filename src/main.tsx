@@ -2,7 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router/dom";
 import { createRouter } from "@/app/router";
-import { takeSignInFailure } from "@/features/account/handlers/signInResult";
+import { takeSignInFailure } from "@/handlers/account/signInResult";
 import { AccountProvider } from "@/features/account/views/provider/AccountProvider";
 import "@/shared/styles/tokens.css";
 import "@/shared/styles/base.css";

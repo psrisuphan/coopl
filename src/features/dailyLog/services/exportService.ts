@@ -1,7 +1,7 @@
 import type { Entry, EntryStatus } from "@/models/dailyLog/Entry";
 import type { WorkbookColors } from "@/models/dailyLog/WorkbookColors";
+import { toCsv } from "@/rules/dailyLog/exportTable";
 import { readColorToken } from "@/shared/lib/colorToken";
-import { toCsv } from "../rules/exportTable";
 import { buildWorkbook } from "./workbook";
 
 export function createCsv(entries: Entry[]): Blob {

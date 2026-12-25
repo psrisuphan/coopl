@@ -1,7 +1,7 @@
 import type { Entry } from "@/models/dailyLog/Entry";
+import { exportFileName } from "@/rules/dailyLog/exportTable";
 import type { Day } from "@/shared/lib/days";
 import { downloadFile } from "@/shared/lib/downloadFile";
-import { exportFileName } from "../rules/exportTable";
 import { createCsv, createExcel } from "../services/exportService";
 
 interface Dependencies {

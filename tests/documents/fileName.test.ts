@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { toPdfFileName } from "@/features/documents/rules/fileName";
+import { toPdfFileName } from "@/rules/documents/fileName";
 
 it.each([
   ["PT-01_6400_สมชาย", "PT-01_6400_สมชาย.pdf"],

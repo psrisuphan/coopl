@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Field } from "@/models/documents/Field";
-import { fieldPage } from "../rules/formLayout";
+import { fieldPage } from "@/rules/documents/formLayout";
 
 /** Scrolls the preview to the page that is being filled in. */
 export function usePreviewController() {

@@ -1,7 +1,7 @@
 import type { EntryRepository } from "@/interfaces/dailyLog/EntryRepository";
 import type { Entry, EntryMap } from "@/models/dailyLog/Entry";
+import { toEntryMap } from "@/rules/dailyLog/entries";
 import type { Day } from "@/shared/lib/days";
-import { toEntryMap } from "../rules/entries";
 
 export function createEntryService(entries: EntryRepository) {
   return {

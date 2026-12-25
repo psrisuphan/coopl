@@ -1,13 +1,13 @@
 import { useState } from "react";
 import type { SignedInAccount } from "@/models/account/Account";
 import type { ProfileDetails } from "@/models/account/Profile";
-import { createProfileFormHandlers, type SaveStatus } from "../handlers/profileFormHandlers";
 import {
   findProfileProblem,
   hasChanges,
   isProfileComplete,
   MAX_LENGTHS,
-} from "../rules/profileRules";
+} from "@/rules/account/profileRules";
+import { createProfileFormHandlers, type SaveStatus } from "../handlers/profileFormHandlers";
 
 /** State and actions of the profile form. */
 export function useProfileFormController(

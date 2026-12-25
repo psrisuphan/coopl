@@ -2,9 +2,9 @@ import { readFile } from "node:fs/promises";
 import { PDFDocument } from "pdf-lib";
 import { expect, it } from "vitest";
 import { bundledFormRepository } from "@/features/documents/repositories/bundledFormRepository";
-import { layoutForm } from "@/features/documents/rules/formLayout";
 import { writePdf } from "@/features/documents/services/pdfWriter";
 import { FORM_IDS } from "@/models/documents/FormId";
+import { layoutForm } from "@/rules/documents/formLayout";
 
 const MAX_ADDED_SIZE = 300_000; // the font must be subset, not embedded whole
 

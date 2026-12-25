@@ -1,7 +1,7 @@
 import { Navigate } from "react-router";
+import { isProfileComplete } from "@/rules/account/profileRules";
 import { Button } from "@/shared/components/Button/Button";
 import { ROUTES } from "@/shared/config/routes";
-import { isProfileComplete } from "../../rules/profileRules";
 import { AccountGate } from "../gate/AccountGate";
 import { ProfileForm } from "../profile/ProfileForm";
 import { WelcomeLayout } from "../welcome/WelcomeLayout";

@@ -1,7 +1,7 @@
+import holidays from "@/features/dailyLog/data/holidays.json";
 import type { EntryMap } from "@/models/dailyLog/Entry";
 import type { RecordingSummary } from "@/models/dailyLog/RecordingSummary";
 import { type Day, isWeekendDay } from "@/shared/lib/days";
-import holidays from "../data/holidays.json";
 
 const holidayNames = new Map<Day, string>(Object.entries(holidays));
 

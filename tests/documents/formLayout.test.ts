@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { bundledFormRepository } from "@/features/documents/repositories/bundledFormRepository";
-import { defaultValues, layoutForm } from "@/features/documents/rules/formLayout";
 import type { PlacedText } from "@/models/documents/FormLayout";
 import type { FormValues } from "@/models/documents/FormValues";
+import { defaultValues, layoutForm } from "@/rules/documents/formLayout";
 
 function textsOf(texts: PlacedText[]): string[] {
   return texts.map(({ text }) => text);

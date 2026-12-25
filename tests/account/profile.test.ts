@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  displayName,
-  findProfileProblem,
-  tidyDetails,
-} from "@/features/account/rules/profileRules";
 import type { Profile } from "@/models/account/Profile";
+import { displayName, findProfileProblem, tidyDetails } from "@/rules/account/profileRules";
 
 const profile: Profile = {
   id: "1",

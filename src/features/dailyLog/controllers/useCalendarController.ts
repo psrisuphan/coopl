@@ -2,6 +2,12 @@ import { useState } from "react";
 import type { CalendarView } from "@/models/dailyLog/CalendarView";
 import type { DailyLog } from "@/models/dailyLog/DailyLog";
 import type { LogOwner } from "@/models/dailyLog/LogOwner";
+import { internshipWeeks } from "@/rules/dailyLog/calendar";
+import { describeWeek } from "@/rules/dailyLog/calendarWeek";
+import { countStatuses } from "@/rules/dailyLog/entries";
+import { clampToPeriod, countWeeks } from "@/rules/dailyLog/internship";
+import { summarizeProgress } from "@/rules/dailyLog/progressSummary";
+import { summarizeRecording } from "@/rules/dailyLog/workdays";
 import { useShortcuts } from "@/shared/hooks/useShortcuts";
 import {
   addMonths,
@@ -14,12 +20,6 @@ import {
   today,
 } from "@/shared/lib/days";
 import { formatThaiDateRange, formatThaiMonth } from "@/shared/lib/thaiDate";
-import { internshipWeeks } from "../rules/calendar";
-import { describeWeek } from "../rules/calendarWeek";
-import { countStatuses } from "../rules/entries";
-import { clampToPeriod, countWeeks } from "../rules/internship";
-import { summarizeProgress } from "../rules/progressSummary";
-import { summarizeRecording } from "../rules/workdays";
 
 /** The whole internship is on one page, so only scroll to today. */
 function scrollToToday() {

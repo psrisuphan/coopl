@@ -2,7 +2,7 @@ import type { DocumentRepository } from "@/interfaces/documents/DocumentReposito
 import type { BlankFile } from "@/models/documents/BlankFile";
 import type { DocumentInfo } from "@/models/documents/DocumentInfo";
 import type { FormId } from "@/models/documents/FormId";
-import { blankFileName, blankPdf, fileFormat } from "../rules/fileName";
+import { blankFileName, blankPdf, fileFormat } from "@/rules/documents/fileName";
 
 /** Answers questions about the official documents. */
 export function createDocumentCatalogService(documents: DocumentRepository) {

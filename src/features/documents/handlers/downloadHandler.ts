@@ -2,9 +2,9 @@ import type { DownloadStatus } from "@/models/documents/DownloadStatus";
 import type { FormId } from "@/models/documents/FormId";
 import type { FormLayout } from "@/models/documents/FormLayout";
 import type { InkName } from "@/models/documents/InkName";
+import { toPdfFileName } from "@/rules/documents/fileName";
 import { downloadFile } from "@/shared/lib/downloadFile";
 import { pdfService } from "../container";
-import { toPdfFileName } from "../rules/fileName";
 
 interface Dependencies {
   formId: FormId;

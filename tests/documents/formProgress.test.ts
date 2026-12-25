@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { bundledFormRepository } from "@/features/documents/repositories/bundledFormRepository";
-import { countFilled, describeProblems } from "@/features/documents/rules/formProgress";
+import { countFilled, describeProblems } from "@/rules/documents/formProgress";
 
 it("counts blanks that hold something, including pictures", () => {
   const form = bundledFormRepository.getForm("pt03");

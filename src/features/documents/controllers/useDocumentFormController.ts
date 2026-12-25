@@ -2,14 +2,14 @@ import { useEffect, useMemo, useState } from "react";
 import type { DownloadStatus } from "@/models/documents/DownloadStatus";
 import type { FormId } from "@/models/documents/FormId";
 import type { Student } from "@/models/documents/Student";
+import { defaultFileName } from "@/rules/documents/fileName";
+import { defaultValues, layoutForm } from "@/rules/documents/formLayout";
+import { countFilled, describeProblems, groupIntoRows } from "@/rules/documents/formProgress";
+import { DEFAULT_INK, isInkName } from "@/rules/documents/inks";
+import { toPreviewPages } from "@/rules/documents/previewPages";
+import { PROBLEM_MESSAGES } from "@/rules/documents/problemMessages";
 import { documentCatalogService, documentFormService } from "../container";
 import { createDownloadHandler } from "../handlers/downloadHandler";
-import { defaultFileName } from "../rules/fileName";
-import { defaultValues, layoutForm } from "../rules/formLayout";
-import { countFilled, describeProblems, groupIntoRows } from "../rules/formProgress";
-import { DEFAULT_INK, isInkName } from "../rules/inks";
-import { toPreviewPages } from "../rules/previewPages";
-import { PROBLEM_MESSAGES } from "../rules/problemMessages";
 import { usePicturesController } from "./usePicturesController";
 
 /**

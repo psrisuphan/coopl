@@ -1,8 +1,8 @@
 import type { LogOwner } from "@/models/dailyLog/LogOwner";
+import { countRecordedDays } from "@/rules/dailyLog/internship";
+import { summarizeProgress } from "@/rules/dailyLog/progressSummary";
 import { today } from "@/shared/lib/days";
 import { formatThaiDateRange } from "@/shared/lib/thaiDate";
-import { countRecordedDays } from "../rules/internship";
-import { summarizeProgress } from "../rules/progressSummary";
 import { useEntriesController } from "./useEntriesController";
 
 const NOT_LOADED = {

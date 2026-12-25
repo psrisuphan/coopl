@@ -1,6 +1,6 @@
+import { usePictureFieldController } from "@/controllers/documents/usePictureFieldController";
 import { Button } from "@/shared/components/Button/Button";
 import { LabelledControl } from "@/shared/components/Field/LabelledControl";
-import { usePictureFieldController } from "../../controllers/usePictureFieldController";
 import styles from "./PictureField.module.css";
 
 interface PictureFieldProps {

@@ -1,7 +1,7 @@
+import type { DocumentEditor } from "@/controllers/documents/useDocumentFormController";
 import { Button } from "@/shared/components/Button/Button";
 import { TextField } from "@/shared/components/Field/TextField";
 import { Notice } from "@/shared/components/Notice/Notice";
-import type { DocumentEditor } from "../../controllers/useDocumentFormController";
 import styles from "./DownloadPanel.module.css";
 
 /** What is filled in, what will be missing, and the download itself. */

@@ -1,9 +1,7 @@
 import { Navigate } from "react-router";
-import { useAccount } from "@/features/account/controllers/accountContext";
-import { useProgressController } from "@/features/dailyLog/controllers/useProgressController";
-import {
-  useDocumentHubController,
-} from "@/features/documents/controllers/useDocumentHubController";
+import { useAccount } from "@/controllers/account/accountContext";
+import { useProgressController } from "@/controllers/dailyLog/useProgressController";
+import { useDocumentHubController } from "@/controllers/documents/useDocumentHubController";
 import { HomePage } from "@/features/portal/views/home/HomePage";
 import { WelcomePage } from "@/features/portal/views/welcome/WelcomePage";
 import type { LogOwner } from "@/models/dailyLog/LogOwner";

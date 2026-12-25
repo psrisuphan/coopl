@@ -1,3 +1,4 @@
+import { useReportController } from "@/controllers/dailyLog/useReportController";
 import type { DailyLog } from "@/models/dailyLog/DailyLog";
 import type { LogOwner } from "@/models/dailyLog/LogOwner";
 import { Button } from "@/shared/components/Button/Button";
@@ -6,7 +7,6 @@ import { SelectField } from "@/shared/components/Field/SelectField";
 import { PageBody } from "@/shared/components/PageBody/PageBody";
 import { Panel } from "@/shared/components/Panel/Panel";
 import { Tabs } from "@/shared/components/Tabs/Tabs";
-import { useReportController } from "../../controllers/useReportController";
 import { ExportHero } from "../export/ExportHero";
 import { EXPORT_TABS } from "../export/exportTabs";
 import { MonthlyReport } from "./MonthlyReport";

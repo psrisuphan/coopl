@@ -1,4 +1,4 @@
-import type { ReportController } from "../../controllers/useReportController";
+import type { ReportController } from "@/controllers/dailyLog/useReportController";
 import styles from "./MonthlyReport.module.css";
 
 /** The report itself. This is all that is printed. */

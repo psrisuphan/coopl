@@ -1,5 +1,5 @@
 import { useParams } from "react-router";
-import { useAccount } from "@/features/account/controllers/accountContext";
+import { useAccount } from "@/controllers/account/accountContext";
 import { DocumentFormPage } from "@/features/documents/views/form/DocumentFormPage";
 import { isFormId } from "@/models/documents/FormId";
 import { studentName } from "@/rules/account/profileRules";

@@ -1,7 +1,7 @@
 import { Link } from "react-router";
+import { useAccountCardController } from "@/controllers/account/useAccountCardController";
 import { Icon } from "@/shared/components/Icon/Icon";
 import { ROUTES } from "@/shared/config/routes";
-import { useAccountCardController } from "../../controllers/useAccountCardController";
 import { ProfileDialog } from "../profile/ProfileDialog";
 import styles from "./AccountCard.module.css";
 

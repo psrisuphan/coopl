@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { AccountContext } from "../../controllers/accountContext";
-import { useAccountController } from "../../controllers/useAccountController";
+import { AccountContext } from "@/controllers/account/accountContext";
+import { useAccountController } from "@/controllers/account/useAccountController";
 
 interface AccountProviderProps {
   signInFailed: boolean;

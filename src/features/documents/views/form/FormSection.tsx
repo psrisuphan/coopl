@@ -1,6 +1,6 @@
+import type { DocumentEditor } from "@/controllers/documents/useDocumentFormController";
 import type { Field } from "@/models/documents/Field";
 import { FieldRow } from "@/shared/components/Field/FieldRow";
-import type { DocumentEditor } from "../../controllers/useDocumentFormController";
 import { FormField } from "./FormField";
 import styles from "./FormSection.module.css";
 

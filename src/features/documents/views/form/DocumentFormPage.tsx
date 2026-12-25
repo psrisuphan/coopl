@@ -1,3 +1,5 @@
+import { useDocumentFormController } from "@/controllers/documents/useDocumentFormController";
+import { usePreviewController } from "@/controllers/documents/usePreviewController";
 import type { FormId } from "@/models/documents/FormId";
 import type { Student } from "@/models/documents/Student";
 import { BackLink } from "@/shared/components/BackLink/BackLink";
@@ -5,8 +7,6 @@ import { Button } from "@/shared/components/Button/Button";
 import { PageBody } from "@/shared/components/PageBody/PageBody";
 import { PageTitle } from "@/shared/components/PageTitle/PageTitle";
 import { ROUTES } from "@/shared/config/routes";
-import { useDocumentFormController } from "../../controllers/useDocumentFormController";
-import { usePreviewController } from "../../controllers/usePreviewController";
 import styles from "./DocumentFormPage.module.css";
 import { DocumentPreview } from "./DocumentPreview";
 import { DownloadPanel } from "./DownloadPanel";

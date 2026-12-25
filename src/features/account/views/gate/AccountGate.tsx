@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 import { Navigate } from "react-router";
+import { useAccount } from "@/controllers/account/accountContext";
 import type { SignedInAccount } from "@/models/account/Account";
 import { Button } from "@/shared/components/Button/Button";
 import { Loading } from "@/shared/components/Loading/Loading";
 import { Notice } from "@/shared/components/Notice/Notice";
 import { PageBody } from "@/shared/components/PageBody/PageBody";
 import { ROUTES } from "@/shared/config/routes";
-import { useAccount } from "../../controllers/accountContext";
 
 interface AccountGateProps {
   children: (account: SignedInAccount) => ReactNode;

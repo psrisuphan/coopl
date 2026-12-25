@@ -1,7 +1,7 @@
+import { useMonthPickerController } from "@/controllers/dailyLog/useMonthPickerController";
 import { Button } from "@/shared/components/Button/Button";
 import { Icon } from "@/shared/components/Icon/Icon";
 import type { Month } from "@/shared/lib/days";
-import { useMonthPickerController } from "../../controllers/useMonthPickerController";
 import styles from "./MonthPicker.module.css";
 
 interface MonthPickerProps {

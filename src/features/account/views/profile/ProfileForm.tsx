@@ -1,9 +1,9 @@
+import { useProfileFormController } from "@/controllers/account/useProfileFormController";
 import type { SignedInAccount } from "@/models/account/Account";
 import { Button } from "@/shared/components/Button/Button";
 import { FieldRow } from "@/shared/components/Field/FieldRow";
 import { TextField } from "@/shared/components/Field/TextField";
 import { Notice } from "@/shared/components/Notice/Notice";
-import { useProfileFormController } from "../../controllers/useProfileFormController";
 import { PolicyDialog } from "./PolicyDialog";
 import styles from "./ProfileForm.module.css";
 

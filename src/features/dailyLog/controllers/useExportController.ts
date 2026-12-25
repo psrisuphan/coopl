@@ -1,6 +1,6 @@
 import { useState } from "react";
+import type { EntryMap } from "@/models/dailyLog/Entry";
 import { createExportHandlers } from "../handlers/exportHandlers";
-import type { EntryMap } from "../models/Entry";
 import { entriesInRange } from "../rules/entries";
 import { EXPORT_HEADERS, toExportRow } from "../rules/exportTable";
 

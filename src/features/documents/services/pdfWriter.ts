@@ -1,7 +1,7 @@
 import fontkit from "@pdf-lib/fontkit";
 import { PDFDocument, rgb, type RGB } from "pdf-lib";
-import type { FormLayout } from "../models/FormLayout";
-import type { InkName } from "../models/InkName";
+import type { FormLayout } from "@/models/documents/FormLayout";
+import type { InkName } from "@/models/documents/InkName";
 import { INKS } from "../rules/inks";
 
 interface PdfInput {

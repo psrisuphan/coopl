@@ -1,7 +1,7 @@
 import { useState } from "react";
+import type { SignedInAccount } from "@/models/account/Account";
+import type { ProfileDetails } from "@/models/account/Profile";
 import { createProfileFormHandlers, type SaveStatus } from "../handlers/profileFormHandlers";
-import type { SignedInAccount } from "../models/Account";
-import type { ProfileDetails } from "../models/Profile";
 import {
   findProfileProblem,
   hasChanges,

@@ -1,5 +1,5 @@
-import type { DocumentForm } from "../models/DocumentForm";
-import type { FormId } from "../models/FormId";
+import type { DocumentForm } from "@/models/documents/DocumentForm";
+import type { FormId } from "@/models/documents/FormId";
 
 /** Where form definitions come from. */
 export interface FormRepository {

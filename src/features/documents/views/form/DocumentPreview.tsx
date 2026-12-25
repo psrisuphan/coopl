@@ -1,5 +1,5 @@
 import type { Ref } from "react";
-import type { PreviewPage } from "../../models/PreviewPage";
+import type { PreviewPage } from "@/models/documents/PreviewPage";
 import styles from "./DocumentPreview.module.css";
 import { PagePreview } from "./PagePreview";
 

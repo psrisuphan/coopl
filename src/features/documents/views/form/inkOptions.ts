@@ -1,5 +1,5 @@
+import type { InkName } from "@/models/documents/InkName";
 import type { Option } from "@/shared/models/Option";
-import type { InkName } from "../../models/InkName";
 import { INKS } from "../../rules/inks";
 
 /** The pen colours as options of a control. */

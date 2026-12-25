@@ -1,4 +1,4 @@
-import type { Profile, ProfileDetails } from "../models/Profile";
+import type { Profile, ProfileDetails } from "@/models/account/Profile";
 
 /** Where profiles are kept. `userId` is the id from signing in. */
 export interface ProfileRepository {

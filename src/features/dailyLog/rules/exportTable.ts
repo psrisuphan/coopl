@@ -1,6 +1,6 @@
+import type { Entry } from "@/models/dailyLog/Entry";
 import type { Day } from "@/shared/lib/days";
 import { formatThaiDate, thaiWeekday } from "@/shared/lib/thaiDate";
-import type { Entry } from "../models/Entry";
 import { STATUS_LABELS } from "./entries";
 
 export const EXPORT_HEADERS = ["วันที่ (ค.ศ.)", "วันที่ (ไทย)", "วัน", "สถานะ", "โน้ต"];

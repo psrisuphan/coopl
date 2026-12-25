@@ -1,6 +1,6 @@
+import type { Entry, EntryMap, EntryStatus } from "@/models/dailyLog/Entry";
+import type { StatusCount } from "@/models/dailyLog/StatusCount";
 import type { Day } from "@/shared/lib/days";
-import type { Entry, EntryMap, EntryStatus } from "../models/Entry";
-import type { StatusCount } from "../models/StatusCount";
 
 /** Names of the statuses, in the order shown to the user. */
 export const STATUS_LABELS: Record<EntryStatus, string> = {

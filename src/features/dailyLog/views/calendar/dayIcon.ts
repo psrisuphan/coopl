@@ -1,5 +1,5 @@
+import type { CalendarDay } from "@/models/dailyLog/CalendarDay";
 import type { IconName } from "@/shared/models/IconName";
-import type { CalendarDay } from "../../models/CalendarDay";
 
 /** The icon that says what kind of day it is. */
 export function dayIcon({ kind, isRecorded }: CalendarDay): IconName {

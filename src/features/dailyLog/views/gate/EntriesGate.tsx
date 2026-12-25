@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
+import type { DailyLog } from "@/models/dailyLog/DailyLog";
 import { Button } from "@/shared/components/Button/Button";
 import { Loading } from "@/shared/components/Loading/Loading";
 import { Notice } from "@/shared/components/Notice/Notice";
 import { PageBody } from "@/shared/components/PageBody/PageBody";
 import { useEntriesController } from "../../controllers/useEntriesController";
-import type { DailyLog } from "../../models/DailyLog";
 
 interface EntriesGateProps {
   ownerId: string;

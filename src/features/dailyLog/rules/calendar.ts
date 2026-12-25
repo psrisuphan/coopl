@@ -1,3 +1,6 @@
+import type { DayKind } from "@/models/dailyLog/DayKind";
+import type { EntryMap } from "@/models/dailyLog/Entry";
+import type { InternshipPeriod } from "@/models/dailyLog/InternshipPeriod";
 import {
   addDays,
   type Day,
@@ -6,9 +9,6 @@ import {
   weekFrom,
   weekStart,
 } from "@/shared/lib/days";
-import type { DayKind } from "../models/DayKind";
-import type { EntryMap } from "../models/Entry";
-import type { InternshipPeriod } from "../models/InternshipPeriod";
 import { countWeeks } from "./internship";
 import { holidayName } from "./workdays";
 

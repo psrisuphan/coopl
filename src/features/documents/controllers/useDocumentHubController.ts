@@ -1,7 +1,7 @@
+import type { DocumentInfo } from "@/models/documents/DocumentInfo";
+import { FORM_IDS, isFormId } from "@/models/documents/FormId";
 import { ROUTES } from "@/shared/config/routes";
 import { documentCatalogService } from "../container";
-import type { DocumentInfo } from "../models/DocumentInfo";
-import { FORM_IDS, isFormId } from "../models/FormId";
 
 /** Where a document is filled in. CPE-PT-02 is the daily log itself. */
 function openingLink({ id }: DocumentInfo) {

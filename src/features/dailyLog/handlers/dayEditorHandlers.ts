@@ -1,5 +1,5 @@
-import type { DailyLog } from "../models/DailyLog";
-import type { Entry } from "../models/Entry";
+import type { DailyLog } from "@/models/dailyLog/DailyLog";
+import type { Entry } from "@/models/dailyLog/Entry";
 
 export type EditorPhase = "editing" | "confirming-delete" | "working" | "failed";
 

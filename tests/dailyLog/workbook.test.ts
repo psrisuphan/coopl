@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import writeExcelFile from "write-excel-file/node";
-import type { Entry } from "@/features/dailyLog/models/Entry";
 import { buildWorkbook } from "@/features/dailyLog/services/workbook";
+import type { Entry } from "@/models/dailyLog/Entry";
 
 const pair = { soft: "#ffffff", text: "#000000" };
 const colors = {

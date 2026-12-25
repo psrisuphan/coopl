@@ -1,4 +1,4 @@
-import type { InkName } from "../models/InkName";
+import type { InkName } from "@/models/documents/InkName";
 
 /** Name and colour of every pen, for the picker, the preview and the PDF. */
 export const INKS: Record<InkName, { label: string; color: string }> = {

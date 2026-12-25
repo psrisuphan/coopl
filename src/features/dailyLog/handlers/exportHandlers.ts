@@ -1,6 +1,6 @@
+import type { Entry } from "@/models/dailyLog/Entry";
 import type { Day } from "@/shared/lib/days";
 import { downloadFile } from "@/shared/lib/downloadFile";
-import type { Entry } from "../models/Entry";
 import { exportFileName } from "../rules/exportTable";
 import { createCsv, createExcel } from "../services/exportService";
 

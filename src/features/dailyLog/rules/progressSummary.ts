@@ -1,8 +1,8 @@
+import type { EntryMap } from "@/models/dailyLog/Entry";
+import type { InternshipPeriod } from "@/models/dailyLog/InternshipPeriod";
+import type { InternshipPhase } from "@/models/dailyLog/InternshipProgress";
+import type { ProgressSummary } from "@/models/dailyLog/ProgressSummary";
 import type { Day } from "@/shared/lib/days";
-import type { EntryMap } from "../models/Entry";
-import type { InternshipPeriod } from "../models/InternshipPeriod";
-import type { InternshipPhase } from "../models/InternshipProgress";
-import type { ProgressSummary } from "../models/ProgressSummary";
 import { STATUS_LABELS } from "./entries";
 import { measureProgress } from "./internship";
 

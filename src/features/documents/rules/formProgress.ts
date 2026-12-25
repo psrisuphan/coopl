@@ -1,8 +1,8 @@
-import type { DocumentForm } from "../models/DocumentForm";
-import type { Field } from "../models/Field";
-import type { FieldProblems } from "../models/FieldProblem";
-import type { FormValues } from "../models/FormValues";
-import type { FormPictures } from "../models/Picture";
+import type { DocumentForm } from "@/models/documents/DocumentForm";
+import type { Field } from "@/models/documents/Field";
+import type { FieldProblems } from "@/models/documents/FieldProblem";
+import type { FormValues } from "@/models/documents/FormValues";
+import type { FormPictures } from "@/models/documents/Picture";
 import { formFields } from "./formLayout";
 
 /** Colours and week choices are optional settings, not blanks to fill in. */

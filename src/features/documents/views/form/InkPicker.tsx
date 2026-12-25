@@ -1,5 +1,5 @@
+import type { InkName } from "@/models/documents/InkName";
 import { SegmentedControl } from "@/shared/components/SegmentedControl/SegmentedControl";
-import type { InkName } from "../../models/InkName";
 import { INK_OPTIONS } from "./inkOptions";
 
 interface InkPickerProps {

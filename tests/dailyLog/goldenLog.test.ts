@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import type { Entry } from "@/features/dailyLog/models/Entry";
 import { toEntryMap } from "@/features/dailyLog/rules/entries";
 import { toCsv } from "@/features/dailyLog/rules/exportTable";
 import { measureProgress } from "@/features/dailyLog/rules/internship";
 import { summarizeRecording } from "@/features/dailyLog/rules/workdays";
+import type { Entry } from "@/models/dailyLog/Entry";
 import { daysBetween } from "@/shared/lib/days";
 import golden from "../golden/dailyLog.json";
 

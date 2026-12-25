@@ -1,8 +1,8 @@
+import type { FieldProblems } from "@/models/documents/FieldProblem";
+import type { FormPictures } from "@/models/documents/Picture";
 import { loadPicture } from "@/shared/lib/loadPicture";
 import { withoutKey } from "@/shared/lib/records";
 import type { Updater } from "@/shared/lib/updater";
-import type { FieldProblems } from "../models/FieldProblem";
-import type { FormPictures } from "../models/Picture";
 
 interface Dependencies {
   updatePictures: Updater<FormPictures>;

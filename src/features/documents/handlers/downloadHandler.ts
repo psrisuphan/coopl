@@ -1,9 +1,9 @@
+import type { DownloadStatus } from "@/models/documents/DownloadStatus";
+import type { FormId } from "@/models/documents/FormId";
+import type { FormLayout } from "@/models/documents/FormLayout";
+import type { InkName } from "@/models/documents/InkName";
 import { downloadFile } from "@/shared/lib/downloadFile";
 import { pdfService } from "../container";
-import type { DownloadStatus } from "../models/DownloadStatus";
-import type { FormId } from "../models/FormId";
-import type { FormLayout } from "../models/FormLayout";
-import type { InkName } from "../models/InkName";
 import { toPdfFileName } from "../rules/fileName";
 
 interface Dependencies {

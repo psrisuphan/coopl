@@ -1,7 +1,7 @@
+import type { BlankFile } from "@/models/documents/BlankFile";
+import type { DocumentInfo } from "@/models/documents/DocumentInfo";
+import type { FormId } from "@/models/documents/FormId";
 import type { DocumentRepository } from "../interfaces/DocumentRepository";
-import type { BlankFile } from "../models/BlankFile";
-import type { DocumentInfo } from "../models/DocumentInfo";
-import type { FormId } from "../models/FormId";
 import { blankFileName, blankPdf, fileFormat } from "../rules/fileName";
 
 /** Answers questions about the official documents. */

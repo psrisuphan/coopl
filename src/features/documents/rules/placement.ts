@@ -1,5 +1,5 @@
-import type { PlacedText } from "../models/FormLayout";
-import type { Slot } from "../models/Slot";
+import type { PlacedText } from "@/models/documents/FormLayout";
+import type { Slot } from "@/models/documents/Slot";
 import { fitFontSize, MIN_FONT_SIZE, TEXT_INSET, textWidth } from "./textFitting";
 
 /** Lifts text so it sits just above the dotted line instead of on it. */

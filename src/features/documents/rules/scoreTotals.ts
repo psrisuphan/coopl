@@ -1,6 +1,6 @@
-import type { PlacedText } from "../models/FormLayout";
-import type { FormValues } from "../models/FormValues";
-import type { ScoreTotals } from "../models/ScoreTotals";
+import type { PlacedText } from "@/models/documents/FormLayout";
+import type { FormValues } from "@/models/documents/FormValues";
+import type { ScoreTotals } from "@/models/documents/ScoreTotals";
 import { placeMark } from "./placement";
 
 const THAI_DIGITS = "๐๑๒๓๔๕๖๗๘๙";

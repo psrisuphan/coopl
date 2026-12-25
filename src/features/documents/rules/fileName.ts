@@ -1,6 +1,6 @@
-import type { BlankFile } from "../models/BlankFile";
-import type { DocumentInfo } from "../models/DocumentInfo";
-import type { Student } from "../models/Student";
+import type { BlankFile } from "@/models/documents/BlankFile";
+import type { DocumentInfo } from "@/models/documents/DocumentInfo";
+import type { Student } from "@/models/documents/Student";
 
 const PDF_SUFFIX = ".pdf";
 const FALLBACK_NAME = "document";

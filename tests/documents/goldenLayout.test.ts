@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { FORM_IDS } from "@/features/documents/models/FormId";
-import type { PlacedText } from "@/features/documents/models/FormLayout";
-import type { FormValues } from "@/features/documents/models/FormValues";
-import type { Slot } from "@/features/documents/models/Slot";
 import { bundledFormRepository } from "@/features/documents/repositories/bundledFormRepository";
 import { layoutForm } from "@/features/documents/rules/formLayout";
 import { textWidth } from "@/features/documents/rules/textFitting";
+import { FORM_IDS } from "@/models/documents/FormId";
+import type { PlacedText } from "@/models/documents/FormLayout";
+import type { FormValues } from "@/models/documents/FormValues";
+import type { Slot } from "@/models/documents/Slot";
 
 interface Placement {
   text: string;

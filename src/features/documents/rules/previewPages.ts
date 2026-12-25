@@ -1,7 +1,7 @@
-import type { DocumentForm } from "../models/DocumentForm";
-import type { FormLayout } from "../models/FormLayout";
-import type { InkName } from "../models/InkName";
-import type { PreviewPage } from "../models/PreviewPage";
+import type { DocumentForm } from "@/models/documents/DocumentForm";
+import type { FormLayout } from "@/models/documents/FormLayout";
+import type { InkName } from "@/models/documents/InkName";
+import type { PreviewPage } from "@/models/documents/PreviewPage";
 import { INKS } from "./inks";
 
 /** Divide a finished layout over the pages of the preview. */

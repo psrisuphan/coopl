@@ -1,5 +1,5 @@
+import type { DownloadableDocument } from "@/models/documents/DownloadableDocument";
 import { Icon } from "@/shared/components/Icon/Icon";
-import type { DownloadableDocument } from "../../models/DownloadableDocument";
 import styles from "./DownloadRow.module.css";
 
 interface DownloadRowProps {

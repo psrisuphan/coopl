@@ -1,4 +1,4 @@
-import type { PreviewPage } from "../../models/PreviewPage";
+import type { PreviewPage } from "@/models/documents/PreviewPage";
 import styles from "./PagePreview.module.css";
 
 /** The blank page with everything the user entered, drawn in PDF points. */

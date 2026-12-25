@@ -1,6 +1,6 @@
+import type { LogOwner } from "@/models/dailyLog/LogOwner";
 import { today } from "@/shared/lib/days";
 import { formatThaiDateRange } from "@/shared/lib/thaiDate";
-import type { LogOwner } from "../models/LogOwner";
 import { countRecordedDays } from "../rules/internship";
 import { summarizeProgress } from "../rules/progressSummary";
 import { useEntriesController } from "./useEntriesController";

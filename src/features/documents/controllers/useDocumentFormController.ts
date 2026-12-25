@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
+import type { DownloadStatus } from "@/models/documents/DownloadStatus";
+import type { FormId } from "@/models/documents/FormId";
+import type { Student } from "@/models/documents/Student";
 import { documentCatalogService, documentFormService } from "../container";
 import { createDownloadHandler } from "../handlers/downloadHandler";
-import type { DownloadStatus } from "../models/DownloadStatus";
-import type { FormId } from "../models/FormId";
-import type { Student } from "../models/Student";
 import { defaultFileName } from "../rules/fileName";
 import { defaultValues, layoutForm } from "../rules/formLayout";
 import { countFilled, describeProblems, groupIntoRows } from "../rules/formProgress";

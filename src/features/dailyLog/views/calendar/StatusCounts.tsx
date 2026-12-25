@@ -1,4 +1,4 @@
-import type { StatusCount } from "../../models/StatusCount";
+import type { StatusCount } from "@/models/dailyLog/StatusCount";
 import styles from "./StatusCounts.module.css";
 
 /** How many days are recorded with each status. */

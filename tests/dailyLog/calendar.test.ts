@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import holidays from "@/features/dailyLog/data/holidays.json";
-import type { Entry } from "@/features/dailyLog/models/Entry";
 import { dayKind, internshipWeeks } from "@/features/dailyLog/rules/calendar";
 import { entriesInRange, toEntryMap } from "@/features/dailyLog/rules/entries";
 import { holidayName } from "@/features/dailyLog/rules/workdays";
+import type { Entry } from "@/models/dailyLog/Entry";
 import { monthWeeks, today } from "@/shared/lib/days";
 
 const entry = (day: string, status: Entry["status"] = "working"): Entry => ({

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { createDayEditorHandlers } from "@/features/dailyLog/handlers/dayEditorHandlers";
-import type { DailyLog } from "@/features/dailyLog/models/DailyLog";
-import type { Entry } from "@/features/dailyLog/models/Entry";
+import type { DailyLog } from "@/models/dailyLog/DailyLog";
+import type { Entry } from "@/models/dailyLog/Entry";
 
 const entry: Entry = { day: "2026-12-25", status: "working", note: "เขียนรายงาน" };
 

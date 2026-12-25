@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
+import type { Account, AccountState } from "@/models/account/Account";
+import type { Profile } from "@/models/account/Profile";
 import { accountService } from "../container";
-import type { Account, AccountState } from "../models/Account";
-import type { Profile } from "../models/Profile";
 
 /** Follows who is signed in, and loads their profile. */
 export function useAccountController(signInFailed: boolean): Account {

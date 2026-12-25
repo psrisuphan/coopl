@@ -1,5 +1,5 @@
-import type { Profile, ProfileDetails } from "../models/Profile";
-import type { ProfileProblem } from "../models/ProfileProblem";
+import type { Profile, ProfileDetails } from "@/models/account/Profile";
+import type { ProfileProblem } from "@/models/account/ProfileProblem";
 
 /** Longest text allowed in each personal detail. */
 export const MAX_LENGTHS = { prefix: 30, firstName: 100, lastName: 100, studentId: 30 };

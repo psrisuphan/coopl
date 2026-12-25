@@ -1,5 +1,5 @@
+import type { SignedInAccount } from "@/models/account/Account";
 import { Dialog } from "@/shared/components/Dialog/Dialog";
-import type { SignedInAccount } from "../../models/Account";
 import { ProfileForm } from "./ProfileForm";
 
 interface ProfileDialogProps {

@@ -1,7 +1,7 @@
-import type { FieldProblems } from "../models/FieldProblem";
-import type { PlacedText } from "../models/FormLayout";
-import type { FormValues } from "../models/FormValues";
-import type { WorkPlanRow } from "../models/WorkPlanRow";
+import type { FieldProblems } from "@/models/documents/FieldProblem";
+import type { PlacedText } from "@/models/documents/FormLayout";
+import type { FormValues } from "@/models/documents/FormValues";
+import type { WorkPlanRow } from "@/models/documents/WorkPlanRow";
 import { placeMark } from "./placement";
 
 interface WorkPlanLayout {

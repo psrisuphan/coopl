@@ -1,10 +1,10 @@
+import type { DailyLog } from "@/models/dailyLog/DailyLog";
+import type { LogOwner } from "@/models/dailyLog/LogOwner";
 import heroArt from "@/shared/assets/art/hero-daily-log.svg";
 import { Notice } from "@/shared/components/Notice/Notice";
 import { PageBody } from "@/shared/components/PageBody/PageBody";
 import { PageHero } from "@/shared/components/PageHero/PageHero";
 import { useCalendarController } from "../../controllers/useCalendarController";
-import type { DailyLog } from "../../models/DailyLog";
-import type { LogOwner } from "../../models/LogOwner";
 import { DayEditor } from "../editor/DayEditor";
 import { CalendarToolbar } from "./CalendarToolbar";
 import { InternshipView } from "./InternshipView";

@@ -1,3 +1,4 @@
+import type { DailyLog } from "@/models/dailyLog/DailyLog";
 import { Button } from "@/shared/components/Button/Button";
 import { Dialog } from "@/shared/components/Dialog/Dialog";
 import { TextField } from "@/shared/components/Field/TextField";
@@ -5,7 +6,6 @@ import { Notice } from "@/shared/components/Notice/Notice";
 import { SegmentedControl } from "@/shared/components/SegmentedControl/SegmentedControl";
 import type { Day } from "@/shared/lib/days";
 import { useDayEditorController } from "../../controllers/useDayEditorController";
-import type { DailyLog } from "../../models/DailyLog";
 import styles from "./DayEditor.module.css";
 import { STATUS_OPTIONS } from "./statusOptions";
 

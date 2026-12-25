@@ -1,5 +1,5 @@
+import type { RecordingSummary } from "@/models/dailyLog/RecordingSummary";
 import { ProgressBar } from "@/shared/components/ProgressBar/ProgressBar";
-import type { RecordingSummary } from "../../models/RecordingSummary";
 import styles from "./RecordingMeter.module.css";
 
 /** How much of the month is recorded. */

@@ -1,6 +1,6 @@
+import type { Profile, ProfileDetails } from "@/models/account/Profile";
 import type { AuthRepository } from "../interfaces/AuthRepository";
 import type { ProfileRepository } from "../interfaces/ProfileRepository";
-import type { Profile, ProfileDetails } from "../models/Profile";
 import { findProfileProblem, tidyDetails } from "../rules/profileRules";
 
 export function createAccountService(auth: AuthRepository, profiles: ProfileRepository) {

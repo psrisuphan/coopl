@@ -1,7 +1,7 @@
 import { useState } from "react";
+import type { FieldProblems } from "@/models/documents/FieldProblem";
+import type { FormPictures } from "@/models/documents/Picture";
 import { createPictureHandlers } from "../handlers/pictureHandlers";
-import type { FieldProblems } from "../models/FieldProblem";
-import type { FormPictures } from "../models/Picture";
 
 /** The pictures uploaded to a form, by field key. */
 export function usePicturesController() {

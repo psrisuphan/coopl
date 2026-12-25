@@ -1,4 +1,4 @@
-import type { FieldProblem } from "../models/FieldProblem";
+import type { FieldProblem } from "@/models/documents/FieldProblem";
 
 /** What to tell the user about each problem. */
 export const PROBLEM_MESSAGES: Record<FieldProblem, string> = {

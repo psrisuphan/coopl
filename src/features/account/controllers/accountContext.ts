@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { Account } from "../models/Account";
+import type { Account } from "@/models/account/Account";
 
 export const AccountContext = createContext<Account | null>(null);
 

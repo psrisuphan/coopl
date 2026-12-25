@@ -1,8 +1,8 @@
+import type { Field } from "@/models/documents/Field";
 import { SelectField } from "@/shared/components/Field/SelectField";
 import { TextField } from "@/shared/components/Field/TextField";
 import { RadioList } from "@/shared/components/RadioList/RadioList";
 import type { DocumentEditor } from "../../controllers/useDocumentFormController";
-import type { Field } from "../../models/Field";
 import { InkPicker } from "./InkPicker";
 import { PictureField } from "./PictureField";
 

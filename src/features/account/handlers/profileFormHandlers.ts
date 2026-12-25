@@ -1,5 +1,5 @@
+import type { ProfileDetails } from "@/models/account/Profile";
 import type { Updater } from "@/shared/lib/updater";
-import type { ProfileDetails } from "../models/Profile";
 
 export type SaveStatus = "idle" | "saving" | "failed";
 

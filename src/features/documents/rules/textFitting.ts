@@ -1,5 +1,5 @@
+import type { Slot } from "@/models/documents/Slot";
 import fontAdvances from "../data/fontAdvances.json";
-import type { Slot } from "../models/Slot";
 
 const DEFAULT_FONT_SIZE = 16;
 export const MIN_FONT_SIZE = 11;

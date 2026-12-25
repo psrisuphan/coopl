@@ -1,5 +1,5 @@
+import type { Entry } from "@/models/dailyLog/Entry";
 import type { Day } from "@/shared/lib/days";
-import type { Entry } from "../models/Entry";
 
 /** Where entries are kept. `ownerId` is the id of the owner's profile. */
 export interface EntryRepository {

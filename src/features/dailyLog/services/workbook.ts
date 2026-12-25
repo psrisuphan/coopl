@@ -1,6 +1,6 @@
 import type { Cell, Row, SheetData } from "write-excel-file/browser";
-import type { Entry } from "../models/Entry";
-import type { WorkbookColors } from "../models/WorkbookColors";
+import type { Entry } from "@/models/dailyLog/Entry";
+import type { WorkbookColors } from "@/models/dailyLog/WorkbookColors";
 import { EXPORT_HEADERS, toExportRow } from "../rules/exportTable";
 
 const SHEET_NAME = "บันทึกของฉัน";

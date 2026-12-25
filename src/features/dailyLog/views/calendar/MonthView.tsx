@@ -1,6 +1,6 @@
+import type { CalendarWeek } from "@/models/dailyLog/CalendarWeek";
 import { Panel } from "@/shared/components/Panel/Panel";
 import type { Day } from "@/shared/lib/days";
-import type { CalendarWeek } from "../../models/CalendarWeek";
 import styles from "./MonthView.module.css";
 
 interface MonthViewProps {

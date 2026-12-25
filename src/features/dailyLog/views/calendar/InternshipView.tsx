@@ -1,8 +1,8 @@
+import type { CalendarWeek } from "@/models/dailyLog/CalendarWeek";
 import { Icon } from "@/shared/components/Icon/Icon";
 import { Panel } from "@/shared/components/Panel/Panel";
 import type { Day } from "@/shared/lib/days";
 import { scrollIntoViewOnce } from "@/shared/lib/scrollIntoViewOnce";
-import type { CalendarWeek } from "../../models/CalendarWeek";
 import { dayIcon } from "./dayIcon";
 import styles from "./InternshipView.module.css";
 

@@ -1,7 +1,7 @@
+import type { Entry, EntryMap } from "@/models/dailyLog/Entry";
 import type { Day } from "@/shared/lib/days";
 import type { Updater } from "@/shared/lib/updater";
 import { entryService } from "../container";
-import type { Entry, EntryMap } from "../models/Entry";
 import { withEntry, withoutDay } from "../rules/entries";
 
 interface Dependencies {

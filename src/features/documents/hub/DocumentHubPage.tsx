@@ -3,7 +3,7 @@ import { CardGrid } from "@/shared/components/CardGrid/CardGrid";
 import { LinkCard } from "@/shared/components/LinkCard/LinkCard";
 import { PageBody } from "@/shared/components/PageBody/PageBody";
 import { PageHero } from "@/shared/components/PageHero/PageHero";
-import heroArt from "../../assets/hero-documents.svg";
+import heroArt from "../assets/hero-documents.svg";
 import { documentArt } from "../shared/documentArt";
 
 export function DocumentHubPage() {

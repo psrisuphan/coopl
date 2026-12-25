@@ -2,7 +2,7 @@ import { useDownloadsController } from "@/controllers/documents/useDownloadsCont
 import { PageBody } from "@/shared/components/PageBody/PageBody";
 import { PageHero } from "@/shared/components/PageHero/PageHero";
 import { Panel } from "@/shared/components/Panel/Panel";
-import heroArt from "../../assets/hero-downloads.svg";
+import heroArt from "../assets/hero-downloads.svg";
 import { DownloadRow } from "./DownloadRow";
 
 export function DownloadsPage() {

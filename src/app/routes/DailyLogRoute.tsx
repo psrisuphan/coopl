@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 import { Navigate } from "react-router";
-import { AccountGate } from "@/features/account/views/gate/AccountGate";
-import { EntriesGate } from "@/features/dailyLog/views/gate/EntriesGate";
+import { AccountGate } from "@/features/account/gate/AccountGate";
+import { EntriesGate } from "@/features/dailyLog/gate/EntriesGate";
 import type { DailyLog } from "@/models/dailyLog/DailyLog";
 import type { LogOwner } from "@/models/dailyLog/LogOwner";
 import { ROUTES } from "@/shared/config/routes";

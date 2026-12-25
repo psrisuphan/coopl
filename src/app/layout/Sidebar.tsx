@@ -1,5 +1,5 @@
 import { Link, NavLink } from "react-router";
-import { AccountCard } from "@/features/account/views/card/AccountCard";
+import { AccountCard } from "@/features/account/card/AccountCard";
 import { Icon } from "@/shared/components/Icon/Icon";
 import { ROUTES } from "@/shared/config/routes";
 import styles from "./Sidebar.module.css";

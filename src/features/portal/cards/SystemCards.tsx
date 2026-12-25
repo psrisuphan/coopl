@@ -1,8 +1,8 @@
 import { CardGrid } from "@/shared/components/CardGrid/CardGrid";
 import { LinkCard } from "@/shared/components/LinkCard/LinkCard";
 import { ROUTES } from "@/shared/config/routes";
-import dailyLogArt from "../../assets/portal-daily-log.svg";
-import documentsArt from "../../assets/portal-documents.svg";
+import dailyLogArt from "../assets/portal-daily-log.svg";
+import documentsArt from "../assets/portal-documents.svg";
 import styles from "./SystemCards.module.css";
 
 interface SystemCardsProps {

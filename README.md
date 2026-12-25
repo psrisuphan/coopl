@@ -1,41 +1,90 @@
 # coopl
 
-A web app for cooperative education students. The interface is in Thai.
+[![Site](https://github.com/psrisuphan/coopl/actions/workflows/site.yml/badge.svg)](https://github.com/psrisuphan/coopl/actions/workflows/site.yml)
 
-Live site: https://psrisuphan.github.io/coopl/
+A web app for filling in a department's internship documents and keeping a daily internship log. It runs entirely in the browser, and the interface is in Thai.
 
-- **Documents:** fill in forms CPE-PT-01 and CPE-PT-03 to 09 with a live preview, then download a PDF. No account is needed. The PDF is made in the browser, and what you type into a form never leaves your device.
-- **Daily log (CPE-PT-02):** record each day on a calendar, export it to CSV or Excel, and print monthly reports. This requires signing in with Google.
-- **Profile:** the internship dates used by the daily log, and the name and student ID that fill in the forms.
+**Live site:** https://psrisuphan.github.io/coopl/
 
-This is a personal project, not an official university system.
+![Home page of coopl](docs/images/home.png)
+
+## Features
+
+- **Internship documents:** fill in forms CPE-PT-01 and CPE-PT-03 to 09 with a live preview, then download a PDF. No account is needed, and what you type into a form never leaves your device.
+- **Daily log (CPE-PT-02):** record each day on a calendar, export the log to CSV or Excel, and print monthly reports. Requires signing in with Google.
+- **Profile:** save your name, student ID and internship dates once, and use them in the forms and the daily log.
+
+## Tech stack
+
+- [React](https://react.dev), [TypeScript](https://www.typescriptlang.org) and [Vite](https://vite.dev)
+- [pdf-lib](https://pdf-lib.js.org) for making PDFs in the browser
+- [Supabase](https://supabase.com) for Google sign-in and the database
+- [Vitest](https://vitest.dev) for tests
+- GitHub Actions and GitHub Pages for deployment
 
 ## Getting started
 
-Requires Node.js 24 or later.
+### Prerequisites
+
+- Node.js 24 or later
+- A Supabase project and a Google OAuth client, only if you need sign-in and the daily log
+
+### Installation
 
 ```bash
+git clone https://github.com/psrisuphan/coopl.git
+cd coopl
 npm install
 npm run dev
 ```
 
-Documents work right away. To enable sign-in and the daily log, follow [docs/SETUP.md](docs/SETUP.md).
+Open http://localhost:5173. The documents work right away.
+
+### Configuration
+
+To enable sign-in and the daily log, copy `.env.example` to `.env.local` and fill in these values. [docs/SETUP.md](docs/SETUP.md) explains how to get them.
+
+| Variable | Value |
+|---|---|
+| `VITE_SUPABASE_URL` | Supabase project URL |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key |
+
+## Scripts
 
 | Command | Purpose |
 |---|---|
 | `npm run dev` | Start the development server |
-| `npm test` | Test the rules, PDF output, database access and layer boundaries |
-| `npm run build` | Type-check, then build the site into `dist/` |
+| `npm test` | Run all tests |
+| `npm run typecheck` | Check types only |
+| `npm run build` | Check types, then build the site into `dist/` |
+| `npm run preview` | Serve the built site locally |
+
+## Project structure
+
+```text
+src/
+├─ app/         Page frame, routes and navigation
+├─ features/    account, dailyLog, documents and portal
+└─ shared/      Components, hooks and styles used by several features
+docs/           Technical documentation
+migrations/     Database structure and access rules
+scripts/        Tools that regenerate data files
+tests/          Automated tests
+```
+
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) describes the layers inside each feature.
 
 ## Deployment
 
-Every push to `main` is tested and published to GitHub Pages by `.github/workflows/site.yml`. Pull requests are tested but not published.
+Every push to `main` is tested, built and published to GitHub Pages by [site.yml](.github/workflows/site.yml). Pull requests are tested but not published.
 
 ## Documentation
 
-| Document | Contents |
-|---|---|
-| [Architecture](docs/ARCHITECTURE.md) | Layers, where each rule lives, and how to change forms |
-| [Setup](docs/SETUP.md) | Configuring Supabase, Google sign-in and GitHub |
-| [Database](docs/database/README.md) | Tables, access rules and migrations |
-| [API](docs/api/README.md) | Every request the site makes |
+- [Architecture](docs/ARCHITECTURE.md): layers, where each rule lives, and how to change a form
+- [Setup](docs/SETUP.md): configuring Supabase, Google sign-in and GitHub
+- [Database](docs/database/README.md): tables, access rules and migrations
+- [API](docs/api/README.md): every request the site makes
+
+## Disclaimer
+
+This is a personal project. It is not an official system of any institution.

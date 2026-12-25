@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { bundledFormRepository } from "@/features/documents/repositories/bundledFormRepository";
 import type { PlacedText } from "@/models/documents/FormLayout";
 import type { FormValues } from "@/models/documents/FormValues";
+import { bundledFormRepository } from "@/repositories/documents/bundledFormRepository";
 import { defaultValues, layoutForm } from "@/rules/documents/formLayout";
 
 function textsOf(texts: PlacedText[]): string[] {

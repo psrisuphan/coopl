@@ -1,4 +1,4 @@
-import fontAdvances from "@/features/documents/data/fontAdvances.json";
+import fontAdvances from "@/data/documents/fontAdvances.json";
 import type { Slot } from "@/models/documents/Slot";
 
 const DEFAULT_FONT_SIZE = 16;

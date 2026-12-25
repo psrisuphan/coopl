@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { bundledFormRepository } from "@/features/documents/repositories/bundledFormRepository";
 import { FORM_IDS } from "@/models/documents/FormId";
 import type { PlacedText } from "@/models/documents/FormLayout";
 import type { FormValues } from "@/models/documents/FormValues";
 import type { Slot } from "@/models/documents/Slot";
+import { bundledFormRepository } from "@/repositories/documents/bundledFormRepository";
 import { layoutForm } from "@/rules/documents/formLayout";
 import { textWidth } from "@/rules/documents/textFitting";
 

@@ -1,10 +1,10 @@
+import documents from "@/data/documents/documents.json";
 import type { DocumentRepository } from "@/interfaces/documents/DocumentRepository";
-import documents from "../data/documents.json";
 
-const BLANK_FOLDER = "../data/blank/";
+const BLANK_FOLDER = "../../data/documents/blank/";
 
 /** Address of every blank file, by path. Vite fills this in when building. */
-const blankFileUrls = import.meta.glob<string>("../data/blank/*", {
+const blankFileUrls = import.meta.glob<string>("../../data/documents/blank/*", {
   eager: true,
   query: "?url",
   import: "default",

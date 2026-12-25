@@ -1,6 +1,6 @@
+import policy from "@/data/account/policy.json";
 import { Button } from "@/shared/components/Button/Button";
 import { Dialog } from "@/shared/components/Dialog/Dialog";
-import policy from "../../data/policy.json";
 import styles from "./PolicyDialog.module.css";
 
 interface PolicyDialogProps {

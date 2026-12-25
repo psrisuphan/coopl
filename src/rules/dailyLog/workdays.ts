@@ -1,4 +1,4 @@
-import holidays from "@/features/dailyLog/data/holidays.json";
+import holidays from "@/data/dailyLog/holidays.json";
 import type { EntryMap } from "@/models/dailyLog/Entry";
 import type { RecordingSummary } from "@/models/dailyLog/RecordingSummary";
 import { type Day, isWeekendDay } from "@/shared/lib/days";

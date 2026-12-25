@@ -1,16 +1,16 @@
 import { readFile } from "node:fs/promises";
 import { PDFDocument } from "pdf-lib";
 import { expect, it } from "vitest";
-import { bundledFormRepository } from "@/features/documents/repositories/bundledFormRepository";
 import { writePdf } from "@/features/documents/services/pdfWriter";
 import { FORM_IDS } from "@/models/documents/FormId";
+import { bundledFormRepository } from "@/repositories/documents/bundledFormRepository";
 import { layoutForm } from "@/rules/documents/formLayout";
 
 const MAX_ADDED_SIZE = 300_000; // the font must be subset, not embedded whole
 
 function readTemplate(id: string) {
   const code = id.replace("pt", "CPE-PT-");
-  return readFile(`src/features/documents/data/blank/${code}.pdf`);
+  return readFile(`src/data/documents/blank/${code}.pdf`);
 }
 
 it.each(FORM_IDS)("writes %s with the same pages as the blank form", async (id) => {

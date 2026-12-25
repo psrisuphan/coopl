@@ -1,7 +1,7 @@
-import { bundledDocumentRepository } from "./repositories/bundledDocumentRepository";
-import { bundledFormRepository } from "./repositories/bundledFormRepository";
-import { sessionDraftRepository } from "./repositories/sessionDraftRepository";
-import { siteFileRepository } from "./repositories/siteFileRepository";
+import { bundledDocumentRepository } from "@/repositories/documents/bundledDocumentRepository";
+import { bundledFormRepository } from "@/repositories/documents/bundledFormRepository";
+import { sessionDraftRepository } from "@/repositories/documents/sessionDraftRepository";
+import { siteFileRepository } from "@/repositories/documents/siteFileRepository";
 import { createDocumentCatalogService } from "./services/documentCatalogService";
 import { createDocumentFormService } from "./services/documentFormService";
 import { createPdfService } from "./services/pdfService";

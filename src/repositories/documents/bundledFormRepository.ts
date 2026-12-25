@@ -3,17 +3,17 @@ import type { DocumentForm } from "@/models/documents/DocumentForm";
 import type { FormId } from "@/models/documents/FormId";
 
 // Vite lists the files here when building.
-const forms = import.meta.glob<DocumentForm>("../data/forms/*/form.json", {
+const forms = import.meta.glob<DocumentForm>("../../data/documents/forms/*/form.json", {
   eager: true,
   import: "default",
 });
-const pageImages = import.meta.glob<string>("../data/forms/*/page-*.png", {
+const pageImages = import.meta.glob<string>("../../data/documents/forms/*/page-*.png", {
   eager: true,
   import: "default",
 });
 
 function formFolder(id: FormId): string {
-  return `../data/forms/${id}`;
+  return `../../data/documents/forms/${id}`;
 }
 
 function getForm(id: FormId): DocumentForm {

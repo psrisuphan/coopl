@@ -17,7 +17,7 @@ from pathlib import Path
 
 import holidays
 
-OUTPUT = Path(__file__).parents[1] / "src/features/dailyLog/data/holidays.json"
+OUTPUT = Path(__file__).parents[1] / "src/data/dailyLog/holidays.json"
 FIRST_YEAR = 2025
 YEARS_AHEAD = 5
 

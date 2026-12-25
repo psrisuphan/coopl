@@ -54,7 +54,7 @@ describe("layers", () => {
   });
 
   it("only repositories talk to the database", () => {
-    const users = globSync("src/{app,features}/**/*.{ts,tsx}").filter((file) =>
+    const users = globSync("src/{app,features,repositories}/**/*.{ts,tsx}").filter((file) =>
       readFileSync(file, "utf8").includes("shared/lib/supabase"),
     );
     expect(users.length).toBeGreaterThan(0);

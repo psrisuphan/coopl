@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pymupdf
 
-DATA = Path(__file__).parents[1] / "src/features/documents/data"
+DATA = Path(__file__).parents[1] / "src/data/documents"
 DPI = 150
 
 

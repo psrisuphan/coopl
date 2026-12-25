@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import holidays from "@/features/dailyLog/data/holidays.json";
+import holidays from "@/data/dailyLog/holidays.json";
 import type { Entry } from "@/models/dailyLog/Entry";
 import { dayKind, internshipWeeks } from "@/rules/dailyLog/calendar";
 import { entriesInRange, toEntryMap } from "@/rules/dailyLog/entries";

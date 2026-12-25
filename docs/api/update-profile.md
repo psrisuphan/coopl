@@ -8,7 +8,7 @@ PATCH /rest/v1/app_user
 
 | | |
 |---|---|
-| Code | `save()` in `account/repositories/supabaseProfileRepository.ts` |
+| Code | `save()` in `repositories/account/supabaseProfileRepository.ts` |
 | Authentication | Required |
 
 ## Query parameters

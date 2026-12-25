@@ -8,7 +8,7 @@ POST /rest/v1/rpc/ensure_app_user
 
 | | |
 |---|---|
-| Code | `ensure()` in `account/repositories/supabaseProfileRepository.ts` |
+| Code | `ensure()` in `repositories/account/supabaseProfileRepository.ts` |
 | Definition | `migrations/005_supabase_auth.sql` |
 | Authentication | Required |
 

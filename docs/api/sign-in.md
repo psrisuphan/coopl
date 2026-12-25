@@ -8,7 +8,7 @@ GET /auth/v1/authorize
 
 | | |
 |---|---|
-| Code | `signInWithGoogle()` in `account/repositories/supabaseAuthRepository.ts` |
+| Code | `signInWithGoogle()` in `repositories/account/supabaseAuthRepository.ts` |
 | Authentication | Not required |
 | Flow | OAuth 2.0 with PKCE |
 

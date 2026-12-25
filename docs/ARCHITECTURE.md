@@ -12,11 +12,19 @@ Maintainability comes first: simple code that a person can read, with one respon
 
 ## Layers
 
-Every feature in `src/features/` has the same folders. Each file has one job, even when that leaves it only a few lines long.
+Each layer has its own folder in `src/`, with one subfolder per feature: `account`, `dailyLog` or `documents`. Pages are in `src/features/`. Each file has one job, even when that leaves it only a few lines long.
 
 ```text
-views → controllers → handlers → services → interfaces ← repositories
-                 (all of them use models and rules)
+src/
+├─ models/dailyLog/Entry.ts
+├─ services/dailyLog/entryService.ts
+├─ controllers/dailyLog/useDayEditorController.ts
+└─ features/dailyLog/editor/DayEditor.tsx
+```
+
+```text
+features → controllers → handlers → services → interfaces ← repositories
+                    (all of them use models and rules)
 ```
 
 | Folder | Job | File names |
@@ -26,23 +34,24 @@ views → controllers → handlers → services → interfaces ← repositories
 | `rules/` | Business rules, as pure functions | `workdays.ts` |
 | `repositories/` | Read and write data, following an interface | `supabaseEntryRepository.ts` |
 | `services/` | Carry out one task, using repositories through their interfaces | `entryService.ts` |
-| `container.ts` | Decide which repository each service uses | |
+| `containers/` | Decide which repository each service uses; one file per feature | `dailyLog.ts` |
 | `handlers/` | What happens when the user does something | `dayEditorHandlers.ts` |
 | `controllers/` | Hold a page's state, and prepare everything the view shows | `useDayEditorController.ts` |
-| `views/<page>/` | Markup and styles | `DayEditor.tsx`, `DayEditor.module.css` |
-| `data/`, `assets/` | Plain data and illustrations | |
+| `features/<feature>/<page>/` | Markup, styles and constants for display | `DayEditor.tsx`, `DayEditor.module.css`, `statusOptions.ts` |
+| `data/` | Plain data | `holidays.json` |
+| `features/<feature>/assets/` | Illustrations | `hero-export.svg` |
 
 **Views and logic are separate.** A `.tsx` file contains markup only: it calls a controller and shows the result. State, effects and event handling are in `.ts` files.
 
 For example, saving a day passes through:
 
-1. `views/editor/DayEditor.tsx` shows the button and calls `editor.save`.
-2. `controllers/useDayEditorController.ts` holds what was typed.
-3. `handlers/dayEditorHandlers.ts` saves, then closes the editor or shows an error.
-4. `services/entryService.ts` tidies the note and asks the repository to store it.
-5. `repositories/supabaseEntryRepository.ts` sends the request.
+1. `features/dailyLog/editor/DayEditor.tsx` shows the button and calls `editor.save`.
+2. `controllers/dailyLog/useDayEditorController.ts` holds what was typed.
+3. `handlers/dailyLog/dayEditorHandlers.ts` saves, then closes the editor or shows an error.
+4. `services/dailyLog/entryService.ts` tidies the note and asks the repository to store it.
+5. `repositories/dailyLog/supabaseEntryRepository.ts` sends the request.
 
-`tests/architecture.test.ts` checks which folders may import each other, that only repositories use the Supabase client, and that views have no state or effects.
+`tests/architecture.test.ts` checks which layers may import each other, that features stay apart, that only repositories use the Supabase client, and that views have no state or effects.
 
 ## Folders
 
@@ -50,7 +59,8 @@ For example, saving a day passes through:
 |---|---|
 | `src/app/layout/` | Sidebar, footer and the page frame |
 | `src/app/routes/` | Route components; the only code that connects features |
-| `src/features/` | `account`, `dailyLog`, `documents` and `portal` |
+| `src/models/` to `src/controllers/` | The layers above |
+| `src/features/` | Pages of `account`, `dailyLog`, `documents` and `portal` |
 | `src/shared/components/` | Reusable parts of the interface, one folder each |
 | `src/shared/hooks/`, `lib/`, `models/` | Code used by several features |
 | `src/shared/styles/` | Design tokens and base styles |
@@ -58,7 +68,7 @@ For example, saving a day passes through:
 | `scripts/` | Tools that regenerate data files |
 | `tests/` | Tests, and golden files with expected results |
 
-Features do not import each other. When one needs data from another, `src/app/routes/` passes it on. For example, `DocumentRoute` gives the student's name from the profile to the document form.
+Features do not import each other, in any layer. When one needs data from another, `src/app/routes/` passes it on. For example, `DocumentRoute` gives the student's name from the profile to the document form.
 
 Routes use the hash part of the address (`/#/documents/pt01`), because GitHub Pages cannot rewrite URLs.
 
@@ -74,21 +84,21 @@ Declare a rule, constant or style once and reuse it.
 
 | Rule | Location |
 |---|---|
-| Font sizes, shrinking and line breaking | `documents/rules/textFitting.ts` |
-| Position of everything on a page | `documents/rules/formLayout.ts` |
-| Pen colours | `documents/rules/inks.ts` |
-| Document file names | `documents/rules/fileName.ts` |
-| Filled-in count and missing fields | `documents/rules/formProgress.ts` |
-| Forms that can be filled in | `FORM_IDS` in `documents/models/FormId.ts` |
-| Form fields and coordinates | `documents/data/forms/<id>/form.json` |
-| Workdays, holidays and recorded days | `dailyLog/rules/workdays.ts` |
-| Internship progress | `dailyLog/rules/internship.ts` |
-| Profile validation | `account/rules/profileRules.ts` |
+| Font sizes, shrinking and line breaking | `rules/documents/textFitting.ts` |
+| Position of everything on a page | `rules/documents/formLayout.ts` |
+| Pen colours | `rules/documents/inks.ts` |
+| Document file names | `rules/documents/fileName.ts` |
+| Filled-in count and missing fields | `rules/documents/formProgress.ts` |
+| Forms that can be filled in | `FORM_IDS` in `models/documents/FormId.ts` |
+| Form fields and coordinates | `data/documents/forms/<id>/form.json` |
+| Workdays, holidays and recorded days | `rules/dailyLog/workdays.ts` |
+| Internship progress | `rules/dailyLog/internship.ts` |
+| Profile validation | `rules/account/profileRules.ts` |
 | Who may read or change data | `migrations/`, never the front end |
-| Keyboard shortcuts | `dailyLog/controllers/useCalendarController.ts` |
+| Keyboard shortcuts | `controllers/dailyLog/useCalendarController.ts` |
 | Page addresses | `shared/config/routes.ts` |
 | Links in the sidebar | `app/layout/navigation.ts` |
-| Privacy policy text | `account/data/policy.json` |
+| Privacy policy text | `data/account/policy.json` |
 | Calendar days and Thai dates | `shared/lib/days.ts`, `shared/lib/thaiDate.ts` |
 | Colours, spacing and font sizes of the site | `shared/styles/tokens.css` |
 
@@ -125,16 +135,16 @@ uv run scripts/render_form_pages.py pt01
 
 ### Adding a form
 
-1. Put the blank PDF and Word files in `data/blank/` and list them in `data/documents.json`.
+1. Put the blank PDF and Word files in `data/documents/blank/` and list them in `data/documents/documents.json`.
 2. Run `render_form_pages.py` with the new ID. It also prints the page sizes that `form.json` needs.
-3. Write `data/forms/<id>/form.json`, and add the ID to `FORM_IDS`.
-4. Add the card illustration as `assets/<id>.svg`.
+3. Write `data/documents/forms/<id>/form.json`, and add the ID to `FORM_IDS`.
+4. Add the card illustration as `features/documents/assets/<id>.svg`.
 
-If the form font ever changes, regenerate `data/fontAdvances.json`: the width of each character divided by the font size.
+If the form font ever changes, regenerate `data/documents/fontAdvances.json`: the width of each character divided by the font size.
 
 ## Holidays
 
-`dailyLog/data/holidays.json` lists Thai public holidays. Update it when a test reports that next year is missing, or when the government announces a new holiday:
+`data/dailyLog/holidays.json` lists Thai public holidays. Update it when a test reports that next year is missing, or when the government announces a new holiday:
 
 ```bash
 uv run scripts/update_holidays.py

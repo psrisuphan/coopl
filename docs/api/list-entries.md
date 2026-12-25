@@ -8,7 +8,7 @@ GET /rest/v1/day_entry
 
 | | |
 |---|---|
-| Code | `list()` in `dailyLog/repositories/supabaseEntryRepository.ts` |
+| Code | `list()` in `repositories/dailyLog/supabaseEntryRepository.ts` |
 | Authentication | Required |
 
 ## Query parameters

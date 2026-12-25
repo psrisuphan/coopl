@@ -8,7 +8,7 @@ GET /rest/v1/app_user
 
 | | |
 |---|---|
-| Code | `load()` in `account/repositories/supabaseProfileRepository.ts` |
+| Code | `load()` in `repositories/account/supabaseProfileRepository.ts` |
 | Authentication | Required |
 
 ## Query parameters

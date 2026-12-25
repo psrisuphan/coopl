@@ -63,16 +63,25 @@ To enable sign-in and the daily log, copy `.env.example` to `.env.local` and fil
 
 ```text
 src/
-├─ app/         Page frame, routes and navigation
-├─ features/    account, dailyLog, documents and portal
-└─ shared/      Components, hooks and styles used by several features
-docs/           Technical documentation
-migrations/     Database structure and access rules
-scripts/        Tools that regenerate data files
-tests/          Automated tests
+├─ app/           Page frame, routes and navigation
+├─ features/      Pages of each feature: account, dailyLog, documents and portal
+├─ controllers/   State of each page
+├─ handlers/      What happens when the user does something
+├─ services/      Tasks, using repositories through their interfaces
+├─ containers/    Which repository each service uses
+├─ repositories/  Reading and writing data
+├─ interfaces/    What a repository must be able to do
+├─ rules/         Business rules, as pure functions
+├─ models/        The shape of the data
+├─ data/          Plain data: forms, holidays and texts
+└─ shared/        Components, hooks and styles used by several features
+docs/             Technical documentation
+migrations/       Database structure and access rules
+scripts/          Tools that regenerate data files
+tests/            Automated tests
 ```
 
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) describes the layers inside each feature.
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) describes the layers. Each of them has one folder per feature.
 
 ## Deployment
 

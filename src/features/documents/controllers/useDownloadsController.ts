@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { documentCatalogService } from "../container";
+import { documentCatalogService } from "@/containers/documents";
 
 /** State and content of the page with blank forms. */
 export function useDownloadsController() {

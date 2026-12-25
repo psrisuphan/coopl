@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { documentCatalogService, documentFormService } from "@/containers/documents";
 import type { DownloadStatus } from "@/models/documents/DownloadStatus";
 import type { FormId } from "@/models/documents/FormId";
 import type { Student } from "@/models/documents/Student";
@@ -8,7 +9,6 @@ import { countFilled, describeProblems, groupIntoRows } from "@/rules/documents/
 import { DEFAULT_INK, isInkName } from "@/rules/documents/inks";
 import { toPreviewPages } from "@/rules/documents/previewPages";
 import { PROBLEM_MESSAGES } from "@/rules/documents/problemMessages";
-import { documentCatalogService, documentFormService } from "../container";
 import { createDownloadHandler } from "../handlers/downloadHandler";
 import { usePicturesController } from "./usePicturesController";
 

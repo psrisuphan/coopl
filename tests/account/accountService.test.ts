@@ -1,8 +1,8 @@
 import { expect, it, vi } from "vitest";
-import { createAccountService } from "@/features/account/services/accountService";
 import type { AuthRepository } from "@/interfaces/account/AuthRepository";
 import type { ProfileRepository } from "@/interfaces/account/ProfileRepository";
 import type { Profile } from "@/models/account/Profile";
+import { createAccountService } from "@/services/account/accountService";
 
 const profile: Profile = {
   id: "1",

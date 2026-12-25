@@ -1,10 +1,10 @@
 import { readFile } from "node:fs/promises";
 import { PDFDocument } from "pdf-lib";
 import { expect, it } from "vitest";
-import { writePdf } from "@/features/documents/services/pdfWriter";
 import { FORM_IDS } from "@/models/documents/FormId";
 import { bundledFormRepository } from "@/repositories/documents/bundledFormRepository";
 import { layoutForm } from "@/rules/documents/formLayout";
+import { writePdf } from "@/services/documents/pdfWriter";
 
 const MAX_ADDED_SIZE = 300_000; // the font must be subset, not embedded whole
 

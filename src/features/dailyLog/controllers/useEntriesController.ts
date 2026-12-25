@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { entryService } from "@/containers/dailyLog";
 import type { DailyLogState } from "@/models/dailyLog/DailyLog";
 import type { EntryMap } from "@/models/dailyLog/Entry";
 import { useTabReturn } from "@/shared/hooks/useTabReturn";
-import { entryService } from "../container";
 import { createEntryHandlers } from "../handlers/entryHandlers";
 
 /** Loads every entry of one owner. A whole internship is small enough. */

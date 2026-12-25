@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { documentCatalogService } from "@/features/documents/container";
+import { documentCatalogService } from "@/containers/documents";
 
 const documents = documentCatalogService.listDocuments();
 

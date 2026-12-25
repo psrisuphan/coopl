@@ -15,7 +15,6 @@ export interface Field {
   /** Shares a row with the previous field on screen. */
   inline?: boolean;
   maxChars?: number;
-  defaultValue?: string;
   /** Filled in from the signed-in student's profile. */
   studentKey?: keyof Student;
   /** Written in the middle of its slot instead of at the start. */

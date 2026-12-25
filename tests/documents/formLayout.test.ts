@@ -44,17 +44,14 @@ describe("PT-03 map", () => {
     expect(picture!.y + picture!.height / 2).toBeCloseTo(area.y + area.height / 2);
   });
 
-  it("starts with the university filled in", () => {
-    expect(defaultValues(form)).toEqual({ university: "เกษตรศาสตร์" });
+  it("starts empty when nobody is signed in", () => {
+    expect(defaultValues(form)).toEqual({});
   });
 
   it("fills in what the profile knows about the student", () => {
     const student = { name: "สมชาย ใจดี", studentId: "" };
 
-    expect(defaultValues(form, student)).toEqual({
-      university: "เกษตรศาสตร์",
-      name: "สมชาย ใจดี",
-    });
+    expect(defaultValues(form, student)).toEqual({ name: "สมชาย ใจดี" });
   });
 });
 

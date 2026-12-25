@@ -18,11 +18,11 @@ export function formFields(form: DocumentForm): Field[] {
   return form.sections.flatMap((section) => section.fields);
 }
 
-/** What an untouched form contains. */
+/** What an untouched form contains: the details known from the profile. */
 export function defaultValues(form: DocumentForm, student?: Student): FormValues {
   const values: FormValues = {};
-  for (const { key, defaultValue, studentKey } of formFields(form)) {
-    const value = (studentKey && student?.[studentKey]) || defaultValue;
+  for (const { key, studentKey } of formFields(form)) {
+    const value = studentKey && student?.[studentKey];
     if (value) values[key] = value;
   }
   return values;

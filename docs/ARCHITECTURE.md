@@ -107,7 +107,7 @@ There is no code for individual forms. What makes a form different is described 
 | `repeatSlot` | Prints the text again, for example under a signature line | `formLayout.ts` |
 | `options[].markSlot` | Puts an X beside the chosen option | `formLayout.ts` |
 | `inkKey`, `imageArea` | Colours one field; fits a picture in a frame | `formLayout.ts` |
-| `defaultValue`, `studentKey` | Fills in a fixed value, or one from the profile | `formLayout.ts` |
+| `studentKey` | Fills in a value from the profile | `formLayout.ts` |
 | `workPlan` | Marks a range of weeks (PT-05) | `workPlan.ts` |
 | `scoreTotals` | Adds up scores (PT-07 and PT-08) | `scoreTotals.ts` |
 

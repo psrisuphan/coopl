@@ -13,9 +13,9 @@ export function DownloadPanel({ editor }: { editor: DocumentEditor }) {
       <p className={styles.progress}>
         กรอกแล้ว {progress.filled}/{progress.total} ช่อง
       </p>
-      {missingFields && <Notice tone="warning">ยังไม่ถูกใส่ลงเอกสาร: {missingFields}</Notice>}
+      {missingFields && <Notice tone="warning">ข้อมูลในช่องเหล่านี้จะไม่แสดงใน PDF: {missingFields}</Notice>}
       {editor.hasDownloadFailed && (
-        <Notice tone="error">สร้างไฟล์ไม่สำเร็จ กรุณาตรวจการเชื่อมต่อแล้วลองอีกครั้ง</Notice>
+        <Notice tone="error">สร้างไฟล์ PDF ไม่สำเร็จ กรุณาลองอีกครั้ง</Notice>
       )}
       <div className={styles.download}>
         <TextField label="ชื่อไฟล์" value={editor.fileName} onChange={editor.setFileName} />

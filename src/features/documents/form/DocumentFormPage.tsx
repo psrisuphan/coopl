@@ -13,7 +13,7 @@ import { DownloadPanel } from "./DownloadPanel";
 import { FormSection } from "./FormSection";
 import { InkPicker } from "./InkPicker";
 
-const INK_LABEL = "สีตัวอักษรในเอกสาร";
+const INK_LABEL = "สีตัวอักษร";
 
 interface DocumentFormPageProps {
   formId: FormId;
@@ -29,7 +29,7 @@ export function DocumentFormPage({ formId, student }: DocumentFormPageProps) {
     <PageBody>
       <PageTitle>{editor.title}</PageTitle>
       <header className={styles.header}>
-        <BackLink to={ROUTES.documents}>หน้าหลัก</BackLink>
+        <BackLink to={ROUTES.documents}>แบบฟอร์ม</BackLink>
         <Button variant="quiet" icon="ink_eraser" onClick={editor.clear}>
           ล้างข้อมูล
         </Button>

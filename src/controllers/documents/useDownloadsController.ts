@@ -12,11 +12,6 @@ export function useDownloadsController() {
   }));
 
   return {
-    codeRange: `${documents[0]?.code} – ${documents.at(-1)?.code}`,
-    stats: [
-      { label: "แบบฟอร์ม", value: String(documents.length) },
-      { label: "ไฟล์", value: String(documents.flatMap(({ files }) => files).length) },
-    ],
     documents,
     /** Show or hide the preview of a document. */
     toggle: (id: string) =>

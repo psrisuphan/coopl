@@ -7,17 +7,11 @@ import heroArt from "../assets/hero-documents.svg";
 import { documentArt } from "../shared/documentArt";
 
 export function DocumentHubPage() {
-  const { codeRange, stats, documents } = useDocumentHubController();
+  const { documents } = useDocumentHubController();
 
   return (
     <>
-      <PageHero
-        title="ระบบทำเอกสาร"
-        note={{ icon: "description", text: codeRange }}
-        stats={stats}
-        tone="green"
-        art={heroArt}
-      />
+      <PageHero title="แบบฟอร์ม" tone="green" art={heroArt} />
       <PageBody>
         <CardGrid>
           {documents.map(({ id, code, title, to, action, tone }) => (

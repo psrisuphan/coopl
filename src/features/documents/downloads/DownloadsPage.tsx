@@ -6,17 +6,11 @@ import heroArt from "../assets/hero-downloads.svg";
 import { DownloadRow } from "./DownloadRow";
 
 export function DownloadsPage() {
-  const { codeRange, stats, documents, toggle } = useDownloadsController();
+  const { documents, toggle } = useDownloadsController();
 
   return (
     <>
-      <PageHero
-        title="เอกสารเปล่า"
-        note={{ icon: "download", text: codeRange }}
-        stats={stats}
-        tone="green"
-        art={heroArt}
-      />
+      <PageHero title="แบบฟอร์มเปล่า" tone="green" art={heroArt} />
       <PageBody>
         <Panel>
           <ul>

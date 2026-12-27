@@ -9,6 +9,14 @@ export const STATUS_LABELS: Record<EntryStatus, string> = {
   public_holiday: "วันหยุดราชการ",
 };
 
+/** The work column has no separate status field. */
+export function describeEntry({ status, note }: Entry): string {
+  if (!note.trim()) return STATUS_LABELS[status];
+  const label = STATUS_LABELS[status];
+  if (status === "working" || note.trimStart().startsWith(label)) return note;
+  return `${label} · ${note}`;
+}
+
 export const STATUSES = Object.keys(STATUS_LABELS) as EntryStatus[];
 
 export const DEFAULT_STATUS: EntryStatus = "working";

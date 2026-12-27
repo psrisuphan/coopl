@@ -20,6 +20,8 @@ export interface PlacedPicture extends Area {
 
 /** The finished document. The preview and the PDF both draw this. */
 export interface FormLayout {
+  /** Source page indices for forms with a variable number of sheets. */
+  templatePages?: number[];
   texts: PlacedText[];
   pictures: PlacedPicture[];
   problems: FieldProblems;

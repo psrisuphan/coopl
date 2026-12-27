@@ -1,5 +1,5 @@
 import fontkit from "@pdf-lib/fontkit";
-import { PDFDocument, rgb, type RGB } from "pdf-lib";
+import { PDFArray, PDFDocument, PDFName, rgb, type RGB } from "pdf-lib";
 import type { FormLayout } from "@/models/documents/FormLayout";
 import type { InkName } from "@/models/documents/InkName";
 import { INKS } from "@/rules/documents/inks";
@@ -23,7 +23,17 @@ function parseColor(hex: string): RGB {
  */
 export async function writePdf(input: PdfInput): Promise<Uint8Array<ArrayBuffer>> {
   const { layout, ink: documentInk } = input;
-  const pdf = await PDFDocument.load(input.template);
+  const source = await PDFDocument.load(input.template);
+  const pdf = layout.templatePages ? await PDFDocument.create() : source;
+  if (layout.templatePages) {
+    for (const page of await pdf.copyPages(source, layout.templatePages)) {
+      // pdf-lib shares the Contents array across copies of the same sheet.
+      // Keep the blank streams shared, but append each day's text to its own page.
+      const contents = page.node.Contents();
+      if (contents instanceof PDFArray) page.node.set(PDFName.of("Contents"), contents.clone());
+      pdf.addPage(page);
+    }
+  }
   pdf.registerFontkit(fontkit);
   const font = await pdf.embedFont(input.font, { subset: true });
 

@@ -1,8 +1,9 @@
 .page {
   display: grid;
   place-items: center;
-  min-height: 100vh;
+  min-height: 100dvh;
   padding: var(--page-padding);
+  background: var(--color-sun);
 }
 
 .sheet {
@@ -11,7 +12,7 @@
   width: 100%;
   max-width: 71rem;
   overflow: hidden;
-  border-radius: 2.25rem;
+  border-radius: var(--radius-sheet);
   background: var(--glass-sheet);
   box-shadow: var(--shadow-popup);
 }
@@ -22,11 +23,13 @@
   align-content: center;
   min-height: 40rem;
   padding: 2.1rem clamp(1.1rem, 4.5vw, 4.2rem);
-  background: radial-gradient(
-    22rem 18rem at 100% 0%,
-    color-mix(in srgb, var(--color-accent) 17%, transparent),
-    transparent 65%
-  );
+}
+
+.art {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: #fff0c1;
 }
 
 .content h1 {
@@ -42,9 +45,15 @@
 
   .content {
     min-height: 0;
+    padding-block: 1.4rem;
   }
 
   .art {
-    display: none;
+    grid-row: 1;
+    padding: 0.5rem;
+  }
+
+  .art svg {
+    max-height: min(26dvh, 12rem);
   }
 }

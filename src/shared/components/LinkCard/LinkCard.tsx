@@ -8,8 +8,6 @@ interface LinkCardProps {
   title: string;
   /** Short text above the title, such as a document code. */
   label?: string;
-  /** Short text beside the title, such as a count. */
-  note?: string;
   art: string;
   tone: Tone;
   size?: "medium" | "large";
@@ -20,7 +18,7 @@ interface LinkCardProps {
 
 /** A card that opens a page. The whole card is clickable. */
 export function LinkCard(props: LinkCardProps) {
-  const { title, label, note, art, tone, size = "medium", to, action } = props;
+  const { title, label, art, tone, size = "medium", to, action } = props;
 
   return (
     <article className={styles.card} data-tone={tone} data-size={size}>
@@ -32,7 +30,6 @@ export function LinkCard(props: LinkCardProps) {
             {title}
           </Link>
         </h2>
-        {note && <p className={styles.note}>{note}</p>}
       </div>
       <p className={styles.action}>
         {action}

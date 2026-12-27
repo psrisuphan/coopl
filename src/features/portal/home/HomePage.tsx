@@ -15,8 +15,6 @@ interface HomePageProps {
   percent?: number;
   today?: { tone: "done" | "todo" | "off"; text: string };
   nextStep: string;
-  recordedText: string;
-  documentsNote: string;
 }
 
 /** The first page for someone who is signed in. */
@@ -26,7 +24,7 @@ export function HomePage(props: HomePageProps) {
   return (
     <>
       <PageHero
-        title={`สวัสดี, ${userName}`}
+        title={`สวัสดี ${userName}`}
         note={{ icon: "work", text: periodText }}
         stats={stats}
         percent={percent}
@@ -45,7 +43,7 @@ export function HomePage(props: HomePageProps) {
         </div>
       </PageHero>
       <PageBody>
-        <SystemCards dailyLogNote={props.recordedText} documentsNote={props.documentsNote} />
+        <SystemCards />
       </PageBody>
     </>
   );

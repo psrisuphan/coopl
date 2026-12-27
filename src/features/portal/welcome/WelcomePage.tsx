@@ -8,16 +8,15 @@ import styles from "./WelcomePage.module.css";
 
 interface WelcomePageProps {
   canSignIn: boolean;
-  documentsNote: string;
 }
 
 /** The first page for visitors. Documents work without signing in. */
-export function WelcomePage({ canSignIn, documentsNote }: WelcomePageProps) {
+export function WelcomePage({ canSignIn }: WelcomePageProps) {
   return (
     <>
       <PageHero
-        title="ระบบจัดการเอกสารสหกิจศึกษา"
-        note={{ icon: "description", text: "กรอกแบบฟอร์ม CPE-PT และบันทึกงานรายวัน" }}
+        title="สมุดสหกิจศึกษา"
+        note={{ icon: "description", text: "บันทึกงานรายวันและกรอกแบบฟอร์ม CPE-PT" }}
         tone="blue"
         art={<PlannerArt size="small" />}
       >
@@ -30,7 +29,7 @@ export function WelcomePage({ canSignIn, documentsNote }: WelcomePageProps) {
         )}
       </PageHero>
       <PageBody>
-        <SystemCards dailyLogNote="ปฏิทินและส่งออก" documentsNote={documentsNote} />
+        <SystemCards />
       </PageBody>
     </>
   );

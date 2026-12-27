@@ -1,7 +1,6 @@
 import { Navigate } from "react-router";
 import { useAccount } from "@/controllers/account/accountContext";
 import { useProgressController } from "@/controllers/dailyLog/useProgressController";
-import { useDocumentHubController } from "@/controllers/documents/useDocumentHubController";
 import { HomePage } from "@/features/portal/home/HomePage";
 import { WelcomePage } from "@/features/portal/welcome/WelcomePage";
 import type { LogOwner } from "@/models/dailyLog/LogOwner";
@@ -11,16 +10,15 @@ import { toLogOwner } from "./toLogOwner";
 /** Signing in ends here, so new users are sent on to set up their profile. */
 export function HomeRoute() {
   const account = useAccount();
-  const { countText } = useDocumentHubController();
   if (account.status !== "signed-in") {
-    return <WelcomePage canSignIn={account.status === "signed-out"} documentsNote={countText} />;
+    return <WelcomePage canSignIn={account.status === "signed-out"} />;
   }
   const owner = toLogOwner(account.profile);
   if (!owner) return <Navigate to={ROUTES.setup} replace />;
-  return <SignedInHome owner={owner} documentsNote={countText} />;
+  return <SignedInHome owner={owner} />;
 }
 
-function SignedInHome({ owner, documentsNote }: { owner: LogOwner; documentsNote: string }) {
+function SignedInHome({ owner }: { owner: LogOwner }) {
   const progress = useProgressController(owner);
-  return <HomePage userName={owner.name} documentsNote={documentsNote} {...progress} />;
+  return <HomePage userName={owner.name} {...progress} />;
 }

@@ -1,0 +1,59 @@
+.title {
+  font-size: clamp(1.25rem, 3cqi, 1.75rem);
+}
+
+.columns,
+.fields,
+.stack,
+.preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.stack,
+.preview {
+  gap: var(--space-2);
+}
+
+.stack textarea {
+  height: 6rem;
+}
+
+.hint,
+.pager {
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
+
+.preview {
+  --page-height: 48rem;
+  align-self: start;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pager button {
+  width: var(--control-height);
+  padding: 0;
+}
+
+@media (min-height: 40rem) and (width > 56rem) {
+  @container (width > 48rem) {
+    .columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .preview {
+      --page-height: calc(100vh - 18rem);
+      position: sticky;
+      top: 1rem;
+    }
+  }
+}

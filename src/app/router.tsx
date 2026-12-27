@@ -1,4 +1,4 @@
-import { createHashRouter } from "react-router";
+import { createHashRouter, Navigate } from "react-router";
 import { LoginPage } from "@/features/account/login/LoginPage";
 import { SetupPage } from "@/features/account/setup/SetupPage";
 import { CalendarPage } from "@/features/dailyLog/calendar/CalendarPage";
@@ -11,6 +11,7 @@ import { AppLayout } from "./layout/AppLayout";
 import { DailyLogRoute } from "./routes/DailyLogRoute";
 import { DocumentRoute } from "./routes/DocumentRoute";
 import { HomeRoute } from "./routes/HomeRoute";
+import { LogFormRoute } from "./routes/LogFormRoute";
 import { NotFoundPage } from "./routes/NotFoundPage";
 
 /** Hash addresses survive a refresh on GitHub Pages, which cannot rewrite URLs. */
@@ -27,6 +28,8 @@ export function createRouter() {
         { path: ROUTES.downloads, element: <DownloadsPage /> },
         { path: ROUTES.dailyLog, element: <DailyLogRoute page={CalendarPage} /> },
         { path: ROUTES.logExport, element: <DailyLogRoute page={ExportPage} /> },
+        { path: ROUTES.document("pt02"), element: <Navigate to={ROUTES.logForm} replace /> },
+        { path: ROUTES.logForm, element: <DailyLogRoute page={LogFormRoute} /> },
         { path: ROUTES.logReport, element: <DailyLogRoute page={ReportPage} /> },
         { path: "*", element: <NotFoundPage /> },
       ],

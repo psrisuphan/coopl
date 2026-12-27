@@ -8,5 +8,6 @@ export const ROUTES = {
   downloads: "/downloads",
   dailyLog: "/daily-log",
   logExport: "/daily-log/export",
+  logForm: "/daily-log/export/pt02",
   logReport: "/daily-log/export/report",
 };

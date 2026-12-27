@@ -1,6 +1,7 @@
 .tabs {
   display: flex;
-  gap: var(--space-3);
+  flex-wrap: wrap;
+  gap: 0 clamp(0.5rem, 2.5cqi, var(--space-3));
   border-bottom: 1px solid var(--color-line);
 }
 

@@ -11,7 +11,7 @@ A web app for filling in a department's internship documents and keeping a daily
 ## Features
 
 - **Internship documents:** fill in forms CPE-PT-01 and CPE-PT-03 to 09 with a live preview, then download a PDF. No account is needed, and what you type into a form never leaves your device.
-- **Daily log (CPE-PT-02):** record each day on a calendar, export the log to CSV or Excel, and print monthly reports. Requires signing in with Google.
+- **Daily log (CPE-PT-02):** turn saved calendar entries into a filled PDF for a selected date range. You can add work hours, problems and solutions, and supervisor details without changing your notes. CSV, Excel and monthly reports are also available. Requires signing in with Google.
 - **Profile:** save your name, student ID and internship dates once, and use them in the forms and the daily log.
 
 ## Tech stack

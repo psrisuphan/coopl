@@ -3,7 +3,6 @@
   border-radius: var(--radius-panel);
   background: var(--glass-panel);
   box-shadow: var(--shadow-panel);
-  backdrop-filter: blur(10px) saturate(175%);
 }
 
 .header {
@@ -34,6 +33,5 @@
     padding: 0;
     background: none;
     box-shadow: none;
-    backdrop-filter: none;
   }
 }

@@ -13,7 +13,7 @@ interface WelcomeLayoutProps {
 /** The two-part sheet for signing in and setting up. */
 export function WelcomeLayout({ title, back, children }: WelcomeLayoutProps) {
   return (
-    <main className={styles.page} data-tone="sky">
+    <main className={styles.page} data-tone="blue">
       <PageTitle>{title}</PageTitle>
       <div className={styles.sheet}>
         <section className={styles.content}>

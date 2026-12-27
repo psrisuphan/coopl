@@ -14,7 +14,7 @@
   display: flex;
   gap: 0.15rem;
   padding: 0.2rem;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: var(--color-hover);
 }
 
@@ -25,9 +25,9 @@
   gap: 0.4rem;
   align-items: center;
   justify-content: center;
-  min-height: 2.15rem;
+  min-height: 2.4rem;
   padding: 0.25rem 0.95rem;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   color: var(--color-text-soft);
   font-size: var(--text-small);
   font-weight: 600;
@@ -40,9 +40,9 @@
 }
 
 .option:has(:checked) {
-  background: var(--color-surface);
+  background: var(--color-text);
   box-shadow: var(--shadow-control);
-  color: var(--color-text);
+  color: var(--color-surface);
 }
 
 .option:has(:focus-visible) {

@@ -2,7 +2,7 @@
   width: min(44rem, calc(100% - 2 * var(--space-2)));
   margin-top: 6vh;
   padding: 1.5rem;
-  border: 0;
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-sheet);
   background: var(--glass-sheet);
   box-shadow: var(--shadow-popup);
@@ -19,6 +19,8 @@
   gap: var(--space-2);
   align-items: center;
   justify-content: space-between;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--color-line);
   margin-bottom: var(--space-3);
 }
 
@@ -31,7 +33,7 @@
   place-items: center;
   width: var(--control-height);
   height: var(--control-height);
-  border: 0;
+  border: 1px solid var(--color-line);
   border-radius: 50%;
   background: none;
   color: var(--color-text);
@@ -55,4 +57,12 @@
   .close {
     flex: none;
   }
+}
+
+.dialog[open] {
+  animation: arrive 180ms var(--ease-out);
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(0.5rem); }
 }

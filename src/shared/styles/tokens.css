@@ -1,32 +1,28 @@
 /* Every colour, size and shared measure lives here. Components only use these. */
 :root {
   /* Palette */
-  --color-blue: #1d4ed8;
-  --color-green: #2b8a62;
-  --color-sky: #5ba4f5;
-  --color-sky-ink: #0b1f44;
-  --color-orange: #ff8a3d;
-  --color-yellow: #f7c948;
-  --color-brown: #733e1b;
-  --color-forest-light: #2d5c49;
-  --color-forest: #16402d;
-  --color-forest-dark: #0b2a1c;
+  --color-blue: #304cb5;
+  --color-green: #12664e;
   --color-white: #ffffff;
 
+  --color-sun: #ffe393;
+  --color-mint: #d0efdc;
+  --color-lilac: #e1e4ff;
+
   /* Neutrals */
-  --color-background: #f4f6fa;
+  --color-background: #f9f8f3;
   --color-surface: #ffffff;
-  --color-paper: #fafbfd;
-  --color-table-head: #eff2f6;
-  --color-text: #0f172a;
-  --color-text-soft: #334155;
-  --color-text-muted: #64748b;
-  --color-text-faint: #8391a7;
-  --color-line: #e2e8f0;
-  --color-line-strong: #cbd5e1;
-  --color-hairline: rgb(15 23 42 / 8%);
+  --color-paper: #fffefa;
+  --color-table-head: #eeefe9;
+  --color-text: #202638;
+  --color-text-soft: #374256;
+  --color-text-muted: #535e70;
+  --color-text-faint: #626b78;
+  --color-line: #dcddd7;
+  --color-line-strong: #a4a9af;
+  --color-hairline: #c3c6c8;
   --color-hover: rgb(15 23 42 / 5.5%);
-  --color-danger: #ab5346;
+  --color-danger: #a03933;
   --color-disabled: #e5eaf2;
   --color-disabled-text: #8492a8;
 
@@ -46,36 +42,35 @@
   --color-word: #2b5f9e;
 
   /* Sidebar */
-  --color-sidebar: #0f172a;
-  --color-sidebar-raised: #202739;
-  --color-sidebar-line: #313748;
-  --color-sidebar-text: #f5f6f6;
-  --color-sidebar-text-soft: #bcbec3;
-  --color-sidebar-text-muted: #9a9faa;
-  --color-sidebar-danger: #e38c7e;
+  --color-sidebar: #fffefa;
+  --color-sidebar-raised: #f3f2ec;
+  --color-sidebar-line: var(--color-line);
+  --color-sidebar-text: var(--color-text);
+  --color-sidebar-text-soft: var(--color-text-soft);
+  --color-sidebar-text-muted: var(--color-text-muted);
+  --color-sidebar-danger: var(--color-danger);
 
-  /* Glass: panels let the page background shine through. */
-  --glass-panel: rgb(255 255 255 / 55%);
-  --glass-sheet: rgb(252 253 255 / 98%);
-  --glass-control: rgb(15 23 42 / 3.5%);
-  --glass-button: rgb(255 255 255 / 70%);
+  /* Opaque surfaces keep fine print legible. */
+  --glass-panel: var(--color-surface);
+  --glass-sheet: var(--color-surface);
+  --glass-control: var(--color-surface);
+  --glass-button: var(--color-surface);
 
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 4%), 0 20px 40px -32px rgb(15 23 42 / 38%);
-  --shadow-panel: 0 0 0 1px rgb(15 23 42 / 7%), 0 1px 2px rgb(15 23 42 / 4%),
-    0 18px 48px -24px rgb(15 23 42 / 28%);
+  --shadow-card: 0 3px 0 #20263812;
+  --shadow-panel: 0 0 0 1px var(--color-line), 0 3px 0 #2026380a;
   --shadow-popup: 0 0 0 1px rgb(15 23 42 / 8%), 0 24px 64px -20px rgb(15 23 42 / 36%);
-  --shadow-control: 0 1px 2px rgb(15 23 42 / 7%), inset 0 1px 0 rgb(255 255 255 / 82%);
+  --shadow-control: 0 1px 3px #2026381f;
 
   --font-interface: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Sukhumvit Set", "Thonburi",
     "Noto Sans Thai", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-form: "TH Sarabun New", sans-serif;
 
-  --text-tiny: 0.76rem;
-  --text-small: 0.86rem;
+  --text-tiny: 0.8rem;
+  --text-small: 0.9rem;
   --text-body: 1rem;
   --text-section: 1.05rem;
   --text-heading: 1.65rem;
-  --text-title: clamp(1.75rem, 1.3rem + 1.6vw, 2.4rem);
+  --text-title: clamp(1.65rem, 1.1rem + 1.6vw, 2.35rem);
 
   --space-1: 0.35rem;
   --space-2: 0.7rem;
@@ -83,16 +78,16 @@
   --space-4: 1.75rem;
   --space-5: 2.8rem;
 
-  --radius-control: 0.85rem;
-  --radius-card: 1.3rem;
-  --radius-panel: 1.5rem;
-  --radius-sheet: 1.75rem;
+  --radius-control: 0.55rem;
+  --radius-card: 1rem;
+  --radius-panel: 1rem;
+  --radius-sheet: 1.25rem;
   --radius-pill: 999px;
 
   --control-height: 2.6rem;
   --content-width: 70rem;
-  --page-padding: 2.1rem;
-  --sidebar-width: 18.5rem;
+  --page-padding: clamp(1.25rem, 3.6vw, 3.5rem);
+  --sidebar-width: 15.5rem;
   --footer-height: 2.1rem;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -100,28 +95,20 @@
 
 @media (max-width: 48rem) {
   :root {
-    --page-padding: 1.1rem;
+    --page-padding: 1rem;
   }
 }
 
-/* Tones: documents are green, the welcome pages sky blue, everything else blue. */
+/* Action colours for documents and the daily log. */
 :root,
 [data-tone="blue"] {
   --color-accent: var(--color-blue);
   --color-on-accent: #ffffff;
-  --color-warm: var(--color-sky);
 }
 
 [data-tone="green"] {
   --color-accent: var(--color-green);
   --color-on-accent: #ffffff;
-  --color-warm: var(--color-brown);
-}
-
-[data-tone="sky"] {
-  --color-accent: var(--color-sky);
-  --color-on-accent: var(--color-sky-ink);
-  --color-warm: var(--color-blue);
 }
 
 /* Shades follow the accent of the nearest tone. */

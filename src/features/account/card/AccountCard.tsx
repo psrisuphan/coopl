@@ -14,7 +14,7 @@ export function AccountCard() {
     case "unavailable":
       return null;
     case "loading":
-      return <p className={styles.card}>กำลังโหลดบัญชี…</p>;
+      return <p className={styles.card}>กำลังโหลดข้อมูลบัญชี…</p>;
     case "signed-out":
       return (
         <div className={styles.card}>
@@ -28,7 +28,7 @@ export function AccountCard() {
     case "failed":
       return (
         <div className={styles.card}>
-          <p role="alert">โหลดบัญชีไม่สำเร็จ</p>
+          <p role="alert">โหลดข้อมูลบัญชีไม่สำเร็จ</p>
           <button type="button" className={styles.action} onClick={account.retry}>
             ลองอีกครั้ง
           </button>
@@ -45,7 +45,7 @@ export function AccountCard() {
             <button
               type="button"
               className={styles.profile}
-              title="แก้ไขข้อมูลส่วนตัว"
+              title="แก้ไขโปรไฟล์"
               onClick={openProfile}
             >
               <Icon name="account_circle" />

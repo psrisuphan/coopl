@@ -16,10 +16,10 @@ export function SetupPage() {
           <Navigate to={ROUTES.home} replace />
         ) : (
           <WelcomeLayout
-            title="รายละเอียดส่วนตัว"
+            title="ตั้งค่าโปรไฟล์"
             back={
-              <Button variant="quiet" icon="arrow_back" onClick={account.signOut}>
-                กลับหน้าเข้าสู่ระบบ
+              <Button variant="quiet" icon="logout" onClick={account.signOut}>
+                ออกจากระบบ
               </Button>
             }
           >

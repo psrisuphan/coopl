@@ -20,12 +20,12 @@ export function AccountGate({ children }: AccountGateProps) {
     case "signed-in":
       return children(account);
     case "loading":
-      return <Loading label="กำลังโหลดบัญชี…" />;
+      return <Loading label="กำลังโหลดข้อมูลบัญชี…" />;
     case "failed":
       return (
         <PageBody>
           <Notice tone="error">
-            โหลดบัญชีไม่สำเร็จ หน้าเอกสารยังใช้งานได้ตามปกติ
+            โหลดข้อมูลบัญชีไม่สำเร็จ แต่ยังกรอกแบบฟอร์มได้ตามปกติ
             <Button variant="quiet" onClick={account.retry}>
               ลองอีกครั้ง
             </Button>

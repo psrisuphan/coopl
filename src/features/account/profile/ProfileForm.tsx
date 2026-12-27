@@ -19,7 +19,7 @@ export function ProfileForm({ account, onSaved = () => {} }: ProfileFormProps) {
   return (
     <div className={styles.form}>
       <section className={styles.period}>
-        <h3>ช่วงระยะฝึกงาน *</h3>
+        <h3>ช่วงฝึกงาน *</h3>
         <FieldRow>
           <TextField type="date" label="วันที่เริ่ม" {...field("internshipStart")} />
           <TextField
@@ -36,7 +36,7 @@ export function ProfileForm({ account, onSaved = () => {} }: ProfileFormProps) {
         <FieldRow>
           <TextField
             label="คำนำหน้าชื่อ"
-            placeholder="เช่น นาย / นางสาว"
+            placeholder="เช่น นาย นางสาว"
             maxLength={maxLengths.prefix}
             {...field("prefix")}
           />
@@ -69,7 +69,7 @@ export function ProfileForm({ account, onSaved = () => {} }: ProfileFormProps) {
         </button>
       </div>
 
-      {form.hasFailed && <Notice tone="error">บันทึกข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง</Notice>}
+      {form.hasFailed && <Notice tone="error">บันทึกข้อมูลไม่สำเร็จ กรุณาลองอีกครั้ง</Notice>}
       <Button icon="check" disabled={!form.canSave} onClick={form.save}>
         {form.submitLabel}
       </Button>

@@ -39,7 +39,7 @@ export function useProfileFormController(
     }),
     maxLengths: MAX_LENGTHS,
     periodError:
-      problem === "end-before-start" ? "วันที่สิ้นสุดฝึกงานต้องไม่ก่อนวันที่เริ่มฝึกงาน" : undefined,
+      problem === "end-before-start" ? "วันสิ้นสุดอยู่ก่อนวันเริ่มฝึกงาน ลองตรวจสอบวันที่อีกครั้ง" : undefined,
     isFirstTime,
     hasAgreed,
     setHasAgreed,

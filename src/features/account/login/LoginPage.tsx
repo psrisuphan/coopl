@@ -16,12 +16,12 @@ export function LoginPage() {
       title="เข้าสู่ระบบ"
       back={<BackLink to={ROUTES.home}>กลับหน้าหลัก</BackLink>}
     >
-      <p>เพื่อบันทึกงานรายวัน และให้เว็บช่วยกรอกชื่อกับรหัสนิสิตในเอกสาร</p>
+      <p>เข้าสู่ระบบเพื่อบันทึกงานรายวันและกรอกชื่อกับรหัสนิสิตจากโปรไฟล์โดยอัตโนมัติ</p>
       {account.status === "signed-out" && account.signInFailed && (
         <Notice tone="error">เข้าสู่ระบบไม่สำเร็จ กรุณาลองอีกครั้ง</Notice>
       )}
       {account.status === "unavailable" ? (
-        <Notice tone="warning">เว็บนี้ยังไม่เปิดให้เข้าสู่ระบบ</Notice>
+        <Notice tone="warning">ขณะนี้ยังเข้าสู่ระบบไม่ได้</Notice>
       ) : (
         <button type="button" className={styles.google} onClick={account.signIn}>
           <img src={googleLogo} alt="" />

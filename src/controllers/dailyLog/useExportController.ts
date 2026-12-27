@@ -17,7 +17,7 @@ export function useExportController(entries: EntryMap) {
     setStart,
     end,
     setEnd,
-    rangeError: isBackwards ? "วันที่เริ่มต้นต้องไม่หลังวันที่สิ้นสุด" : undefined,
+    rangeError: isBackwards ? "วันสิ้นสุดอยู่ก่อนวันเริ่มต้น ลองตรวจสอบวันที่อีกครั้ง" : undefined,
     headers: EXPORT_HEADERS,
     rows: selected.map(toExportRow),
     countText: `${selected.length.toLocaleString()} รายการ`,

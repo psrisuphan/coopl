@@ -10,7 +10,7 @@ import { measureProgress } from "./internship";
 const UNRECORDED_TODAY: Record<InternshipPhase, ProgressSummary["today"]> = {
   before: { tone: "off", text: "ยังไม่ถึงช่วงฝึกงาน" },
   active: { tone: "todo", text: "วันนี้ยังไม่ได้บันทึก" },
-  after: { tone: "off", text: "วันนี้อยู่นอกช่วงฝึกงาน" },
+  after: { tone: "off", text: "สิ้นสุดการฝึกงานแล้ว" },
 };
 
 /** Put the progress of an internship into words. */
@@ -31,7 +31,7 @@ export function summarizeProgress(
     ],
     percent: progress.elapsedPercent,
     today: entry
-      ? { tone: "done", text: `วันนี้บันทึกแล้ว · ${STATUS_LABELS[entry.status]}` }
+      ? { tone: "done", text: `บันทึกวันนี้แล้ว · ${STATUS_LABELS[entry.status]}` }
       : UNRECORDED_TODAY[progress.phase],
     nextStep: !isActive ? "เปิดบันทึกงาน" : entry ? "ดูบันทึกวันนี้" : "บันทึกวันนี้",
   };

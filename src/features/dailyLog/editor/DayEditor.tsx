@@ -40,18 +40,18 @@ export function DayEditor({ day, log, onClose, onDone }: DayEditorProps) {
         <TextField
           type="multiline"
           label="โน้ต"
-          placeholder="วันนี้ทำอะไรบ้าง…"
+          placeholder="ทำงานอะไรบ้าง…"
           value={editor.note}
           onChange={editor.setNote}
         />
         {editor.hasFailed && (
           <Notice tone="error">
-            ทำรายการไม่สำเร็จ ข้อความที่พิมพ์ยังอยู่ กรุณาลองอีกครั้ง
+            ทำรายการไม่สำเร็จ ลองอีกครั้งได้โดยไม่ต้องพิมพ์ใหม่
           </Notice>
         )}
         {editor.isConfirmingDelete ? (
           <>
-            <Notice tone="warning">ลบบันทึกวันนี้? ลบแล้วกู้คืนไม่ได้</Notice>
+            <Notice tone="warning">ต้องการลบบันทึกนี้ไหม? ลบแล้วจะกู้คืนไม่ได้</Notice>
             <div className={styles.actions}>
               <Button variant="danger" icon="delete_forever" onClick={editor.confirmDelete}>
                 ยืนยันการลบ

@@ -8,11 +8,11 @@ export function MonthlyReport({ report }: { report: ReportController }) {
     <article className={styles.report}>
       <header>
         <p className={styles.kicker}>COOP DAILY LOG</p>
-        <h1>รายงานบันทึกประจำเดือน</h1>
+        <h1>รายงานประจำเดือน</h1>
         <p className={styles.month}>{report.monthTitle}</p>
         <p className={styles.facts}>
           <span>ผู้บันทึก <strong>{report.ownerName}</strong></span>
-          <span>ออกรายงานเมื่อ <strong>{report.createdOn}</strong></span>
+          <span>วันที่ออกรายงาน <strong>{report.createdOn}</strong></span>
         </p>
       </header>
 

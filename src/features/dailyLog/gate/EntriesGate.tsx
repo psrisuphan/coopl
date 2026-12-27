@@ -22,7 +22,7 @@ export function EntriesGate({ ownerId, children }: EntriesGateProps) {
       return (
         <PageBody>
           <Notice tone="error">
-            โหลดบันทึกไม่สำเร็จ กรุณาตรวจการเชื่อมต่อ
+            โหลดบันทึกไม่สำเร็จ ลองตรวจสอบการเชื่อมต่ออินเทอร์เน็ต
             <Button variant="quiet" onClick={state.retry}>
               ลองอีกครั้ง
             </Button>

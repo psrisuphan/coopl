@@ -21,7 +21,7 @@ export function ExportPage({ log }: { log: DailyLog }) {
       <ExportHero />
       <PageBody>
         <Tabs label="รูปแบบการส่งออก" tabs={EXPORT_TABS} />
-        <Panel title="ช่วงวันที่" note="เว้นว่าง = ไม่จำกัด">
+        <Panel title="ช่วงวันที่" note="ไม่ระบุวันที่เพื่อดูทั้งหมด">
           <FieldRow>
             <TextField type="date" label="จากวันที่" value={form.start} onChange={form.setStart} />
             <TextField
@@ -75,13 +75,13 @@ export function ExportPage({ log }: { log: DailyLog }) {
             {form.hasNoEntries ? (
               <EmptyState
                 icon="inbox"
-                title="ยังไม่มีบันทึกให้ส่งออก"
-                message="บันทึกงานรายวันก่อน แล้วกลับมาดาวน์โหลดได้ที่นี่"
+                title="ยังไม่มีบันทึก"
+                message="เพิ่มบันทึกในปฏิทิน แล้วกลับมาดาวน์โหลดที่นี่"
               />
             ) : (
               <EmptyState
                 icon="search"
-                title="ไม่พบบันทึกในช่วงนี้"
+                title="ไม่มีบันทึกในช่วงวันที่เลือก"
                 message="ลองเลือกช่วงวันที่อื่น"
               />
             )}

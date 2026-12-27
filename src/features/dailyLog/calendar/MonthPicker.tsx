@@ -34,7 +34,7 @@ export function MonthPicker({ selected, onPick, onToday }: MonthPickerProps) {
       ))}
       <div className={styles.today}>
         <Button variant="quiet" icon="today" onClick={onToday}>
-          กลับมาวันนี้
+          วันนี้
         </Button>
       </div>
     </div>

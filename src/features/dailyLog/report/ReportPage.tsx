@@ -37,8 +37,8 @@ export function ReportPage({ owner, log }: { owner: LogOwner; log: DailyLog }) {
           ) : (
             <EmptyState
               icon="calendar_month"
-              title={`ไม่มีบันทึกในเดือน${report.monthTitle}`}
-              message="เลือกเดือนอื่น หรือเพิ่มบันทึกจากหน้าปฏิทิน"
+              title={`ไม่มีบันทึกเดือน${report.monthTitle}`}
+              message="ลองเลือกเดือนอื่นหรือเพิ่มบันทึกในปฏิทิน"
             />
           )}
         </Panel>

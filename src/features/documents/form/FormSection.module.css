@@ -13,5 +13,7 @@
 }
 
 .section h2 {
+  padding-left: 0.65rem;
+  border-left: 4px solid var(--color-green);
   font-size: var(--text-section);
 }

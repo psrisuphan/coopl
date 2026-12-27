@@ -13,11 +13,15 @@
 .columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 2.4rem;
+  gap: 1.6rem;
 }
 
 .form {
   min-width: 0;
+  padding: clamp(0.9rem, 2.2cqi, 1.6rem);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-panel);
 }
 
 .ink {
@@ -49,8 +53,8 @@
     }
 
     .preview {
-      --page-height: calc(100vh - 21rem);
-      --preview-height: var(--page-height);
+      --preview-height: calc(100vh - 21rem);
+      --page-height: calc(var(--preview-height) - 1.7rem); /* room for page numbers */
       position: sticky;
       top: 1.5rem;
     }

@@ -10,8 +10,9 @@
   justify-content: space-between;
   height: var(--footer-height);
   padding: 0 1.25rem;
-  background: var(--color-blue);
-  color: var(--color-white);
+  border-top: 1px solid var(--color-line);
+  background: var(--color-paper);
+  color: var(--color-text-muted);
   font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -28,7 +29,7 @@
 }
 
 .footer :focus-visible {
-  outline-color: var(--color-white);
+  outline-color: var(--color-blue);
 }
 
 @media (max-width: 64rem) {

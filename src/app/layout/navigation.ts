@@ -16,11 +16,11 @@ interface NavigationArea {
 }
 
 const HOME_AREA: NavigationArea = {
-  title: "Central Hub",
+  title: "Coopl",
   links: [
     { label: "หน้าหลัก", icon: "home", to: ROUTES.home },
     { label: "บันทึกงานรายวัน", icon: "calendar_month", to: ROUTES.dailyLog },
-    { label: "ระบบทำเอกสาร", icon: "edit_document", to: ROUTES.documents },
+    { label: "เอกสารฝึกงาน", icon: "edit_document", to: ROUTES.documents },
   ],
 };
 
@@ -33,10 +33,10 @@ const DAILY_LOG_AREA: NavigationArea = {
 };
 
 const DOCUMENTS_AREA: NavigationArea = {
-  title: "ระบบทำเอกสาร",
+  title: "เอกสารฝึกงาน",
   links: [
-    { label: "หน้าหลัก", icon: "edit_document", to: ROUTES.documents },
-    { label: "ดาวน์โหลดเอกสารเปล่า", icon: "download", to: ROUTES.downloads },
+    { label: "แบบฟอร์มทั้งหมด", icon: "edit_document", to: ROUTES.documents },
+    { label: "แบบฟอร์มเปล่า", icon: "download", to: ROUTES.downloads },
   ],
 };
 

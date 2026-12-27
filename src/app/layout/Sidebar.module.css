@@ -1,19 +1,18 @@
 .sidebar {
-  --color-accent: color-mix(in srgb, var(--color-blue), white 6%);
   position: sticky;
   top: 0;
   display: flex;
   flex-direction: column;
   height: calc(100vh - var(--footer-height));
-  padding: 1.7rem 1.1rem 0.6rem;
+  padding: 1.45rem 0.9rem 1rem;
   overflow-y: auto;
   border-right: 1px solid var(--color-sidebar-line);
-  background: linear-gradient(var(--color-sidebar-raised), var(--color-sidebar) 38%);
+  background: var(--color-sidebar);
   color: var(--color-sidebar-text);
 }
 
 .title {
-  padding: 0 0.45rem 0.9rem;
+  padding: 0 0.65rem 1.8rem;
   font-size: 1.12rem;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -42,7 +41,7 @@
   align-items: center;
   min-height: 2.6rem;
   padding: 0.5rem 0.8rem;
-  border-radius: 0.9rem;
+  border-radius: var(--radius-control);
   color: var(--color-sidebar-text-soft);
   font-size: 0.93rem;
   font-weight: 550;
@@ -52,13 +51,13 @@
 
 .back:hover,
 .links a:hover {
-  background: rgb(255 255 255 / 6%);
+  background: var(--color-hover);
   color: var(--color-sidebar-text);
 }
 
 .links a[aria-current="page"] {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  background: var(--color-sun);
+  color: var(--color-text);
   font-weight: 650;
 }
 
@@ -77,7 +76,7 @@
   padding: 0.35rem calc(var(--page-padding) - 0.45rem);
   background: var(--color-sidebar);
   color: var(--color-sidebar-text);
-  box-shadow: var(--shadow-card);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .bar strong {
@@ -138,4 +137,35 @@
 .drawer .back,
 .drawer .links a {
   min-height: 2.85rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--color-text);
+  font: 900 1.9rem/1 "Arial Rounded MT Bold", system-ui, sans-serif;
+  letter-spacing: -0.065em;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 1.35em;
+  transition: transform 240ms var(--ease-out);
+}
+
+.brand:hover img {
+  transform: rotate(-10deg);
+}
+
+.bar > .brand {
+  font-size: 1.35rem;
+}
+
+.drawer[open] {
+  animation: enter 210ms var(--ease-out);
+}
+
+@keyframes enter {
+  from { transform: translateX(-100%); }
 }

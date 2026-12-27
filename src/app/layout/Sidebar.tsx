@@ -1,4 +1,5 @@
 import { Link, NavLink } from "react-router";
+import mark from "@/shared/assets/art/coopl.svg";
 import { AccountCard } from "@/features/account/card/AccountCard";
 import { Icon } from "@/shared/components/Icon/Icon";
 import { ROUTES } from "@/shared/config/routes";
@@ -7,10 +8,16 @@ import { useNavigationController } from "./useNavigationController";
 
 export function Sidebar({ mobile }: { mobile: boolean }) {
   const { title, links, isHub, drawer, openMenu, closeMenu } = useNavigationController();
+  const brand = (
+    <Link className={styles.brand} to={ROUTES.home} aria-label="Coopl หน้าหลัก">
+      <img src={mark} alt="" />
+      coopl
+    </Link>
+  );
   const navigation = (
     <div data-no-print className={styles.sidebar}>
       <div className={styles.title}>
-        {title}
+        {brand}
         {mobile && (
           <button
             type="button"
@@ -25,7 +32,7 @@ export function Sidebar({ mobile }: { mobile: boolean }) {
       {!isHub && (
         <Link to={ROUTES.home} className={styles.back}>
           <Icon name="arrow_back" />
-          กลับ Central Hub
+          กลับหน้าหลัก
         </Link>
       )}
       <nav aria-label={title} className={styles.links}>
@@ -53,9 +60,9 @@ export function Sidebar({ mobile }: { mobile: boolean }) {
       >
         <Icon name="menu" />
       </button>
-      <strong>{title}</strong>
+      {isHub ? brand : <strong>{title}</strong>}
       {!isHub && (
-        <Link to={ROUTES.home} className={styles.icon} aria-label="กลับ Central Hub">
+        <Link to={ROUTES.home} className={styles.icon} aria-label="กลับหน้าหลัก">
           <Icon name="home" />
         </Link>
       )}

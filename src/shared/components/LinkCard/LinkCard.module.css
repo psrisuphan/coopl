@@ -1,75 +1,55 @@
 .card {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 28% minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
   height: 100%;
-  overflow: hidden;
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-card);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
-  transition:
-    border-color 200ms ease,
-    box-shadow 200ms ease;
-}
-
-.card:hover {
-  border-color: var(--color-accent-line);
-  box-shadow: 0 24px 44px -30px var(--color-accent);
+  transition: transform 180ms var(--ease-out), box-shadow 180ms ease;
 }
 
 .card:has(:focus-visible) {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-text);
+    box-shadow: 0 4px 0 var(--color-text);
+  }
 }
 
 .art {
-  height: 7.7rem;
-  border-bottom: 1px solid var(--color-line);
+  grid-row: 1 / 3;
+  padding-left: 0.75rem;
+  border-radius: inherit;
 }
 
 .body {
-  flex: 1;
-  padding: 0.95rem 1.15rem 1rem;
+  padding: 1rem 0.85rem 0.4rem;
 }
 
 .label {
-  margin-bottom: 0.35rem;
   color: var(--color-accent);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
+  font: 700 0.82rem/1.7 ui-monospace, monospace;
 }
 
 .title {
-  font-size: 1.02rem;
-  font-weight: 650;
-  line-height: 1.42;
-}
-
-.note {
-  display: flex;
-  gap: 0.4rem;
-  align-items: center;
-  color: var(--color-text-muted);
-  font-size: 0.8rem;
-}
-
-.note::before {
-  content: "";
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: var(--color-accent);
+  font-size: 1.04rem;
+  line-height: 1.45;
 }
 
 .link {
   color: inherit;
   text-decoration: none;
-  outline: none; /* the card shows the focus ring */
+  outline: none;
 }
 
-/* Stretch the link over the card so any part of it can be clicked. */
 .link::after {
   content: "";
   position: absolute;
@@ -81,20 +61,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.85rem 1.15rem;
-  border-top: 1px solid var(--color-line);
-  font-size: 0.88rem;
+  padding: 0.45rem 0.85rem 0.95rem;
+  color: var(--color-accent);
+  font-size: 0.9rem;
   font-weight: 650;
-  transition: background 160ms ease;
 }
 
 .action > :last-child {
   transition: transform 180ms ease;
-}
-
-.card:hover .action {
-  background: var(--color-accent-soft);
-  color: var(--color-accent-hover);
 }
 
 .card:hover .action > :last-child {
@@ -102,65 +76,48 @@
 }
 
 .card[data-size="large"] {
-  .art {
-    height: 11.5rem;
-  }
+  grid-template-columns: 35% minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  background: var(--color-lilac);
+  border-color: var(--color-text);
+  box-shadow: 0 3px 0 var(--color-text);
+}
 
-  .body {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1rem;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.2rem 1.5rem;
-  }
+.card[data-size="large"][data-tone="green"] {
+  background: var(--color-mint);
+}
 
-  .title {
-    font-size: 1.22rem;
-    font-weight: 700;
-  }
+.card[data-size="large"] .art {
+  padding: 0.65rem 0 0.65rem 0.75rem;
+}
 
-  .action {
-    padding: 1rem 1.5rem;
-  }
+.card[data-size="large"] .body {
+  padding-top: 1.5rem;
+}
+
+.card[data-size="large"] .title {
+  font-size: clamp(1.05rem, 2.1cqi, 1.35rem);
+}
+
+.card[data-size="large"] .action {
+  padding-block: 0.8rem 1.3rem;
 }
 
 @container (max-width: 36rem) {
   .card[data-size] {
-    display: grid;
     grid-template-columns: min(26cqi, 7rem) minmax(0, 1fr);
-    align-content: start;
+    grid-template-rows: 1fr auto;
   }
 
   .card[data-size] .art {
-    grid-row: 1 / 3;
-    height: auto;
-    border-bottom: 0;
-  }
-
-  .art img {
-    position: absolute;
-    inset: 0;
-    padding: 0.3rem;
+    padding: 0.35rem;
   }
 
   .card[data-size] .body {
-    display: grid;
-    gap: 0.2rem;
-    padding: 0.8rem 0.85rem 0.45rem;
-  }
-
-  .label {
-    margin: 0;
-  }
-
-  .card[data-size] .title {
-    font-size: 1rem;
+    padding: 0.8rem 0.7rem 0.35rem;
   }
 
   .card[data-size] .action {
-    padding: 0.45rem 0.85rem 0.7rem;
-    border-top: 0;
-    color: var(--color-accent);
+    padding: 0.3rem 0.75rem 0.7rem;
   }
 }

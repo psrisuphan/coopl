@@ -1,10 +1,10 @@
 .grid {
-  --card-width: 17rem;
+  --card-width: 18rem;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(var(--card-width), 100%), 1fr));
-  gap: 1.3rem;
+  gap: 1rem;
 }
 
 .grid[data-size="large"] {
-  --card-width: 24rem;
+  --card-width: 21rem;
 }

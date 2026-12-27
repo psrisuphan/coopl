@@ -20,8 +20,8 @@ export function summarizeProgress(
   today: Day,
 ): ProgressSummary {
   const progress = measureProgress(period, entries, today);
-  const entry = entries.get(today);
   const isActive = progress.phase === "active";
+  const entry = isActive ? entries.get(today) : undefined;
 
   return {
     stats: [

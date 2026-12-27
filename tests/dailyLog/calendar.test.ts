@@ -3,6 +3,7 @@ import holidays from "@/data/dailyLog/holidays.json";
 import type { Entry } from "@/models/dailyLog/Entry";
 import { dayKind, internshipWeeks } from "@/rules/dailyLog/calendar";
 import { entriesInRange, toEntryMap } from "@/rules/dailyLog/entries";
+import { summarizeProgress } from "@/rules/dailyLog/progressSummary";
 import { holidayName } from "@/rules/dailyLog/workdays";
 import { monthWeeks, today } from "@/shared/lib/days";
 
@@ -62,5 +63,27 @@ describe("holidays", () => {
     const nextYear = Number(today().slice(0, 4)) + 1;
 
     expect(Object.keys(holidays).some((day) => day.startsWith(`${nextYear}-`))).toBe(true);
+  });
+});
+
+describe("home progress", () => {
+  const period = { start: "2026-12-01", end: "2026-12-10" };
+
+  it.each([["2026-11-30", 0], ["2026-12-11", 100]] as const)(
+    "ignores a saved day outside the internship on %s",
+    (day, percent) => {
+      const summary = summarizeProgress(period, toEntryMap([entry(day)]), day);
+      expect(summary.elapsedPercent).toBe(percent);
+      expect(summary.recordedDays).toBe(0);
+      expect(summary.today.tone).toBe("off");
+    },
+  );
+
+  it("distinguishes time elapsed from the number of saved entries", () => {
+    const day = "2026-12-05";
+    const summary = summarizeProgress(period, toEntryMap([entry(day)]), day);
+    expect(summary.elapsedPercent).toBe(50);
+    expect(summary.recordedDays).toBe(1);
+    expect(summary.today.tone).toBe("done");
   });
 });

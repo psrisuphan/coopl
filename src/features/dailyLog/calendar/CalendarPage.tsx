@@ -19,7 +19,7 @@ export function CalendarPage({ owner, log }: { owner: LogOwner; log: DailyLog })
         title="บันทึกงานรายวัน"
         note={{ icon: "work", text: calendar.periodText }}
         stats={calendar.progress.stats}
-        percent={calendar.progress.percent}
+        percent={calendar.progress.elapsedPercent}
         tone="blue"
         art={heroArt}
       />

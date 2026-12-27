@@ -29,7 +29,7 @@ export function summarizeProgress(
       { label: "บันทึกแล้ว", value: String(progress.recordedDays) },
       { label: "วันทำงาน", value: `${progress.elapsedWorkdays}/${progress.totalWorkdays}` },
     ],
-    percent: progress.elapsedPercent,
+    ...progress,
     today: entry
       ? { tone: "done", text: `บันทึกวันนี้แล้ว · ${STATUS_LABELS[entry.status]}` }
       : UNRECORDED_TODAY[progress.phase],

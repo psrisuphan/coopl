@@ -1,9 +1,9 @@
+import type { InternshipProgress } from "./InternshipProgress";
 import type { Stat } from "@/shared/models/Stat";
 
 /** Progress of the internship in words, ready to show. */
-export interface ProgressSummary {
+export interface ProgressSummary extends InternshipProgress {
   stats: Stat[];
-  percent: number;
   today: {
     tone: "done" | "todo" | "off";
     text: string;

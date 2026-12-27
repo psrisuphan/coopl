@@ -1,34 +1,118 @@
+.chart {
+  width: 100%;
+  max-width: 28rem;
+  margin-top: 1rem;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  align-items: center;
+  gap: 6%;
+}
+
+.ring {
+  width: 100%;
+  overflow: visible;
+}
+
+.arc {
+  animation: fill 720ms var(--ease-out);
+}
+
+.marker {
+  animation: appear 220ms 540ms ease-out backwards;
+}
+
+@keyframes fill {
+  from { stroke-dashoffset: 100; }
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+}
+
+.stats {
+  display: grid;
+  gap: 1.7cqi;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats > div,
+.stats dt {
+  display: flex;
+  align-items: center;
+  gap: 2cqi;
+}
+
+.stats > div::before {
+  content: "";
+  order: 1;
+  flex: 1;
+  border-bottom: 2px dotted #20263855;
+}
+
+.stats dt {
+  color: var(--color-text-soft);
+  font-weight: 500;
+  font-size: clamp(0.82rem, 4.1cqi, 1rem);
+}
+
+.stats svg {
+  flex: none;
+  width: 7.5cqi;
+  color: var(--color-text);
+}
+
+.stats dd {
+  order: 2;
+  font-size: clamp(1rem, 5.6cqi, 1.45rem);
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 1.35;
+}
+
+.stats span {
+  font-size: 0.75em;
+  color: var(--color-text-soft);
+  font-weight: 500;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem 1rem;
+  margin-top: 1.25rem;
+}
+
 .today {
-  display: inline-flex;
+  display: flex;
   gap: 0.45rem;
   align-items: center;
-  margin-top: 1rem;
-  padding: 0.3rem 0.7rem;
-  border-radius: var(--radius-pill);
-  background: var(--color-line);
-  color: var(--color-text-muted);
-  font-size: 0.82rem;
-  font-weight: 600;
+  color: var(--color-text-soft);
+  font-size: 0.83rem;
+  font-weight: 500;
 }
 
 .today::before {
   content: "";
-  width: 0.42rem;
-  height: 0.42rem;
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
   border-radius: 50%;
-  background: currentColor;
+  background: var(--color-line-strong);
+  border: 1px solid var(--color-text);
 }
 
-.today[data-look="done"] {
-  background: var(--color-accent-soft);
-  color: var(--color-accent-hover);
+.today[data-look="done"]::before {
+  background: #54af82;
 }
 
-.today[data-look="todo"] {
-  background: var(--color-leave-soft);
-  color: var(--color-leave-text);
+.today[data-look="todo"]::before {
+  background: #ff815e;
 }
 
-.action {
-  margin-top: 1.4rem;
+@container (max-width: 42rem) {
+  .art {
+    display: none;
+  }
 }

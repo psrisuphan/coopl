@@ -4,20 +4,26 @@ import { today } from "@/shared/lib/days";
 import { formatThaiDateRange } from "@/shared/lib/thaiDate";
 import { useEntriesController } from "./useEntriesController";
 
-const NOT_LOADED = {
-  stats: ["สัปดาห์", "บันทึกแล้ว", "วันทำงาน"].map((label) => ({ label, value: "—" })),
-  nextStep: "เปิดบันทึกงาน",
-};
-
 /** Progress for the home page, which also works while entries are loading. */
 export function useProgressController({ id, period }: LogOwner) {
   const state = useEntriesController(id);
   const periodText = `ช่วงฝึกงาน ${formatThaiDateRange(period.start, period.end)}`;
-  if (state.status !== "ready") return { periodText, ...NOT_LOADED };
-
-  const { entries } = state.log;
+  const entries = state.status === "ready" ? state.log.entries : undefined;
+  const progress = summarizeProgress(period, entries ?? new Map(), today());
   return {
     periodText,
-    ...summarizeProgress(period, entries, today()),
+    progress: {
+      elapsedPercent: progress.elapsedPercent,
+      week: progress.phase === "active" ? progress.week : undefined,
+      totalWeeks: progress.totalWeeks,
+      elapsedWorkdays: progress.elapsedWorkdays,
+      totalWorkdays: progress.totalWorkdays,
+      recordedDays: entries ? progress.recordedDays : undefined,
+    },
+    nextStep: entries ? progress.nextStep : "เปิดบันทึกงาน",
+    today: entries ? progress.today : {
+      tone: "off" as const,
+      text: state.status === "failed" ? "โหลดบันทึกไม่สำเร็จ" : "กำลังโหลดบันทึก…",
+    },
   };
 }

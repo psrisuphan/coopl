@@ -54,3 +54,15 @@
   position: absolute;
   opacity: 0;
 }
+
+@media (max-width: 36rem) {
+  .option {
+    min-height: var(--control-height);
+    padding-inline: 0.4rem;
+  }
+
+  .track:has(.option:nth-child(3)) {
+    flex-direction: column;
+    border-radius: var(--radius-card);
+  }
+}

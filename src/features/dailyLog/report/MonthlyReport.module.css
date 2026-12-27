@@ -105,6 +105,16 @@
 }
 
 @container (max-width: 40rem) {
+  .facts {
+    display: grid;
+    gap: 0.3rem;
+    overflow-wrap: anywhere;
+  }
+
+  .facts strong {
+    margin-right: 0;
+  }
+
   .totals {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

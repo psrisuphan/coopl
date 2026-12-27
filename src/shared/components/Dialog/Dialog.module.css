@@ -41,3 +41,18 @@
 .close:hover {
   background: var(--color-hover);
 }
+
+@media (max-width: 36rem) {
+  .dialog {
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 1rem;
+    border-radius: var(--radius-card);
+    overscroll-behavior: contain;
+  }
+
+  .close {
+    flex: none;
+  }
+}

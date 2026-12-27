@@ -32,7 +32,9 @@ export function MonthView({ weeks, onOpen }: MonthViewProps) {
               title={day.text}
               onClick={() => onOpen(day.day)}
             >
-              <span className={styles.number}>{day.label}</span>
+              <span className={styles.number}>
+                <DayLabel label={day.label} />
+              </span>
               {day.text && (
                 <span className={styles.entry} data-status={day.kind}>
                   {day.text}
@@ -43,5 +45,15 @@ export function MonthView({ weeks, onOpen }: MonthViewProps) {
         )}
       </div>
     </Panel>
+  );
+}
+
+function DayLabel({ label }: { label: string }) {
+  const [number, month] = label.split(" ");
+  return (
+    <>
+      {number}
+      {month && <span className={styles.monthName}> {month}</span>}
+    </>
   );
 }

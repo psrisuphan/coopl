@@ -8,6 +8,7 @@ import { Notice } from "@/shared/components/Notice/Notice";
 import { PageBody } from "@/shared/components/PageBody/PageBody";
 import { Panel } from "@/shared/components/Panel/Panel";
 import { Tabs } from "@/shared/components/Tabs/Tabs";
+import tableStyles from "../EntryTable.module.css";
 import { ExportHero } from "./ExportHero";
 import styles from "./ExportPage.module.css";
 import { EXPORT_TABS } from "./exportTabs";
@@ -36,7 +37,7 @@ export function ExportPage({ log }: { log: DailyLog }) {
         {form.rows.length > 0 ? (
           <Panel title="ตัวอย่างข้อมูล" note={form.countText}>
             <div className={styles.table}>
-              <table>
+              <table className={tableStyles.entries}>
                 <thead>
                   <tr>
                     {form.headers.map((header) => (
@@ -50,7 +51,9 @@ export function ExportPage({ log }: { log: DailyLog }) {
                   {form.rows.map((row) => (
                     <tr key={row[0]}>
                       {row.map((cell, index) => (
-                        <td key={index}>{cell}</td>
+                        <td key={index} data-label={form.headers[index]}>
+                          {cell}
+                        </td>
                       ))}
                     </tr>
                   ))}

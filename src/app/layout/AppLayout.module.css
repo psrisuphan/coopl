@@ -10,16 +10,17 @@
   container-type: inline-size;
 }
 
-@media (max-width: 56rem) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-  }
+.layout[data-mobile] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-height: 100dvh;
+  padding-bottom: 0;
 }
 
 @media print {
   /* Leave page breaks to the browser. */
-  .layout {
+  .layout,
+  .layout[data-mobile] {
     display: block;
     min-height: 0;
     padding: 0;

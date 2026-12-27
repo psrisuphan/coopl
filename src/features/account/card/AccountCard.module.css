@@ -1,4 +1,5 @@
 .card {
+  grid-template-columns: minmax(0, 1fr);
   display: grid;
   gap: 0.2rem;
   padding: 0.6rem 0.5rem;
@@ -61,17 +62,4 @@
 
 .signOut {
   color: var(--color-sidebar-danger);
-}
-
-@media (max-width: 56rem) {
-  .card {
-    grid-auto-flow: column;
-    grid-auto-columns: auto;
-    align-items: center;
-    padding: 0.3rem;
-  }
-
-  .profile {
-    min-width: 0;
-  }
 }

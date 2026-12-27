@@ -99,3 +99,33 @@
     height: 10.5rem;
   }
 }
+
+@container (max-width: 36rem) {
+  .hero {
+    padding-block: 1.25rem;
+  }
+
+  .copy {
+    overflow-wrap: anywhere;
+  }
+
+  .hero > :not(.copy) {
+    display: none;
+  }
+
+  .stats {
+    margin-top: 0.85rem;
+  }
+
+  .stats > div {
+    padding-inline: 3cqi;
+  }
+
+  .stats dd {
+    font-size: clamp(1.1rem, 5.8cqi, 1.4rem);
+  }
+
+  .progress {
+    margin-top: 0.6rem;
+  }
+}

@@ -1,4 +1,5 @@
 import type { ReportController } from "@/controllers/dailyLog/useReportController";
+import tableStyles from "../EntryTable.module.css";
 import styles from "./MonthlyReport.module.css";
 
 /** The report itself. This is all that is printed. */
@@ -10,8 +11,8 @@ export function MonthlyReport({ report }: { report: ReportController }) {
         <h1>รายงานบันทึกประจำเดือน</h1>
         <p className={styles.month}>{report.monthTitle}</p>
         <p className={styles.facts}>
-          ผู้บันทึก <strong>{report.ownerName}</strong>
-          ออกรายงานเมื่อ <strong>{report.createdOn}</strong>
+          <span>ผู้บันทึก <strong>{report.ownerName}</strong></span>
+          <span>ออกรายงานเมื่อ <strong>{report.createdOn}</strong></span>
         </p>
       </header>
 
@@ -29,7 +30,7 @@ export function MonthlyReport({ report }: { report: ReportController }) {
 
       <h2>รายละเอียดรายวัน</h2>
       <div className={styles.scroll}>
-        <table>
+        <table className={tableStyles.entries}>
           <thead>
             <tr>
               <th scope="col">#</th>
@@ -41,12 +42,12 @@ export function MonthlyReport({ report }: { report: ReportController }) {
           <tbody>
             {report.rows.map(({ day, date, status, statusLabel, note }, index) => (
               <tr key={day}>
-                <td>{index + 1}</td>
-                <td>{date}</td>
-                <td className={styles.status} data-status={status}>
+                <td data-label="#">{index + 1}</td>
+                <td data-label="วันที่">{date}</td>
+                <td data-label="สถานะ" className={styles.status} data-status={status}>
                   {statusLabel}
                 </td>
-                <td className={styles.note}>{note || "—"}</td>
+                <td data-label="รายละเอียด" className={styles.note}>{note || "—"}</td>
               </tr>
             ))}
           </tbody>

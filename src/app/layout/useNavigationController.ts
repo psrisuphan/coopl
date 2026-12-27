@@ -1,7 +1,20 @@
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router";
 import { navigationFor } from "./navigation";
 
-/** The sidebar content for the page that is open. */
+/** Close the mobile menu on navigation, including browser back and forward. */
 export function useNavigationController() {
-  return navigationFor(useLocation().pathname);
+  const location = useLocation();
+  const drawer = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    drawer.current?.close();
+  }, [location]);
+
+  return {
+    ...navigationFor(location.pathname),
+    drawer,
+    openMenu: () => drawer.current?.showModal(),
+    closeMenu: () => drawer.current?.close(),
+  };
 }

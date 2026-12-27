@@ -124,3 +124,43 @@
     padding: 1rem 1.5rem;
   }
 }
+
+@container (max-width: 36rem) {
+  .card[data-size] {
+    display: grid;
+    grid-template-columns: min(26cqi, 7rem) minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .card[data-size] .art {
+    grid-row: 1 / 3;
+    height: auto;
+    border-bottom: 0;
+  }
+
+  .art img {
+    position: absolute;
+    inset: 0;
+    padding: 0.3rem;
+  }
+
+  .card[data-size] .body {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.8rem 0.85rem 0.45rem;
+  }
+
+  .label {
+    margin: 0;
+  }
+
+  .card[data-size] .title {
+    font-size: 1rem;
+  }
+
+  .card[data-size] .action {
+    padding: 0.45rem 0.85rem 0.7rem;
+    border-top: 0;
+    color: var(--color-accent);
+  }
+}

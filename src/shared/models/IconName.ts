@@ -26,6 +26,7 @@ export type IconName =
   | "lock"
   | "login"
   | "logout"
+  | "menu"
   | "open_in_new"
   | "print"
   | "radio_button_unchecked"

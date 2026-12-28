@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ButtonLink } from "@/shared/components/Button/ButtonLink";
 import { PageBody } from "@/shared/components/PageBody/PageBody";
 import { PageHero } from "@/shared/components/PageHero/PageHero";
@@ -8,6 +9,7 @@ import styles from "./HomePage.module.css";
 import { InternshipChart, type ChartProgress } from "./InternshipChart";
 
 interface HomePageProps {
+  profilePrompt?: ReactNode;
   userName: string;
   periodText: string;
   progress: ChartProgress;
@@ -16,7 +18,7 @@ interface HomePageProps {
 }
 
 /** The first page for someone who is signed in. */
-export function HomePage({ userName, periodText, today, nextStep, progress }: HomePageProps) {
+export function HomePage({ profilePrompt, userName, periodText, today, nextStep, progress }: HomePageProps) {
   return (
     <>
       <PageHero
@@ -36,6 +38,7 @@ export function HomePage({ userName, periodText, today, nextStep, progress }: Ho
         </div>
       </PageHero>
       <PageBody>
+        {profilePrompt}
         <SystemCards />
       </PageBody>
     </>

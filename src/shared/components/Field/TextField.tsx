@@ -8,6 +8,7 @@ interface TextFieldProps {
   onChange: (value: string) => void;
   error?: string;
   type?: "text" | "date" | "multiline";
+  autoFocus?: boolean;
   placeholder?: string;
   maxLength?: number;
 }

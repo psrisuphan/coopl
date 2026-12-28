@@ -9,10 +9,11 @@ import styles from "./ProfileForm.module.css";
 
 interface ProfileFormProps {
   account: SignedInAccount;
+  focusCompany?: boolean;
   onSaved?: () => void;
 }
 
-export function ProfileForm({ account, onSaved = () => {} }: ProfileFormProps) {
+export function ProfileForm({ account, focusCompany, onSaved = () => {} }: ProfileFormProps) {
   const form = useProfileFormController(account, onSaved);
   const { field, maxLengths } = form;
 
@@ -52,6 +53,38 @@ export function ProfileForm({ account, onSaved = () => {} }: ProfileFormProps) {
           />
         </FieldRow>
       </section>
+
+      {!form.isFirstTime && (
+        <>
+          <section className={styles.details}>
+            <h3>สถานประกอบการ (ไม่บังคับ)</h3>
+            <p className={styles.hint}>ระบบจะช่วยกรอกข้อมูลเหล่านี้ในเอกสาร คุณแก้ไขแยกในแต่ละใบได้</p>
+            <TextField autoFocus={focusCompany} label="ชื่อสถานประกอบการ (ไทย)" maxLength={200} {...field("companyTh")} />
+            <TextField label="ชื่อสถานประกอบการ (อังกฤษ)" maxLength={200} {...field("companyEn")} />
+            <TextField label="ที่อยู่สถานประกอบการ" maxLength={500} {...field("companyAddress")} />
+            <FieldRow>
+              <TextField label="รหัสไปรษณีย์" maxLength={10} {...field("companyPostcode")} />
+              <TextField label="เวลาเข้า–ออกงานปกติ" placeholder="08:30-17:30" maxLength={30} {...field("workingHours")} />
+            </FieldRow>
+            <FieldRow>
+              <TextField label="แผนกที่ฝึกงาน" maxLength={100} {...field("department")} />
+              <TextField label="ตำแหน่งของนิสิต" maxLength={100} {...field("jobPosition")} />
+            </FieldRow>
+            <FieldRow>
+              <TextField label="ชื่อพนักงานที่ปรึกษา" maxLength={150} {...field("supervisorName")} />
+              <TextField label="ตำแหน่งพนักงานที่ปรึกษา" maxLength={100} {...field("supervisorPosition")} />
+            </FieldRow>
+          </section>
+          <section className={styles.details}>
+            <h3>ข้อมูลการศึกษา (ไม่บังคับ)</h3>
+            <FieldRow>
+              <TextField label="ปีการศึกษา (พ.ศ.)" placeholder="2569" maxLength={4} {...field("academicYear")} />
+              <TextField label="ภาคการศึกษา" maxLength={20} {...field("semester")} />
+            </FieldRow>
+            <TextField label="ชื่ออาจารย์ที่ปรึกษาสหกิจศึกษา" maxLength={150} {...field("advisorName")} />
+          </section>
+        </>
+      )}
 
       <div className={styles.policy}>
         {form.isFirstTime && (

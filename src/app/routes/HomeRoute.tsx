@@ -1,6 +1,8 @@
 import { Navigate } from "react-router";
 import { useAccount } from "@/controllers/account/accountContext";
 import { useProgressController } from "@/controllers/dailyLog/useProgressController";
+import { CompanyPrompt } from "@/features/account/profile/CompanyPrompt";
+import type { SignedInAccount } from "@/models/account/Account";
 import { HomePage } from "@/features/portal/home/HomePage";
 import { WelcomePage } from "@/features/portal/welcome/WelcomePage";
 import type { LogOwner } from "@/models/dailyLog/LogOwner";
@@ -15,10 +17,16 @@ export function HomeRoute() {
   }
   const owner = toLogOwner(account.profile);
   if (!owner) return <Navigate to={ROUTES.setup} replace />;
-  return <SignedInHome owner={owner} />;
+  return <SignedInHome key={owner.id} owner={owner} account={account} />;
 }
 
-function SignedInHome({ owner }: { owner: LogOwner }) {
+function SignedInHome({ owner, account }: { owner: LogOwner; account: SignedInAccount }) {
   const progress = useProgressController(owner);
-  return <HomePage userName={owner.name} {...progress} />;
+  return (
+    <HomePage
+      userName={owner.name}
+      profilePrompt={<CompanyPrompt account={account} />}
+      {...progress}
+    />
+  );
 }

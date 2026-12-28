@@ -62,7 +62,7 @@ The first release is roughly **1.5–3 developer days**. The full list is roughl
 
 ### Dependencies
 
-Steps 1 and 2 are independent. Step 5 reuses the editor navigation from step 1 and schedule logic from step 4. Steps 4 and 6 share the profile editor from step 3. Company storage can proceed before schedules, with the combined prompt deferred. Step 7 needs the relevant profile fields from step 6. Step 8 can add daily fields before company autofill, then use saved default hours when available. Do step 9 after deciding which fields to copy. Steps 10 and 11 can ship separately.
+Steps 1 and 2 are independent. Step 5 reuses the editor navigation from step 1 and schedule logic from step 4. Steps 4 and 6 share the profile editor from step 3. Step 7 needs the relevant profile fields from step 6. Step 8 can add daily fields before company autofill, then use saved default hours when available. Do step 9 after deciding which fields to copy. Steps 10 and 11 can ship separately.
 
 ### Decisions and rollout checks
 
@@ -109,19 +109,11 @@ Keep the current minimum for setup. Ask only for the internship start and end da
 
 `features/account/setup/SetupPage.tsx` and `features/account/profile/ProfileDialog.tsx` share `ProfileForm.tsx`. Give setup a dates-only variant and keep the full settings editor. Preserve the date validation in `rules/account/profileRules.ts` and the routing check in `app/routes/toLogOwner.ts`. A missing employer must never create a login loop.
 
-Ship the prompt in step 6 when both sections exist. After setup, show a small, dismissible homepage prompt such as **เพิ่มข้อมูลฝึกงาน** with a short explanation of the benefit.
-
-> เพิ่มข้อมูลบริษัทและวันทำงาน เพื่อกรอกเอกสารอัตโนมัติและดูจำนวนวันทำงานที่เหลือ
->
-> **เพิ่มข้อมูล** · **ไว้ทีหลัง**
-
-- Link directly to the unfinished sections. Let students save one section at a time and return through profile settings.
-- Keep access to the homepage, daily log, and document exports independent of optional profile completion. Existing users should never be sent back through setup for these additions.
-- Hide the prompt once students have added company details and confirmed their working days, or dismissed it. Keep settings accessible either way.
+Show a dismissible company prompt until a company name is saved or the student selects **ไว้ทีหลัง**. Keep every feature usable either way. The default workweek needs no confirmation. Students can change it in profile settings.
 
 ## Step 4. Working schedule and days left
 
-Let each student select their usual working days from all seven days of the week. Keep Monday through Friday with Thai public holidays excluded as the default for new and existing accounts. Let students confirm that default or change it later. Working hours are a separate, optional setting.
+Let each student select their usual working days from all seven days of the week. Keep Monday through Friday with Thai public holidays excluded as the default for new and existing accounts. Apply the default automatically and allow changes in profile settings. Working hours are a separate, optional setting.
 
 Use one schedule wherever the app counts expected workdays. Show remaining workdays on the homepage with wording such as **เหลือวันทำงานอีก 18 วัน**. Keep saved entries intact when the schedule changes.
 
@@ -138,7 +130,7 @@ Use one schedule wherever the app counts expected workdays. Show remaining workd
 
 ### How to keep the numbers consistent
 
-Store the selected weekdays on the profile. One option is a nullable list of unique weekday numbers, Sunday 0 through Saturday 6, matching `weekday()`. An unset value uses the default schedule and leaves the confirmation prompt eligible. Explicitly saving Monday–Friday counts as confirmation. Proposed validation requires at least one selected day. A short internship may still contain zero scheduled days.
+Store the selected weekdays as sorted digits from Sunday 0 through Saturday 6. A null value and `12345` both mean Monday–Friday. Require at least one selected day. A short internship may still contain zero scheduled days.
 
 Pass the schedule through `app/routes/toLogOwner.ts`. Centralize expected-day logic in `rules/dailyLog/workdays.ts` and use it in `internship.ts`, `calendar.ts`, and `calendarWeek.ts`. Review hardcoded weekend hints in the day editor and weekly summary tooltip. Update `controllers/dailyLog/useProgressController.ts` and `features/portal/home/InternshipChart.tsx` together.
 
@@ -266,7 +258,7 @@ After each implementation session, update this section and the next suggested ta
 | 2 · Implemented | [Week rules](../src/rules/dailyLog/calendarWeek.ts) and [calendar tests](../tests/dailyLog/calendar.test.ts) | Weekly totals use official dates. The next 14 dates are editable. Verified 320, 390, 768 and 1440 px, extension, shortening, the monthly view and a downloaded PT-02 with synthetic entries. | Browser tests used simulated Supabase responses. Check the Site workflow for deployment status. |
 | 3 · Implemented | [Setup form](../src/features/account/profile/ProfileForm.tsx) and [setup test](../tests/account/setup.test.ts) | First sign-in asks only for dates and policy agreement. Optional profile sections remain in settings. The homepage prompt remembers dismissal per profile on this device. | No schedule confirmation required. |
 | 4 · Implemented | [007_working_days.sql](../migrations/007_working_days.sql) and [schedule tests](../tests/dailyLog/workingDays.test.ts) | Default Monday–Friday. Tested Tue–Sat, public holidays, zero workdays, failed saves, changing schedules and retaining extra records. Browser checks at 320, 390, 768 and 1440 px used simulated accounts. | Check the Site workflow for deployment status. Reuse `isWorkday` in step 5. |
-| 6 · Implemented | [006_internship_details.sql](../migrations/006_internship_details.sql), profile editor and company prompt | One company per profile. Save only changed fields. Company and schedule reminder dismissed per account on this device. Local PostgreSQL access tests and synthetic browser checks at 320, 390, 768 and 1440 px passed. | Combined with optional workday confirmation in step 4. |
+| 6 · Implemented | [006_internship_details.sql](../migrations/006_internship_details.sql), profile editor and company prompt | One company per profile. Save only changed fields. The company prompt can be dismissed per account on this device. Local PostgreSQL access tests and synthetic browser checks at 320, 390, 768 and 1440 px passed. | No workday prompt. |
 | 7 · Implemented | [Profile mapping](../src/app/routes/profileDefaults.ts), form definitions and PT-02 controller | All nine forms tested. Thai name first for generic company fields. Session drafts scoped to account or guest. Checked synthetic PT-01, PT-02 and PT-06 downloads. | No automatic assignment of legacy unowned drafts. Department and semester have no unambiguous matching fields. Verified the eight general forms on the live site. PT-02 was tested with synthetic entries because the live account had no logs. |
 
 **Example request for a new session**

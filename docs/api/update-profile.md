@@ -47,7 +47,7 @@ Only changed fields are sent. Omitted fields are preserved, including optional i
 | `academic_year`, `semester`, `working_hours` | Up to 4, 20 and 30 characters respectively | |
 | `working_days` | At least one day when selected | Null or ascending, unique digits from 0 to 6 |
 
-Sunday is 0 and Saturday is 6. A null schedule uses Monday–Friday without confirming it. Saving `"12345"` confirms that default. Saving `"23456"` selects Tuesday–Saturday. Schedule changes apply to the entire internship and preserve all daily entries.
+Sunday is 0 and Saturday is 6. A null schedule and `"12345"` both mean Monday–Friday. No confirmation is needed. Saving `"23456"` selects Tuesday–Saturday. Schedule changes apply to the entire internship and preserve all daily entries.
 
 The site removes spaces around text before saving.
 

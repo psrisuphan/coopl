@@ -36,7 +36,7 @@ The client library adds these to every `/rest/v1` request:
 - Dates are `YYYY-MM-DD`.
 - IDs are UUIDs.
 - Profile updates can include optional internship details after migration 006. Omitted fields stay unchanged.
-- Migration 007 adds `working_days`. A null schedule remains unconfirmed in the editor and uses Monday–Friday for calculations.
+- Migration 007 adds `working_days`. A null schedule uses Monday–Friday automatically.
 - An empty text field (except the schedule) is `null` in the database and an empty string in the front end.
 
 ## Errors

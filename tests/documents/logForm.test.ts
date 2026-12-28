@@ -104,3 +104,23 @@ it("keeps stacked Thai marks clear of adjacent lines and table borders on both s
     }
   }
 });
+
+it("prefers date edits, then saved hours and issues, then defaults for workdays only", () => {
+  const saved = [
+    { ...records[0]!, hours: "22:00-06:00", issues: "ตรวจสอบ\nแก้ไข" },
+    records[1]!,
+    { ...records[2]!, working: false, hours: "09:00-10:00" },
+    { ...records[3]!, hours: "เข้า 00:00" },
+    { ...records[4]!, hours: "ออก 18:30" },
+  ];
+  const selected = selectLogRows(saved, "", "", "08:00-17:00", {});
+  expect(selected.map(row => row.hours)).toEqual(["22:00-06:00", "08:00-17:00", "", "เข้า 00:00", "ออก 18:30"]);
+  expect(selected[0]?.issues).toBe("ตรวจสอบ\nแก้ไข");
+  const { layout, errors } = layoutLogForm(details, selected);
+  expect(errors).toEqual([]);
+  expect(layout.texts.map(text => text.text)).toEqual(expect.arrayContaining(["22:00-06:00", "ตรวจสอบ", "แก้ไข"]));
+  const edits = { [records[0]!.day]: { hours: "", issues: "เฉพาะเอกสาร" } };
+  expect(selectLogRows(saved, "", records[0]!.day, details.hours, edits)[0])
+    .toMatchObject({ hours: "", issues: "เฉพาะเอกสาร" });
+  expect(saved[0]).toMatchObject({ hours: "22:00-06:00", issues: "ตรวจสอบ\nแก้ไข" });
+});

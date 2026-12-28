@@ -10,8 +10,11 @@ export function selectLogRows(
   return records
     .filter(({ day }) => (!start || day >= start) && (!end || day <= end))
     .sort((a, b) => a.day.localeCompare(b.day))
-    .map(({ day, description, working }) => ({
-      day, description, hours: working ? hours : "", issues: "", ...edits[day],
+    .map(({ day, description, working, hours: dailyHours, issues }) => ({
+      day, description,
+      hours: working ? dailyHours ?? hours : "",
+      issues: issues ?? "",
+      ...edits[day],
     }));
 }
 

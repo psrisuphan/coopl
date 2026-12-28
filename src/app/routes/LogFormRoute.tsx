@@ -3,7 +3,7 @@ import { LogForm } from "@/features/documents/log/LogForm";
 import type { Profile } from "@/models/account/Profile";
 import type { DailyLog } from "@/models/dailyLog/DailyLog";
 import { logDefaults } from "./profileDefaults";
-import { describeEntry } from "@/rules/dailyLog/entries";
+import { dailyHours, describeEntry } from "@/rules/dailyLog/entries";
 import { PageBody } from "@/shared/components/PageBody/PageBody";
 import { PageTitle } from "@/shared/components/PageTitle/PageTitle";
 import { Tabs } from "@/shared/components/Tabs/Tabs";
@@ -14,6 +14,8 @@ export function LogFormRoute({ log, profile }: { log: DailyLog; profile: Profile
     day: entry.day,
     working: entry.status === "working",
     description: describeEntry(entry),
+    hours: dailyHours(entry),
+    issues: entry.issues,
   }));
   return (
     <PageBody>

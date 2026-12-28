@@ -5,6 +5,8 @@ export interface LogRecord {
   day: Day;
   description: string;
   working: boolean;
+  hours?: string;
+  issues?: string;
 }
 
 export interface LogDetails {

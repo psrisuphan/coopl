@@ -6,7 +6,7 @@ Coopl helps Thai cooperative education students record work during an internship
 
 **Planning baseline** — `bffb473` on `main`. At this baseline, all 11 steps were pending. See the [session handoff](#session-handoff) for later updates. The signed-in home chart and the CPE-PT-02 PDF export already exist. This document describes future work. Check the current branch, working tree, and recent commits before assuming anything is still pending.
 
-**Next suggested implementation** — [Step 8](#steps-8-and-9-record-more-detail-and-reuse-the-last-workdays-task) adds optional daily details to PT-02. The [roadmap](#effort-and-risk-by-change) gives each step a stable number. Use those numbers in follow-up work.
+**Next suggested implementation** — [Step 10](#step-10-keep-unfinished-drafts-available) adds optional draft recovery after closing the browser. The [roadmap](#effort-and-risk-by-change) gives each step a stable number. Use those numbers in follow-up work.
 
 **What the owner requested**
 
@@ -184,12 +184,14 @@ Prefill matching fields across documents. For example, use the saved company nam
 | PT-01 | Company `name_th`, `name_en`, `address`, `postcode`. Workplace supervisor `ad_name`, `ad_position`. Leave coordinator details separate. |
 | PT-02 | `workplace`, `supervisor`, `position`, `year`, `hours`. The position here belongs to the supervisor. |
 | PT-03 | `company`. Never copy the company address into the student’s accommodation. |
-| PT-04 | `company_th`, `company_en`, `sup_name`, `sup_position`, student `job_position`. Use structured address fields only when known. |
+| PT-04 | `company_th`, `company_en`, `sup_name`, `sup_position`, student `job_position`. Fill the seven address fields only from their matching profile values. |
 | PT-05 and PT-06 | `company`, `supervisor_name`, `supervisor_position`. Keep signatures and signing dates empty. |
 | PT-07 and PT-08 | `company`. Leave the evaluator and scores for the person evaluating. |
 | PT-09 | `company` and the university advisor’s `advisor_name`. Leave the signature and signing date empty. |
 
 Use explicit edits first, including deliberately cleared fields, then restored overrides, then profile defaults. Test delayed profile loading, a different signed-in user, and a guest. A form opened by another user must never inherit the previous user’s edits.
+
+**Steps 6 and 7 follow-up — structured company address.** [PT-04](../src/data/documents/forms/pt04/form.json) asks for เลขที่, ถนน, ซอย, ตำบล/แขวง, อำเภอ/เขต, จังหวัด and รหัสไปรษณีย์. The optional profile section supplies six parts and reuses the saved postcode. Signup stays unchanged. PT-01 keeps the free-text address. Leave unknown parts blank instead of guessing from the address line.
 
 ## Steps 8 and 9. Record more detail and reuse the last workday’s task
 
@@ -198,9 +200,9 @@ Use explicit edits first, including deliberately cleared fields, then restored o
 - Let students reuse a continuing task in one tap and edit it before saving.
 - Fill CPE-PT-02 from the saved details. Keep export-only edits separate from the original log.
 
-**Step 8 — save and export.** Currently `day_entry` stores only status and note for each owner and date. Extend `models/dailyLog/Entry.ts`, the editor controller, save handler, service and both read and write paths in `repositories/dailyLog/supabaseEntryRepository.ts`. Add optional start and end times and a combined problems/solutions field matching PT-02. Decide how to represent overnight shifts before validating time order. Keep existing notes readable without migration of their text.
+**Step 8 — save and export.** Daily entries support optional local start and end times and a combined problems and solutions field. An earlier end means the next day. A single time prints with **เข้า** or **ออก**. Saving leave or a holiday clears daily times. Old entries still load without new values.
 
-Carry the fields through `LogFormRoute.tsx`, `models/documents/LogForm.ts` and `rules/documents/logForm.ts`. For working days, use the date-specific export edit first, then saved daily hours, then the export’s default hours initialized from the profile. Leave and holiday entries should never inherit standard hours. Keep overrides keyed by date when the range changes. Decide whether new fields belong in other export formats before changing their columns.
+PT-02 applies date-specific export edits first, including explicit clears, then saved daily values. Working days without times use the export default initialized from the profile. Date edits survive changes to the export range. Spreadsheet and report columns are unchanged.
 
 **Step 9 — reuse the last workday’s task.** When the work note is empty, offer **ใช้ข้อความจากวันทำงานล่าสุด** beside it with the source date. Find the student’s most recent saved work entry with a nonblank note before the date being edited. Skip gaps, leave and holiday entries. Hide the action if there is no eligible note.
 
@@ -261,7 +263,7 @@ A push to `main` triggers the [site workflow](../.github/workflows/site.yml). Fo
 
 ## Session handoff
 
-**Current status** — Steps 1–7, 9 and 12 are implemented. Steps 8, 10 and 11 remain pending. The owner confirmed migrations 006 and 007 were applied.
+**Current status** — Steps 1–9 and 12 are implemented, including the PT-04 address follow-up. Steps 10 and 11 remain pending. The owner confirmed migrations through 008 were applied.
 
 After each implementation session, update this section and the next suggested task. Keep the step numbers stable. Record what changed even if the work is still local. Distinguish tested changes from deployed changes.
 
@@ -275,6 +277,8 @@ After each implementation session, update this section and the next suggested ta
 | 5 · Implemented | [Missed workdays](../tests/dailyLog/missingWorkdays.test.ts) | The homepage links to past unrecorded workdays after a successful load. Checked a custom schedule, failed loading, expanding the list at 320–1440 px and clearing the last gap after saving. | Local Chrome checks used simulated accounts. |
 | 6 · Implemented | [006_internship_details.sql](../migrations/006_internship_details.sql), profile editor and company prompt | One company per profile. Save only changed fields. The company prompt can be dismissed per account on this device. Local PostgreSQL access tests and synthetic browser checks at 320, 390, 768 and 1440 px passed. | No workday prompt. |
 | 7 · Implemented | [Profile mapping](../src/app/routes/profileDefaults.ts), form definitions and PT-02 controller | All nine forms tested. Thai name first for generic company fields. Session drafts scoped to account or guest. Checked synthetic PT-01, PT-02 and PT-06 downloads. | No automatic assignment of legacy unowned drafts. Department and semester have no unambiguous matching fields. Verified the eight general forms on the live site. PT-02 was tested with synthetic entries because the live account had no logs. |
+| 6/7 follow-up · Implemented | [Migration 008](../migrations/008_company_address_and_daily_details.sql) and [profile defaults](../tests/documents/profileDefaults.test.ts) | Checked PT-04 field mapping, partial updates, clears, reload and the downloaded PDF. Verified PT-01 retains its address. | Local Chrome with simulated records and local PostgreSQL access tests. |
+| 8 · Implemented | [Daily details](../tests/dailyLog/dailyDetails.test.ts) and [PT-02](../tests/documents/logForm.test.ts) | Checked overnight and partial shifts, failed saves, resetting, note reuse, leave and holiday handling, date range edits and multi-page Thai PDF output. | Local Chrome with simulated records. Production writes were not tested. |
 | 9 · Implemented | [Note reuse](../tests/dailyLog/previousWorkEntry.test.ts) | Empty work notes can reuse the latest earlier nonblank work note. Checked editing, cancelling, saving and protecting the source and existing drafts. | Local Chrome checks used simulated accounts. |
 | 12 · Implemented | [PT-05 editor](../src/features/documents/form/WorkPlan.tsx) and [work plan tests](../tests/documents/workPlan.test.ts) | Verified one initial task, optional headings, blank separators, the 12-row limit, validation, sparse drafts, mouse and touch dragging, keyboard moves and deletion. Checked week labels at 17 widths from 320 to 1440 px. Inspected exported PDFs for unnumbered headings and moves across pages. | Local Chrome checks used synthetic data and emulated touch. |
 

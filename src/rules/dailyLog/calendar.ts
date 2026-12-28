@@ -5,12 +5,11 @@ import {
   addDays,
   type Day,
   DAYS_PER_WEEK,
-  isWeekendDay,
   weekFrom,
   weekStart,
 } from "@/shared/lib/days";
 import { countWeeks, isDuringInternship } from "./internship";
-import { holidayName } from "./workdays";
+import { holidayName, isWorkday } from "./workdays";
 
 /** Resolve "today" when the link opens, even if the homepage stayed open overnight. */
 export function requestedLogDay(request: string | null, period: InternshipPeriod, now: Day): Day | null {
@@ -37,9 +36,9 @@ export function internshipWeeks(period: InternshipPeriod): Day[][] {
 }
 
 /** What the user recorded comes first. */
-export function dayKind(day: Day, entries: EntryMap): DayKind {
+export function dayKind(day: Day, entries: EntryMap, workingDays?: string): DayKind {
   const entry = entries.get(day);
   if (entry) return entry.status;
   if (holidayName(day)) return "holiday";
-  return isWeekendDay(day) ? "weekend" : "unrecorded";
+  return isWorkday(day, workingDays) ? "unrecorded" : "day-off";
 }

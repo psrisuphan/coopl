@@ -28,7 +28,7 @@ function scrollToToday() {
 }
 
 /** State and actions of the calendar page. */
-export function useCalendarController({ period }: LogOwner, { entries }: DailyLog) {
+export function useCalendarController({ period, workingDays }: LogOwner, { entries }: DailyLog) {
   const now = today();
   const currentMonth = monthOf(clampToPeriod(now, period));
   const [params, setParams] = useSearchParams();
@@ -76,10 +76,10 @@ export function useCalendarController({ period }: LogOwner, { entries }: DailyLo
     periodText: `ช่วงฝึกงาน ${formatThaiDateRange(period.start, period.end)}`,
     title: isMonth ? formatThaiMonth(month) : formatThaiDateRange(period.start, period.end),
     subtitle: `ช่วงฝึกงาน · ${countWeeks(period)} สัปดาห์`,
-    weeks: weeks.map((week) => describeWeek(week, entries, shownRange, reserve)),
-    recording: summarizeRecording(shownDays, entries),
+    weeks: weeks.map((week) => describeWeek(week, entries, shownRange, reserve, workingDays)),
+    recording: summarizeRecording(shownDays, entries, workingDays),
     statusCounts: countStatuses(shownDays, entries),
-    progress: summarizeProgress(period, entries, now),
+    progress: summarizeProgress(period, entries, now, workingDays),
     message,
     openDay,
     open(day: Day) {

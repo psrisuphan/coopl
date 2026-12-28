@@ -13,9 +13,9 @@ export function MonthView({ weeks, onOpen }: MonthViewProps) {
   return (
     <Panel>
       <div className={styles.month}>
-        {weeks[0]?.days.map(({ day, weekday }) => (
+        {weeks[0]?.days.map(({ day, weekday, isDayOff }) => (
           // Every day button already says its weekday.
-          <span key={day} className={styles.weekday} aria-hidden="true">
+          <span key={day} className={styles.weekday} data-off={isDayOff || undefined} aria-hidden="true">
             {weekday}
           </span>
         ))}
@@ -25,6 +25,7 @@ export function MonthView({ weeks, onOpen }: MonthViewProps) {
               key={day.day}
               type="button"
               className={styles.day}
+              data-off={day.isDayOff || undefined}
               data-kind={day.kind}
               data-outside={day.isOutside || undefined}
               aria-current={day.isToday ? "date" : undefined}

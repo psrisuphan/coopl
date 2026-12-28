@@ -13,6 +13,7 @@ export interface CalendarDay {
   text?: string;
   isRecorded: boolean;
   isToday: boolean;
+  isDayOff: boolean;
   isFuture: boolean;
   /** A filler day from outside the days being shown. */
   isOutside: boolean;

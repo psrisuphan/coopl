@@ -25,7 +25,7 @@ export function InternshipView({ weeks, onOpen }: InternshipViewProps) {
           <h3>
             {title}
             {isCurrent && <strong>สัปดาห์นี้</strong>}
-            <span title={isReserveOnly ? undefined : "นับเฉพาะวันในช่วงฝึกงาน"}>{summary}</span>
+            <span title={isReserveOnly ? undefined : "นับวันทำงานตามตารางและวันที่บันทึกเพิ่มในช่วงฝึกงาน"}>{summary}</span>
           </h3>
           <div className={styles.days}>
             {days.map((day) => (

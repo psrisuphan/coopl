@@ -6,7 +6,7 @@ import styles from "./RecordingMeter.module.css";
 export function RecordingMeter({ summary }: { summary: RecordingSummary }) {
   const { recorded, total } = summary;
   const figures = [
-    { key: "total", label: "วันทำงานทั้งหมด", days: total },
+    { key: "total", label: "รวมทั้งหมด", days: total },
     { key: "recorded", label: "บันทึกแล้ว", days: recorded },
     { key: "pending", label: "ยังไม่บันทึก", days: total - recorded },
   ];

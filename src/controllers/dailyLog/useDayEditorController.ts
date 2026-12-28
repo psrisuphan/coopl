@@ -2,13 +2,14 @@ import { useState } from "react";
 import { createDayEditorHandlers, type EditorPhase } from "@/handlers/dailyLog/dayEditorHandlers";
 import type { DailyLog } from "@/models/dailyLog/DailyLog";
 import { DEFAULT_STATUS } from "@/rules/dailyLog/entries";
-import { holidayName } from "@/rules/dailyLog/workdays";
-import { type Day, isWeekendDay } from "@/shared/lib/days";
+import { holidayName, isScheduledWeekday } from "@/rules/dailyLog/workdays";
+import type { Day } from "@/shared/lib/days";
 import { formatThaiDateWithWeekday } from "@/shared/lib/thaiDate";
 
 /** State and actions of the window for recording one day. */
 export function useDayEditorController(
   day: Day,
+  workingDays: string,
   log: DailyLog,
   onDone: (message: string) => void,
 ) {
@@ -26,7 +27,7 @@ export function useDayEditorController(
   return {
     title: formatThaiDateWithWeekday(day),
     holiday: holidayName(day),
-    isWeekend: isWeekendDay(day),
+    isDayOff: !isScheduledWeekday(day, workingDays),
     status,
     setStatus,
     note,

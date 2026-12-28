@@ -36,9 +36,11 @@ export function measureProgress(
   period: InternshipPeriod,
   entries: EntryMap,
   today: Day,
+  workingDays?: string,
 ): InternshipProgress {
   const days = daysBetween(period.start, period.end);
   const elapsedDays = days.filter((day) => day <= today);
+  const scheduled = days.filter((day) => isWorkday(day, workingDays));
   const totalWeeks = countWeeks(period);
   const isActive = isDuringInternship(today, period);
   const elapsedPercent = Math.round((elapsedDays.length * 100) / days.length);
@@ -48,8 +50,8 @@ export function measureProgress(
     week: clamp(weekNumber(today, period), 1, totalWeeks),
     totalWeeks,
     recordedDays: countRecordedDays(period, entries),
-    elapsedWorkdays: elapsedDays.filter(isWorkday).length,
-    totalWorkdays: days.filter(isWorkday).length,
+    elapsedWorkdays: scheduled.filter((day) => day <= today).length,
+    totalWorkdays: scheduled.length,
     // Once the internship has started, some of it has passed.
     elapsedPercent: isActive ? Math.max(1, elapsedPercent) : elapsedPercent,
   };

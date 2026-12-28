@@ -97,7 +97,7 @@ describe("the look of a day", () => {
   it.each([
     ["2026-12-10", "working"], // a holiday that the user recorded as work
     ["2026-12-07", "holiday"],
-    ["2026-12-12", "weekend"],
+    ["2026-12-12", "day-off"],
     ["2026-12-11", "unrecorded"],
   ])("%s is %s", (day, expected) => {
     expect(dayKind(day, entries)).toBe(expected);

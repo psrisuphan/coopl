@@ -17,15 +17,12 @@
   text-align: center;
 }
 
-.weekday:nth-child(7n + 1),
-.day:nth-child(7n + 1),
-.weekday:nth-child(7n),
-.day:nth-child(7n) {
+.weekday[data-off],
+.day[data-off] {
   background: #f9f4ee;
 }
 
-.weekday:nth-child(7n + 1),
-.weekday:nth-child(7n) {
+.weekday[data-off] {
   color: var(--color-public_holiday-text);
 }
 

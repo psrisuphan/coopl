@@ -4,6 +4,8 @@ import type { Stat } from "@/shared/models/Stat";
 /** Progress of the internship in words, ready to show. */
 export interface ProgressSummary extends InternshipProgress {
   stats: Stat[];
+  remainingWorkdays: number;
+  workdayPercent: number | null;
   today: {
     tone: "done" | "todo" | "off";
     text: string;

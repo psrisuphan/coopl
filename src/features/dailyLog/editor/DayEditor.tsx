@@ -11,6 +11,7 @@ import { STATUS_OPTIONS } from "./statusOptions";
 
 interface DayEditorProps {
   day: Day;
+  workingDays: string;
   log: DailyLog;
   onClose: () => void;
   /** Called after saving or deleting, with a message for the user. */
@@ -18,16 +19,16 @@ interface DayEditorProps {
 }
 
 /** The window for recording one day. */
-export function DayEditor({ day, log, onClose, onDone }: DayEditorProps) {
-  const editor = useDayEditorController(day, log, onDone);
+export function DayEditor({ day, workingDays, log, onClose, onDone }: DayEditorProps) {
+  const editor = useDayEditorController(day, workingDays, log, onDone);
 
   return (
     <Dialog title={editor.title} onClose={onClose}>
       <div className={styles.editor}>
-        {(editor.holiday || editor.isWeekend) && (
+        {(editor.holiday || editor.isDayOff) && (
           <p className={styles.hints}>
             {editor.holiday && <span data-status="holiday">{editor.holiday}</span>}
-            {editor.isWeekend && <span>วันเสาร์–อาทิตย์</span>}
+            {editor.isDayOff && <span>วันหยุดตามตาราง</span>}
           </p>
         )}
         <SegmentedControl

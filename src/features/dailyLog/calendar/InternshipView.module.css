@@ -55,7 +55,7 @@
   border-color: var(--color-accent);
 }
 
-.day[data-kind="weekend"] {
+.day[data-kind="day-off"] {
   background: var(--color-background);
   color: var(--color-text-faint);
 }

@@ -6,17 +6,19 @@ import { formatThaiDateRange } from "@/shared/lib/thaiDate";
 import { useEntriesController } from "./useEntriesController";
 
 /** Progress for the home page, which also works while entries are loading. */
-export function useProgressController({ id, period }: LogOwner) {
+export function useProgressController({ id, period, workingDays }: LogOwner) {
   const state = useEntriesController(id);
   const periodText = `ช่วงฝึกงาน ${formatThaiDateRange(period.start, period.end)}`;
   const entries = state.status === "ready" ? state.log.entries : undefined;
-  const progress = summarizeProgress(period, entries ?? new Map(), today());
+  const progress = summarizeProgress(period, entries ?? new Map(), today(), workingDays);
   return {
     periodText,
     progress: {
       elapsedPercent: progress.elapsedPercent,
       week: progress.phase === "active" ? progress.week : undefined,
       totalWeeks: progress.totalWeeks,
+      remainingWorkdays: progress.remainingWorkdays,
+      workdayPercent: progress.workdayPercent,
       elapsedWorkdays: progress.elapsedWorkdays,
       totalWorkdays: progress.totalWorkdays,
       recordedDays: entries ? progress.recordedDays : undefined,

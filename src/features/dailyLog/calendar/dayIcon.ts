@@ -5,5 +5,5 @@ import type { IconName } from "@/shared/models/IconName";
 export function dayIcon({ kind, isRecorded }: CalendarDay): IconName {
   if (isRecorded) return "check_circle";
   if (kind === "holiday") return "flag";
-  return kind === "weekend" ? "weekend" : "radio_button_unchecked";
+  return kind === "day-off" ? "weekend" : "radio_button_unchecked";
 }

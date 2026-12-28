@@ -69,6 +69,8 @@ export interface ChartProgress {
   totalWeeks: number;
   elapsedWorkdays: number;
   totalWorkdays: number;
+  remainingWorkdays: number;
+  workdayPercent: number | null;
   recordedDays?: number;
 }
 
@@ -84,13 +86,20 @@ export function InternshipChart({ progress }: { progress: ChartProgress }) {
         </div>
         <div>
           <dt><Sketch kind="work" />วันทำงาน</dt>
-          <dd>{elapsedWorkdays}<span> / {totalWorkdays}</span></dd>
+          <dd title={progress.workdayPercent === null ? undefined : `ผ่านไป ${progress.workdayPercent}% ของวันทำงาน`}>
+            {totalWorkdays ? <>{elapsedWorkdays}<span> / {totalWorkdays}</span></> : "—"}
+          </dd>
         </div>
         <div>
           <dt><Sketch kind="log" />บันทึกแล้ว</dt>
           <dd>{recordedDays === undefined ? "—" : <>{recordedDays}<span> วัน</span></>}</dd>
         </div>
       </dl>
+      <p className={styles.remaining}>
+        {totalWorkdays
+          ? <>เหลือวันทำงานอีก <strong>{progress.remainingWorkdays}</strong> วัน</>
+          : "ไม่มีวันทำงานตามตารางในช่วงฝึกงาน"}
+      </p>
     </div>
   );
 }

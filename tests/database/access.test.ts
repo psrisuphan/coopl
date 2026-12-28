@@ -151,3 +151,22 @@ describe("someone who has not signed in", () => {
     })(),
   );
 });
+
+it(
+  "keeps optional internship fields private and independent of old profile updates",
+  asVisitor(async (visitor) => {
+    const first = await visitor.signUp("intern");
+    await visitor.query("update app_user set company_th = 'บริษัท', working_hours = '08:30-17:30'");
+    await visitor.query("update app_user set student_id = '123'");
+    await visitor.signUp("other");
+    expect(await visitor.query("select company_th from app_user")).toEqual([{ company_th: null }]);
+    expect(await visitor.change("update app_user set company_th = null where id = $1", [first.userId])).toBe(0);
+    await visitor.become(first);
+    expect(await visitor.query("select company_th, working_hours, student_id from app_user")).toEqual([
+      { company_th: "บริษัท", working_hours: "08:30-17:30", student_id: "123" },
+    ]);
+    await visitor.becomeAnonymous();
+    expect(await visitor.isRefused("select company_th from app_user")).toBe(true);
+    expect(await visitor.isRefused("update app_user set working_hours = null")).toBe(true);
+  }),
+);

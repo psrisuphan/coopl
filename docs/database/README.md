@@ -44,8 +44,9 @@ Supabase may suggest granting access to `anon` when a request is refused. Do not
 | `003_remove_sharing.sql` | Removes calendar sharing |
 | `004_enable_rls.sql` | Enables row level security |
 | `005_supabase_auth.sql` | Links users to Supabase Auth and adds the access rules |
+| `006_internship_details.sql` | Adds optional company, supervisor, academic and working hour fields with owner access |
 
-Never edit a migration that production has already run; add a new file. Production has run 001 to 005.
+Never edit a migration that production has already run; add a new file. Production has run 001 to 006.
 
 ## Tests
 

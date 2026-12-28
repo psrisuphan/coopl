@@ -11,7 +11,14 @@ export function createEntryService(entries: EntryRepository) {
 
     /** Saves the entry and returns it as it was stored. */
     async saveEntry(ownerId: string, entry: Entry): Promise<Entry> {
-      const tidied = { ...entry, note: entry.note.trim() };
+      const working = entry.status === "working";
+      const tidied = {
+        ...entry,
+        note: entry.note.trim(),
+        startTime: working ? entry.startTime || undefined : undefined,
+        endTime: working ? entry.endTime || undefined : undefined,
+        issues: entry.issues?.trim() || undefined,
+      };
       await entries.save(ownerId, tidied);
       return tidied;
     },

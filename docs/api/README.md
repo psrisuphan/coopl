@@ -37,7 +37,8 @@ The client library adds these to every `/rest/v1` request:
 - IDs are UUIDs.
 - Profile updates can include optional internship details after migration 006. Omitted fields stay unchanged.
 - Migration 007 adds `working_days`. A null schedule uses Monday–Friday automatically.
-- An empty text field (except the schedule) is `null` in the database and an empty string in the front end.
+- Migration 008 adds optional structured address fields and daily shift times and issues.
+- An empty optional profile text field (except the schedule) is `null` in the database and an empty string in the front end.
 
 ## Errors
 

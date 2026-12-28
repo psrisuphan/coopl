@@ -15,7 +15,7 @@ GET /rest/v1/day_entry
 
 | Name | Value |
 |---|---|
-| `select` | `day:entry_date,status,note`, which renames `entry_date` to `day` |
+| `select` | `day:entry_date,status,note,start_time,end_time,issues`, which renames `entry_date` to `day` |
 | `user_id` | `eq.<app_user ID>` |
 | `order` | `entry_date.asc` |
 | `offset` | Number of rows already loaded |
@@ -27,8 +27,8 @@ GET /rest/v1/day_entry
 
 ```json
 [
-  { "day": "2026-12-24", "status": "working", "note": "เขียนรายงาน" },
-  { "day": "2026-12-25", "status": "leave", "note": "" }
+  { "day": "2026-12-24", "status": "working", "note": "เขียนรายงาน", "start_time": "09:00:00", "end_time": "17:00:00", "issues": null },
+  { "day": "2026-12-25", "status": "leave", "note": "", "start_time": null, "end_time": null, "issues": null }
 ]
 ```
 

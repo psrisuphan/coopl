@@ -7,4 +7,5 @@ export interface LogOwner {
   name: string;
   period: InternshipPeriod;
   workingDays: string;
+  workingHours?: string;
 }

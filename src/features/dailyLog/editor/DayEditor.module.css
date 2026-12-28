@@ -1,4 +1,7 @@
 .editor {
+  min-width: 0;
+  padding: 0;
+  border: 0;
   display: grid;
   gap: 0.9rem;
 }
@@ -15,6 +18,24 @@
   background: var(--status-soft, var(--color-line));
   color: var(--status-text, var(--color-text-muted));
   font-size: 0.78rem;
+}
+
+.footer {
+  display: grid;
+  gap: 0.6rem;
+  position: sticky;
+  bottom: -1rem;
+  background: var(--glass-sheet);
+  padding: 0.6rem 0 1rem;
+  margin-block: -0.6rem -1rem;
+}
+
+.editor :is(input, textarea, summary) {
+  scroll-margin-bottom: 5rem;
+}
+
+.editor:has(.details[open]) textarea {
+  height: 6rem;
 }
 
 .actions {
@@ -39,5 +60,38 @@
 }
 
 .reuse:hover {
+  text-decoration: underline;
+}
+
+.details {
+  min-width: 0;
+  border-top: 1px solid var(--color-line);
+  font-size: var(--text-small);
+}
+
+.details summary {
+  padding-top: 0.75rem;
+  cursor: pointer;
+  color: var(--color-accent-hover);
+  font-weight: 500;
+}
+
+.details > div:not(:empty) {
+  margin-top: 0.65rem;
+}
+
+.hours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.hours button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--color-accent-hover);
   text-decoration: underline;
 }

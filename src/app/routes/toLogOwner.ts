@@ -9,6 +9,7 @@ export function toLogOwner(profile: Profile): LogOwner | null {
   return {
     id: profile.id,
     name: displayName(profile),
+    workingHours: profile.workingHours,
     workingDays: profile.workingDays ?? DEFAULT_WORKING_DAYS,
     period: { start: profile.internshipStart, end: profile.internshipEnd },
   };

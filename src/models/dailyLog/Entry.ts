@@ -8,6 +8,10 @@ export interface Entry {
   day: Day;
   status: EntryStatus;
   note: string;
+  /** Optional local times in HH:mm. An earlier end is on the following day. */
+  startTime?: string;
+  endTime?: string;
+  issues?: string;
 }
 
 /** Entries by day, in calendar order. */

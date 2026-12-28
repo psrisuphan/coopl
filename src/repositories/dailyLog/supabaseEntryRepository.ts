@@ -3,7 +3,24 @@ import type { Entry } from "@/models/dailyLog/Entry";
 import { requireSupabase } from "@/shared/lib/supabase";
 
 const TABLE = "day_entry";
-const COLUMNS = "day:entry_date,status,note";
+const COLUMNS = "day:entry_date,status,note,start_time,end_time,issues";
+
+type Row = Pick<Entry, "day" | "status" | "note"> & {
+  start_time: string | null;
+  end_time: string | null;
+  issues: string | null;
+};
+
+/** PostgreSQL returns local times with seconds. The daily editor uses minutes. */
+function toEntry({ day, status, note, start_time, end_time, issues }: Row): Entry {
+  return {
+    day, status, note,
+    startTime: start_time?.slice(0, 5),
+    endTime: end_time?.slice(0, 5),
+    issues: issues ?? undefined,
+  };
+}
+
 /** The most rows the server returns at once. */
 const PAGE_SIZE = 1000;
 
@@ -17,18 +34,21 @@ export const supabaseEntryRepository: EntryRepository = {
         .eq("user_id", ownerId)
         .order("entry_date")
         .range(entries.length, entries.length + PAGE_SIZE - 1)
-        .overrideTypes<Entry[], { merge: false }>();
+        .overrideTypes<Row[], { merge: false }>();
       if (error) throw error;
-      entries.push(...data);
+      entries.push(...data.map(toEntry));
       if (data.length < PAGE_SIZE) return entries;
     }
   },
 
-  async save(ownerId, { day, status, note }) {
+  async save(ownerId, { day, status, note, startTime, endTime, issues }) {
     const { error } = await requireSupabase()
       .from(TABLE)
       .upsert(
-        { user_id: ownerId, entry_date: day, status, note },
+        {
+          user_id: ownerId, entry_date: day, status, note,
+          start_time: startTime ?? null, end_time: endTime ?? null, issues: issues ?? null,
+        },
         { onConflict: "user_id,entry_date" },
       );
     if (error) throw error;

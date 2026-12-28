@@ -7,7 +7,7 @@ interface TextFieldProps {
   value: string;
   onChange: (value: string) => void;
   error?: string;
-  type?: "text" | "date" | "multiline";
+  type?: "text" | "date" | "time" | "multiline";
   placeholder?: string;
   maxLength?: number;
 }

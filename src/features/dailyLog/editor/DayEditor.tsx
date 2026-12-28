@@ -2,6 +2,7 @@ import { useDayEditorController } from "@/controllers/dailyLog/useDayEditorContr
 import type { DailyLog } from "@/models/dailyLog/DailyLog";
 import { Button } from "@/shared/components/Button/Button";
 import { Dialog } from "@/shared/components/Dialog/Dialog";
+import { FieldRow } from "@/shared/components/Field/FieldRow";
 import { TextField } from "@/shared/components/Field/TextField";
 import { Notice } from "@/shared/components/Notice/Notice";
 import { SegmentedControl } from "@/shared/components/SegmentedControl/SegmentedControl";
@@ -12,6 +13,7 @@ import { STATUS_OPTIONS } from "./statusOptions";
 interface DayEditorProps {
   day: Day;
   workingDays: string;
+  workingHours?: string;
   log: DailyLog;
   onClose: () => void;
   /** Called after saving or deleting, with a message for the user. */
@@ -19,12 +21,12 @@ interface DayEditorProps {
 }
 
 /** The window for recording one day. */
-export function DayEditor({ day, workingDays, log, onClose, onDone }: DayEditorProps) {
+export function DayEditor({ day, workingDays, workingHours, log, onClose, onDone }: DayEditorProps) {
   const editor = useDayEditorController(day, workingDays, log, onDone);
 
   return (
-    <Dialog title={editor.title} onClose={onClose}>
-      <div className={styles.editor}>
+    <Dialog title={editor.title} onClose={onClose} busy={editor.isWorking}>
+      <fieldset className={styles.editor} disabled={editor.isWorking}>
         {(editor.holiday || editor.isDayOff) && (
           <p className={styles.hints}>
             {editor.holiday && <span data-status="holiday">{editor.holiday}</span>}
@@ -50,41 +52,68 @@ export function DayEditor({ day, workingDays, log, onClose, onDone }: DayEditorP
             ใช้ข้อความจากวันทำงานล่าสุด ({editor.reuse.date})
           </button>
         )}
-        {editor.hasFailed && (
-          <Notice tone="error">
-            ทำรายการไม่สำเร็จ ลองอีกครั้งได้โดยไม่ต้องพิมพ์ใหม่
-          </Notice>
-        )}
-        {editor.isConfirmingDelete ? (
-          <>
-            <Notice tone="warning">ต้องการลบบันทึกนี้ไหม? ลบแล้วจะกู้คืนไม่ได้</Notice>
+        <details className={styles.details}>
+          <summary>รายละเอียดเพิ่มเติม</summary>
+          {editor.status === "working" && (
+            <>
+              <FieldRow>
+                <TextField type="time" label="เวลาเข้างาน" value={editor.startTime} onChange={editor.setStartTime} />
+                <TextField type="time" label="เวลาออกงาน" value={editor.endTime} onChange={editor.setEndTime} />
+              </FieldRow>
+              <div className={styles.hours}>
+                {editor.overnight && <span>ออกงานวันถัดไป</span>}
+                {editor.startTime || editor.endTime ? (
+                  <button type="button" onClick={editor.resetHours}>
+                    {workingHours ? `ใช้เวลาปกติ (${workingHours})` : "ล้างเวลา"}
+                  </button>
+                ) : workingHours && <span>เวลาปกติ {workingHours}</span>}
+              </div>
+            </>
+          )}
+          <TextField
+            type="multiline"
+            label="ปัญหาและแนวทางแก้ไข"
+            value={editor.issues}
+            onChange={editor.setIssues}
+          />
+        </details>
+        <div className={styles.footer}>
+          {editor.hasFailed && (
+            <Notice tone="error">
+              ทำรายการไม่สำเร็จ ลองอีกครั้งได้โดยไม่ต้องพิมพ์ใหม่
+            </Notice>
+          )}
+          {editor.isConfirmingDelete ? (
+            <>
+              <Notice tone="warning">ต้องการลบบันทึกนี้ไหม? ลบแล้วจะกู้คืนไม่ได้</Notice>
+              <div className={styles.actions}>
+                <Button variant="danger" icon="delete_forever" onClick={editor.confirmDelete}>
+                  ยืนยันการลบ
+                </Button>
+                <Button variant="secondary" onClick={editor.cancelDelete}>
+                  ยกเลิก
+                </Button>
+              </div>
+            </>
+          ) : (
             <div className={styles.actions}>
-              <Button variant="danger" icon="delete_forever" onClick={editor.confirmDelete}>
-                ยืนยันการลบ
+              <Button icon="check" disabled={editor.isWorking} onClick={editor.save}>
+                {editor.isWorking ? "กำลังบันทึก…" : "บันทึก"}
               </Button>
-              <Button variant="secondary" onClick={editor.cancelDelete}>
-                ยกเลิก
-              </Button>
+              {editor.canDelete && (
+                <Button
+                  variant="secondary"
+                  icon="delete"
+                  disabled={editor.isWorking}
+                  onClick={editor.askToDelete}
+                >
+                  ลบ
+                </Button>
+              )}
             </div>
-          </>
-        ) : (
-          <div className={styles.actions}>
-            <Button icon="check" disabled={editor.isWorking} onClick={editor.save}>
-              {editor.isWorking ? "กำลังบันทึก…" : "บันทึก"}
-            </Button>
-            {editor.canDelete && (
-              <Button
-                variant="secondary"
-                icon="delete"
-                disabled={editor.isWorking}
-                onClick={editor.askToDelete}
-              >
-                ลบ
-              </Button>
-            )}
-          </div>
-        )}
-      </div>
+          )}
+        </div>
+      </fieldset>
     </Dialog>
   );
 }

@@ -16,8 +16,11 @@ export function useDayEditorController(
   const existing = log.entries.get(day);
   const [status, setStatus] = useState(existing?.status ?? DEFAULT_STATUS);
   const [note, setNote] = useState(existing?.note ?? "");
+  const [startTime, setStartTime] = useState(existing?.startTime ?? "");
+  const [endTime, setEndTime] = useState(existing?.endTime ?? "");
+  const [issues, setIssues] = useState(existing?.issues ?? "");
   const [phase, setPhase] = useState<EditorPhase>("editing");
-  const entry = { day, status, note };
+  const entry = { day, status, note, startTime, endTime, issues };
   const previous = previousWorkEntry(log.entries, entry);
   const handlers = createDayEditorHandlers({
     log,
@@ -34,6 +37,12 @@ export function useDayEditorController(
     setStatus,
     note,
     setNote,
+    startTime, setStartTime, endTime, setEndTime, issues, setIssues,
+    overnight: !!startTime && !!endTime && endTime < startTime,
+    resetHours() {
+      setStartTime("");
+      setEndTime("");
+    },
     reuse: previous && phase !== "working" && phase !== "confirming-delete"
       ? { date: formatShortThaiDate(previous.day), apply: () => setNote(previous.note) }
       : undefined,

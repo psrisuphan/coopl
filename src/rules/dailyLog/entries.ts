@@ -17,6 +17,14 @@ export function describeEntry({ status, note }: Entry): string {
   return `${label} · ${note}`;
 }
 
+/** Keep a missing clock time explicit instead of guessing from the normal shift. */
+export function dailyHours({ status, startTime, endTime }: Entry): string | undefined {
+  if (status !== "working" || (!startTime && !endTime)) return undefined;
+  if (!startTime) return `ออก ${endTime}`;
+  if (!endTime) return `เข้า ${startTime}`;
+  return `${startTime}-${endTime}`;
+}
+
 export const STATUSES = Object.keys(STATUS_LABELS) as EntryStatus[];
 
 export const DEFAULT_STATUS: EntryStatus = "working";

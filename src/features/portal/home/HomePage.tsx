@@ -3,12 +3,15 @@ import { ButtonLink } from "@/shared/components/Button/ButtonLink";
 import { PageBody } from "@/shared/components/PageBody/PageBody";
 import { PageHero } from "@/shared/components/PageHero/PageHero";
 import { PlannerArt } from "@/shared/components/PlannerArt/PlannerArt";
+import type { Day } from "@/shared/lib/days";
+import { MissingDays } from "./MissingDays";
 import { SystemCards } from "../cards/SystemCards";
 import styles from "./HomePage.module.css";
 import { InternshipChart, type ChartProgress } from "./InternshipChart";
 
 interface HomePageProps {
   profilePrompt?: ReactNode;
+  missingDays: Day[];
   userName: string;
   periodText: string;
   progress: ChartProgress;
@@ -19,7 +22,7 @@ interface HomePageProps {
 
 /** The first page for someone who is signed in. */
 export function HomePage({
-  profilePrompt, userName, periodText, today, nextStep, nextStepTo, progress,
+  profilePrompt, missingDays, userName, periodText, today, nextStep, nextStepTo, progress,
 }: HomePageProps) {
   return (
     <>
@@ -40,6 +43,7 @@ export function HomePage({
         </div>
       </PageHero>
       <PageBody>
+        {missingDays.length > 0 && <MissingDays days={missingDays} />}
         {profilePrompt}
         <SystemCards />
       </PageBody>

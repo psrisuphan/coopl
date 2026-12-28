@@ -32,6 +32,18 @@ export function countRecordedDays({ start, end }: InternshipPeriod, entries: Ent
   return daysBetween(start, end).filter((day) => entries.has(day)).length;
 }
 
+/** A saved entry of any status accounts for the day. Today has its own prompt. */
+export function missingWorkdays(
+  { start, end }: InternshipPeriod,
+  entries: EntryMap,
+  today: Day,
+  workingDays?: string,
+): Day[] {
+  return daysBetween(start, end).filter(
+    (day) => day < today && !entries.has(day) && isWorkday(day, workingDays),
+  );
+}
+
 export function measureProgress(
   period: InternshipPeriod,
   entries: EntryMap,

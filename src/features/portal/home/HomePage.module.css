@@ -129,3 +129,37 @@
     display: none;
   }
 }
+
+.missing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--color-leave-soft);
+  color: var(--color-leave-text);
+  font-size: var(--text-small);
+}
+
+.missing a,
+.missing button {
+  padding: 0.4rem 0.55rem;
+  border-radius: var(--radius-control);
+  background: var(--glass-button);
+  color: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.missing button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.missing a:hover,
+.missing button:hover {
+  text-decoration: underline;
+}

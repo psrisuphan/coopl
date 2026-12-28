@@ -1,4 +1,5 @@
 import type { LogOwner } from "@/models/dailyLog/LogOwner";
+import { missingWorkdays } from "@/rules/dailyLog/internship";
 import { summarizeProgress } from "@/rules/dailyLog/progressSummary";
 import { ROUTES } from "@/shared/config/routes";
 import { today } from "@/shared/lib/days";
@@ -10,9 +11,11 @@ export function useProgressController({ id, period, workingDays }: LogOwner) {
   const state = useEntriesController(id);
   const periodText = `ช่วงฝึกงาน ${formatThaiDateRange(period.start, period.end)}`;
   const entries = state.status === "ready" ? state.log.entries : undefined;
-  const progress = summarizeProgress(period, entries ?? new Map(), today(), workingDays);
+  const now = today();
+  const progress = summarizeProgress(period, entries ?? new Map(), now, workingDays);
   return {
     periodText,
+    missingDays: entries ? missingWorkdays(period, entries, now, workingDays) : [],
     progress: {
       elapsedPercent: progress.elapsedPercent,
       week: progress.phase === "active" ? progress.week : undefined,

@@ -1,5 +1,6 @@
 import { INTERNSHIP_FIELDS, type Profile, type ProfileDetails } from "@/models/account/Profile";
 import type { ProfileProblem } from "@/models/account/ProfileProblem";
+import { DEFAULT_WORKING_DAYS } from "@/shared/lib/days";
 
 /** Longest text allowed in each personal detail. */
 export const MAX_LENGTHS = { prefix: 30, firstName: 100, lastName: 100, studentId: 30 };
@@ -57,6 +58,7 @@ export function tidyDetails(details: ProfileDetails): ProfileDetails {
 /** Send only intentional changes, including explicit clears. */
 export function profileChanges(before: ProfileDetails, after: ProfileDetails): Partial<ProfileDetails> {
   const original = tidyDetails(before);
+  original.workingDays ??= DEFAULT_WORKING_DAYS;
   const edited = tidyDetails(after);
   return Object.fromEntries(
     Object.entries(edited).filter(([key, value]) => (original[key as keyof ProfileDetails] ?? "") !== value),

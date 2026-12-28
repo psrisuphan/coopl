@@ -72,7 +72,7 @@ it("patches only changed fields and preserves explicit clears", async () => {
   expect(profiles.save).toHaveBeenLastCalledWith("user", { firstName: "ใหม่" });
 });
 
-it("starts a new account with dates alone and leaves the default workweek unconfirmed", async () => {
+it("starts a new account with dates alone without writing a schedule", async () => {
   const profiles = fakeProfiles();
   const before = { ...profile, firstName: "", internshipStart: "", internshipEnd: "" };
   const dates = { internshipStart: "2027-01-04", internshipEnd: "2027-01-17" };

@@ -14,10 +14,10 @@ export function SetupForm({ account }: { account: SignedInAccount }) {
 
 interface ProfileFormProps {
   form: ReturnType<typeof useProfileFormController>;
-  focusSection?: "company" | "schedule";
+  focusCompany?: boolean;
 }
 
-export function ProfileForm({ form, focusSection }: ProfileFormProps) {
+export function ProfileForm({ form, focusCompany }: ProfileFormProps) {
   const { field, maxLengths } = form;
 
   return (
@@ -59,9 +59,8 @@ export function ProfileForm({ form, focusSection }: ProfileFormProps) {
             </FieldRow>
           </section>
 
-          <section className={styles.details} data-initial-focus={focusSection === "schedule" || undefined}>
-            <h3>วันทำงาน (ไม่บังคับ)</h3>
-            <p className={styles.hint}>ใช้ตารางนี้ตลอดช่วงฝึกงาน ไม่นับวันหยุดราชการไทย</p>
+          <section className={styles.details}>
+            <h3>วันทำงาน</h3>
             <div className={styles.weekdays} role="group" aria-label="วันทำงาน">
               {form.weekdays.map(({ name, label, checked, toggle }) => (
                 <label key={name}>
@@ -70,20 +69,11 @@ export function ProfileForm({ form, focusSection }: ProfileFormProps) {
                 </label>
               ))}
             </div>
-            {form.usingDefault && (
-              <button type="button" className={styles.confirm} onClick={form.confirmDefault}>
-                ยืนยันตารางจันทร์–ศุกร์
-              </button>
-            )}
-            {form.scheduleChanged && !form.scheduleError && (
-              <p className={styles.hint} role="status">กดบันทึกข้อมูลเพื่อยืนยันวันทำงาน</p>
-            )}
             {form.scheduleError && <p role="alert" className={styles.error}>เลือกวันทำงานอย่างน้อย 1 วัน</p>}
           </section>
 
-          <section className={styles.details} data-initial-focus={focusSection === "company" || undefined}>
+          <section className={styles.details} data-initial-focus={focusCompany || undefined}>
             <h3>สถานประกอบการ (ไม่บังคับ)</h3>
-            <p className={styles.hint}>ระบบจะช่วยกรอกข้อมูลเหล่านี้ในเอกสาร คุณแก้ไขแยกในแต่ละใบได้</p>
             <TextField label="ชื่อสถานประกอบการ (ไทย)" maxLength={200} {...field("companyTh")} />
             <TextField label="ชื่อสถานประกอบการ (อังกฤษ)" maxLength={200} {...field("companyEn")} />
             <TextField label="ที่อยู่สถานประกอบการ" maxLength={500} {...field("companyAddress")} />

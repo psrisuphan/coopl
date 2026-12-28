@@ -48,9 +48,6 @@ export function useProfileFormController(
       checked: selected.includes(String(index)),
       toggle: () => change("workingDays", toggleWeekday(selected, index)),
     })),
-    usingDefault: details.workingDays === undefined,
-    scheduleChanged: details.workingDays !== profile.workingDays,
-    confirmDefault: () => change("workingDays", DEFAULT_WORKING_DAYS),
     scheduleError: problem === "invalid-working-days",
     maxLengths: MAX_LENGTHS,
     periodError:

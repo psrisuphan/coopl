@@ -5,15 +5,15 @@ import { ProfileForm } from "./ProfileForm";
 
 interface ProfileDialogProps {
   account: SignedInAccount;
-  focusSection?: "company" | "schedule";
+  focusCompany?: boolean;
   onClose: () => void;
 }
 
-export function ProfileDialog({ account, focusSection, onClose }: ProfileDialogProps) {
+export function ProfileDialog({ account, focusCompany, onClose }: ProfileDialogProps) {
   const form = useProfileFormController(account, onClose);
   return (
     <Dialog title="แก้ไขโปรไฟล์" onClose={onClose} busy={form.isSaving}>
-      <ProfileForm focusSection={focusSection} form={form} />
+      <ProfileForm focusCompany={focusCompany} form={form} />
     </Dialog>
   );
 }

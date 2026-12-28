@@ -45,11 +45,12 @@ it("saves only the editable details, without spaces around them", () => {
 });
 
 describe("working days", () => {
-  it("uses the default without confirming it during a personal edit", () => {
+  it("treats the default as unchanged but allows restoring it after a custom schedule", () => {
     expect(toLogOwner(profile)?.workingDays).toBe("12345");
     expect(profileChanges(profile, { ...profile, firstName: "ใหม่" })).toEqual({ firstName: "ใหม่" });
     const confirmed = { ...profile, workingDays: "12345" };
-    expect(profileChanges(profile, confirmed)).toEqual({ workingDays: "12345" });
+    expect(profileChanges(profile, confirmed)).toEqual({});
+    expect(profileChanges({ ...profile, workingDays: "23456" }, confirmed)).toEqual({ workingDays: "12345" });
     expect(profileChanges(confirmed, { ...confirmed, companyTh: "Test" })).toEqual({ companyTh: "Test" });
     expect(toLogOwner({ ...profile, workingDays: "23456" })?.workingDays).toBe("23456");
   });

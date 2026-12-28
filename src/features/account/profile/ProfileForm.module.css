@@ -6,11 +6,6 @@
   gap: 1rem;
 }
 
-.hint {
-  font-size: 0.85rem;
-  color: var(--color-text-soft);
-}
-
 .form h3 {
   font-size: 0.95rem;
 }
@@ -71,11 +66,6 @@
   border-radius: var(--radius-card);
 }
 
-.prompt p {
-  flex: 1 1 18rem;
-  font-size: var(--text-small);
-}
-
 .weekdays {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(3.35rem, 1fr));
@@ -103,17 +93,6 @@
   background: var(--color-lilac);
   border-color: var(--color-blue);
   font-weight: 600;
-}
-
-.confirm {
-  justify-self: start;
-  border: 0;
-  padding: var(--space-1) 0;
-  background: none;
-  color: var(--color-blue);
-  font-size: var(--text-small);
-  text-decoration: underline;
-  cursor: pointer;
 }
 
 .error {

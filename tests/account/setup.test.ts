@@ -1,6 +1,8 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it, vi } from "vitest";
+import { InternshipPrompt } from "@/features/account/profile/InternshipPrompt";
+import { ProfileDialog } from "@/features/account/profile/ProfileDialog";
 import { SetupForm } from "@/features/account/profile/ProfileForm";
 import type { SignedInAccount } from "@/models/account/Account";
 
@@ -22,4 +24,16 @@ it("asks only for dates and agreement during setup", () => {
   expect(html).toContain("นโยบายการเก็บข้อมูล");
   expect(html).not.toContain("Existing");
   expect(html).not.toContain("Company");
+});
+
+it("shows the default workweek in settings without a confirmation step or schedule prompt", () => {
+  const returning = {
+    ...account,
+    profile: { ...account.profile, internshipStart: "2027-01-04", internshipEnd: "2027-01-17" },
+  };
+  const html = renderToStaticMarkup(createElement(ProfileDialog, { account: returning, onClose: vi.fn() }));
+  expect(html.match(/type="checkbox"/g)).toHaveLength(7);
+  expect(html.match(/checked=""/g)).toHaveLength(5);
+  expect(html).not.toContain("ยืนยัน");
+  expect(renderToStaticMarkup(createElement(InternshipPrompt, { account: returning }))).toBe("");
 });

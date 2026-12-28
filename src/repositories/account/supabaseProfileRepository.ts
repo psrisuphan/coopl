@@ -40,7 +40,7 @@ type Row = Record<string, string | null>;
 function toProfile(row: Row): Profile {
   const entries = Object.entries(COLUMNS).map(([key, column]) => [key, row[column] ?? ""]);
   const profile = Object.fromEntries(entries) as Profile;
-  // Undefined means unconfirmed. An empty selection in the editor is invalid.
+  // Undefined uses the default workweek. An empty selection in the editor is invalid.
   if (row.working_days == null) delete profile.workingDays;
   return profile;
 }

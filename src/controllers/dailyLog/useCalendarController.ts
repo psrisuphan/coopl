@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router";
 import type { CalendarView } from "@/models/dailyLog/CalendarView";
 import type { DailyLog } from "@/models/dailyLog/DailyLog";
 import type { LogOwner } from "@/models/dailyLog/LogOwner";
-import { internshipWeeks, requestedLogDay } from "@/rules/dailyLog/calendar";
+import { internshipWeeks, requestedLogDay, reservePeriod } from "@/rules/dailyLog/calendar";
 import { describeWeek } from "@/rules/dailyLog/calendarWeek";
 import { countStatuses } from "@/rules/dailyLog/entries";
 import { clampToPeriod, countWeeks } from "@/rules/dailyLog/internship";
@@ -56,6 +56,7 @@ export function useCalendarController({ period }: LogOwner, { entries }: DailyLo
   const shownRange = isMonth ? monthRange(month) : period;
   const shownDays = daysBetween(shownRange.start, shownRange.end);
   const weeks = isMonth ? monthWeeks(month) : internshipWeeks(period);
+  const reserve = isMonth ? undefined : reservePeriod(period);
   const showToday = isMonth ? () => setMonth(currentMonth) : scrollToToday;
 
   useShortcuts({
@@ -75,7 +76,7 @@ export function useCalendarController({ period }: LogOwner, { entries }: DailyLo
     periodText: `ช่วงฝึกงาน ${formatThaiDateRange(period.start, period.end)}`,
     title: isMonth ? formatThaiMonth(month) : formatThaiDateRange(period.start, period.end),
     subtitle: `ช่วงฝึกงาน · ${countWeeks(period)} สัปดาห์`,
-    weeks: weeks.map((week) => describeWeek(week, entries, shownDays)),
+    weeks: weeks.map((week) => describeWeek(week, entries, shownRange, reserve)),
     recording: summarizeRecording(shownDays, entries),
     statusCounts: countStatuses(shownDays, entries),
     progress: summarizeProgress(period, entries, now),

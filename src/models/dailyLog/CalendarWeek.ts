@@ -7,5 +7,6 @@ export interface CalendarWeek {
   title: string;
   /** "บันทึกแล้ว 3/5 วัน" */
   summary: string;
+  isReserveOnly: boolean;
   isCurrent: boolean;
 }

@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
 import holidays from "@/data/dailyLog/holidays.json";
 import type { Entry } from "@/models/dailyLog/Entry";
-import { dayKind, internshipWeeks } from "@/rules/dailyLog/calendar";
+import { dayKind, internshipWeeks, reservePeriod } from "@/rules/dailyLog/calendar";
+import { describeWeek } from "@/rules/dailyLog/calendarWeek";
+import { countWeeks, measureProgress } from "@/rules/dailyLog/internship";
+import { selectLogRows } from "@/rules/documents/logForm";
 import { entriesInRange, toEntryMap } from "@/rules/dailyLog/entries";
 import { summarizeProgress } from "@/rules/dailyLog/progressSummary";
 import { holidayName } from "@/rules/dailyLog/workdays";
-import { monthWeeks, today } from "@/shared/lib/days";
+import { daysBetween, monthRange, monthWeeks, today } from "@/shared/lib/days";
 
 const entry = (day: string, status: Entry["status"] = "working"): Entry => ({
   day,
@@ -22,12 +25,69 @@ describe("calendar weeks", () => {
     expect(weeks.every((week) => week.length === 7)).toBe(true);
   });
 
-  it("covers the internship with full weeks", () => {
-    const weeks = internshipWeeks({ start: "2026-12-16", end: "2027-01-15" });
+  const period = { start: "2026-12-16", end: "2027-01-15" };
+  function weeksFor(range = period, saved: Entry[] = []) {
+    const entries = toEntryMap(saved);
+    return internshipWeeks(range).map((week) =>
+      describeWeek(week, entries, range, reservePeriod(range)),
+    );
+  }
 
-    expect(weeks).toHaveLength(5);
-    expect(weeks[0]?.[0]).toBe("2026-12-13");
-    expect(weeks.at(-1)?.at(-1)).toBe("2027-01-16");
+  it("displays seven rows while keeping five official weeks and fourteen reserve days", () => {
+    const weeks = weeksFor();
+    const days = weeks.flatMap((week) => week.days);
+    expect(countWeeks(period)).toBe(5);
+    expect(weeks).toHaveLength(7);
+    expect(days[0]).toMatchObject({ day: "2026-12-13", isOutside: true });
+    expect(days.at(-1)).toMatchObject({ day: "2027-01-30", isOutside: true, isReserve: false });
+    const reserve = days.filter((day) => day.isReserve);
+    expect(reserve.map((day) => day.day)).toEqual(daysBetween("2027-01-16", "2027-01-29"));
+    expect(reserve.every((day) => !day.isOutside && day.description.includes("ช่วงสำรอง"))).toBe(true);
+    expect(days.filter((day) => day.reserveBoundary)).toEqual([reserve[0]]);
+    expect(weeks.slice(-2).map((week) => week.summary)).toEqual(["ช่วงสำรอง", "ช่วงสำรอง"]);
+  });
+
+  it("limits the first and last weekly quotas to official dates, including recorded days off", () => {
+    const range = { ...period, end: "2026-12-30" };
+    const weeks = weeksFor(range, [
+      entry("2026-12-14"), entry("2026-12-17"), entry("2026-12-27"), entry("2026-12-31"),
+    ]);
+    expect(weeks[0]?.summary).toBe("บันทึกแล้ว 1/2 วัน");
+    expect(weeks[2]?.summary).toBe("บันทึกแล้ว 1/4 วัน");
+    const reserve = weeks.flatMap((week) => week.days).filter((day) => day.isReserve);
+    expect(reserve.map((day) => day.day)).toEqual(daysBetween("2026-12-31", "2027-01-13"));
+    expect(reserve[0]).toMatchObject({ isRecorded: true, kind: "working" });
+    expect(reserve[1]?.kind).toBe("holiday");
+  });
+
+  it("adds exactly two full reserve rows after a Saturday", () => {
+    const weeks = weeksFor({ ...period, end: "2027-01-16" });
+    expect(weeks.slice(-2).flatMap((week) => week.days).every((day) => day.isReserve)).toBe(true);
+    expect(weeks.at(-1)?.days.at(-1)?.day).toBe("2027-01-30");
+    expect(weeks.at(-3)?.days.some((day) => day.isReserve)).toBe(false);
+  });
+
+  it("moves the boundary on extension without duplicating or losing a saved shift", () => {
+    const day = "2027-01-18";
+    const saved = { ...entry(day), note: "Extra shift" };
+    const entries = toEntryMap([saved]);
+    const extended = { ...period, end: "2027-01-20" };
+    const records = [{ day, working: true, description: saved.note }];
+    const rows = (range: typeof period) => selectLogRows(records, range.start, range.end, "", {});
+
+    expect(measureProgress(period, entries, day)).toEqual(measureProgress(period, new Map(), day));
+    expect(rows(period)).toHaveLength(0);
+    expect(rows({ ...period, end: day })).toHaveLength(1);
+    expect(reservePeriod(extended)).toEqual({ start: "2027-01-21", end: "2027-02-03" });
+    expect(measureProgress(extended, entries, day).recordedDays).toBe(1);
+    expect(weeksFor(extended, [saved])[5]?.summary).toBe("บันทึกแล้ว 1/3 วัน");
+    expect(rows(extended).map((row) => row.description)).toEqual([saved.note]);
+    expect(rows(period)).toHaveLength(0);
+    const january = monthWeeks("2027-01").flatMap((week) =>
+      describeWeek(week, entries, monthRange("2027-01")).days,
+    );
+    expect(january.some((date) => date.isReserve || date.reserveBoundary)).toBe(false);
+    expect(january.find((date) => date.day === day)?.text).toBe(saved.note);
   });
 });
 

@@ -21,10 +21,17 @@ export function requestedLogDay(request: string | null, period: InternshipPeriod
   return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === day ? day : null;
 }
 
-/** Full weeks, Sunday to Saturday, that cover the internship. */
+const RESERVE_DAYS = 14;
+
+export function reservePeriod({ end }: InternshipPeriod): InternshipPeriod {
+  return { start: addDays(end, 1), end: addDays(end, RESERVE_DAYS) };
+}
+
+/** Full weeks for display only. Progress and exports still use the official period. */
 export function internshipWeeks(period: InternshipPeriod): Day[][] {
   const firstDay = weekStart(period.start);
-  return Array.from({ length: countWeeks(period) }, (_, index) =>
+  const rows = countWeeks({ start: period.start, end: reservePeriod(period).end });
+  return Array.from({ length: rows }, (_, index) =>
     weekFrom(addDays(firstDay, index * DAYS_PER_WEEK)),
   );
 }

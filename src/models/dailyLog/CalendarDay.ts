@@ -16,6 +16,9 @@ export interface CalendarDay {
   isFuture: boolean;
   /** A filler day from outside the days being shown. */
   isOutside: boolean;
+  isReserve: boolean;
+  /** Label placed immediately before the first reserve date. */
+  reserveBoundary?: string;
   /** Everything about the day in one sentence, for screen readers and tooltips. */
   description: string;
 }

@@ -1,3 +1,4 @@
+import type { DocumentForm } from "@/models/documents/DocumentForm";
 import type { FieldProblems } from "@/models/documents/FieldProblem";
 import type { PlacedText } from "@/models/documents/FormLayout";
 import type { FormValues } from "@/models/documents/FormValues";
@@ -14,11 +15,51 @@ function parseWeek(value: string | undefined): number | null {
   return value ? Number(value) : null;
 }
 
+// Store the row kind in the session draft alongside the three editable values.
+function rowKeys(row: WorkPlanRow) {
+  return [row.topicKey, row.startKey, row.endKey, separatorKey(row)];
+}
+
+function separatorKey(row: WorkPlanRow) {
+  return `separator_${row.topicKey}`;
+}
+
+export function isSeparator(row: WorkPlanRow, values: FormValues) {
+  return values[separatorKey(row)] === "1";
+}
+
+function taskNumbers(rows: WorkPlanRow[], values: FormValues) {
+  let number = 0;
+  return rows.map((row) => (isSeparator(row, values) ? null : ++number));
+}
+
+/** Keep headings, error labels and the PDF in sync. A separator only has optional text. */
+export function workPlanEditor(form: DocumentForm, values: FormValues, size: number): DocumentForm {
+  const plan = form.workPlan;
+  if (!plan) return form;
+  const numbers = taskNumbers(plan, values);
+  const sections = form.sections.flatMap((section) => {
+    const topic = section.fields[0];
+    if (!topic) return section;
+    const index = plan.findIndex((row) => row.topicKey === topic.key);
+    if (index < 0) return section;
+    if (index >= size) return [];
+    const number = numbers[index];
+    return number === null
+      ? { title: "บรรทัดคั่น", fields: [{ ...topic, label: "ชื่อกลุ่ม (ไม่บังคับ)" }] }
+      : { ...section, title: `หัวข้องานที่ ${number}` };
+  });
+  return { ...form, sections };
+}
+
 /** Number every row in use, and put an "X" in each week from start to end. */
 export function layoutWorkPlan(rows: WorkPlanRow[], values: FormValues): WorkPlanLayout {
   const layout: WorkPlanLayout = { texts: [], problems: {} };
 
+  const numbers = taskNumbers(rows, values);
   rows.forEach((row, index) => {
+    const number = numbers[index];
+    if (number === null) return;
     const start = parseWeek(values[row.startKey]);
     const end = parseWeek(values[row.endKey]);
     // A topic with only one week chosen lasts for that week.
@@ -31,7 +72,7 @@ export function layoutWorkPlan(rows: WorkPlanRow[], values: FormValues): WorkPla
     }
     if (firstWeek === null && !values[row.topicKey]?.trim()) return;
 
-    layout.texts.push(placeMark(String(index + 1), row.numberSlot));
+    layout.texts.push(placeMark(String(number), row.numberSlot));
     if (firstWeek === null || lastWeek === null) return;
     const weeks = row.weekSlots.slice(firstWeek, lastWeek + 1);
     layout.texts.push(...weeks.map((slot) => placeMark("X", slot)));
@@ -51,11 +92,49 @@ export function moveWorkPlanRow(
   for (let index = Math.min(from, to); index <= Math.max(from, to); index++) {
     const source = order[index]!;
     const target = rows[index]!;
-    for (const key of ["topicKey", "startKey", "endKey"] as const) {
-      const value = values[source[key]];
-      if (value === undefined) delete next[target[key]];
-      else next[target[key]] = value;
-    }
+    const sourceKeys = rowKeys(source);
+    rowKeys(target).forEach((key, position) => {
+      const value = values[sourceKeys[position]!];
+      if (value === undefined) delete next[key];
+      else next[key] = value;
+    });
   }
   return next;
+}
+
+/** Even a week-only row or an untitled separator occupies its slot. */
+export function freeWorkPlanRow(rows: WorkPlanRow[], values: FormValues, from: number) {
+  return rows.findIndex((row, index) => index >= from && rowKeys(row).every((key) => !values[key]));
+}
+
+export function insertSeparator(rows: WorkPlanRow[], values: FormValues, index: number): FormValues {
+  const row = rows[index];
+  const free = freeWorkPlanRow(rows, values, index);
+  if (!row || free < 0) return values;
+  return { ...moveWorkPlanRow(rows, values, free, index), [separatorKey(row)]: "1" };
+}
+
+/** Preserve a typed heading as a task. Close the gap only for a blank separator. */
+export function removeSeparator(rows: WorkPlanRow[], values: FormValues, index: number): FormValues {
+  const row = rows[index];
+  if (!row || !isSeparator(row, values)) return values;
+  const next = { ...values };
+  delete next[separatorKey(row)];
+  return next[row.topicKey] ? next : moveWorkPlanRow(rows, next, index, rows.length - 1);
+}
+
+/** Old drafts may contain gaps, an unnamed separator or a week without a topic. */
+export function workPlanSize(rows: WorkPlanRow[], values: FormValues) {
+  let size = 1;
+  rows.forEach((row, index) => {
+    if (rowKeys(row).some((key) => values[key])) size = index + 1;
+  });
+  return size;
+}
+
+export function deleteWorkPlanRow(rows: WorkPlanRow[], values: FormValues, index: number) {
+  if (!rows[index]) return values;
+  const next = { ...values };
+  for (const key of rowKeys(rows[index])) delete next[key];
+  return moveWorkPlanRow(rows, next, index, rows.length - 1);
 }

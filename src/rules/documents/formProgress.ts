@@ -4,6 +4,7 @@ import type { FieldProblems } from "@/models/documents/FieldProblem";
 import type { FormValues } from "@/models/documents/FormValues";
 import type { FormPictures } from "@/models/documents/Picture";
 import { formFields } from "./formLayout";
+import { isSeparator } from "./workPlan";
 
 /** Colours and week choices are optional settings, not blanks to fill in. */
 function isBlankToFill({ kind }: Field): boolean {
@@ -12,7 +13,10 @@ function isBlankToFill({ kind }: Field): boolean {
 
 /** How many blanks of the form have been filled in. */
 export function countFilled(form: DocumentForm, values: FormValues, pictures: FormPictures) {
-  const blanks = formFields(form).filter(isBlankToFill);
+  const spacers = new Set(form.workPlan
+    ?.filter((row) => isSeparator(row, values) && !values[row.topicKey]?.trim())
+    .map((row) => row.topicKey));
+  const blanks = formFields(form).filter((field) => isBlankToFill(field) && !spacers.has(field.key));
   const filled = blanks.filter(({ key }) => values[key]?.trim() || key in pictures);
   return { filled: filled.length, total: blanks.length };
 }

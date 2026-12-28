@@ -14,8 +14,9 @@ Coopl helps Thai cooperative education students record work during an internship
 - Remember the internship company and reuse its details across relevant documents.
 - Support working weeks other than Monday–Friday. Calculate progress and actual scheduled days left consistently.
 - Show two reserve weeks in the weekly log for possible extensions. Use a clear, labeled boundary so students can tell where the official period ends.
+- Let students continue a task by reusing the last workday’s note in the daily log.
 
-**Proposed scope** — Direct entry links, missing-day reminders, richer notes, copying an entry, persistent drafts, and submission tracking are suggested improvements. The build order, estimates, field choices, and defaults below are recommendations. Keep optional work independent so the owner can prioritize a requested feature directly.
+**Proposed scope** — Direct entry links, missing-day reminders, richer notes, persistent drafts, and submission tracking are suggested improvements. The build order, estimates, field choices, and defaults below are recommendations. Keep optional work independent so the owner can prioritize a requested feature directly.
 
 ### A student journey to test end to end
 
@@ -53,8 +54,8 @@ Risk reflects the impact of a mistake. Low covers a localized, reversible UI iss
 | 5 | [Missing-entry notice and links](#step-5-help-students-catch-missed-entries) | 1–2 | Medium | False reminders. Exclude today, reserve dates, and days off. Hide the notice when loading fails and verify it updates after a save. |
 | 6 | [Company details, default hours, and completion prompt](#steps-6-and-7-company-details-and-document-autofill) | 2–3 | High | Profile updates erase data or expose another account’s details. Check partial saves, dismissal, reload, and switching accounts. |
 | 7 | [Autofill matching document fields](#steps-6-and-7-company-details-and-document-autofill) | 2–4 | Medium | Defaults overwrite manual edits or overflow the PDF. Start with PT-01 and PT-02, then check each matching form with long Thai names and blank fields. |
-| 8 | [Daily hours, problems, solutions, and PT-02 export](#steps-8-and-9-record-more-detail-and-reuse-yesterdays-work) | 3–5 | High | New fields are lost on save or change old entries. Round-trip old and new records, test an hours override, and inspect a multi-page Thai PDF. |
-| 9 | [Copy yesterday’s entry](#steps-8-and-9-record-more-detail-and-reuse-yesterdays-work) | 0.5–1 | Medium | A copy replaces today’s work. Preview before saving and test an empty yesterday, an existing today, and cancellation. |
+| 8 | [Daily hours, problems, solutions, and PT-02 export](#steps-8-and-9-record-more-detail-and-reuse-the-last-workdays-task) | 3–5 | High | New fields are lost on save or change old entries. Round-trip old and new records, test an hours override, and inspect a multi-page Thai PDF. |
+| 9 | [Reuse the last workday’s task](#steps-8-and-9-record-more-detail-and-reuse-the-last-workdays-task) | 0.5–1 | Medium | A copy replaces today’s work. Test gaps between shifts, an existing draft, and cancellation. |
 | 10 | [Persistent local drafts](#step-10-keep-unfinished-drafts-available) | 3–5 | High | Private drafts appear under another account or vanish on reload. Test account switching, recovery, deletion, and unavailable storage. |
 | 11 | [Submission tracker](#step-11-track-document-submissions) | 3–5 | Medium | A download is mistaken for submission. Test all nine forms, changes to deadlines, and manual status updates after reopening the app. |
 
@@ -62,7 +63,7 @@ The first release is roughly **1.5–3 developer days**. The full list is roughl
 
 ### Dependencies
 
-Steps 1 and 2 are independent. Step 5 reuses the editor navigation from step 1 and schedule logic from step 4. Steps 4 and 6 share the profile editor from step 3. Step 7 needs the relevant profile fields from step 6. Step 8 can add daily fields before company autofill, then use saved default hours when available. Do step 9 after deciding which fields to copy. Steps 10 and 11 can ship separately.
+Steps 1 and 2 are independent. Step 5 reuses the editor navigation from step 1 and schedule logic from step 4. Steps 4 and 6 share the profile editor from step 3. Step 7 needs the relevant profile fields from step 6. Step 8 can add daily fields before company autofill, then use saved default hours when available. Step 9 uses existing notes and can ship independently of step 8. Steps 10 and 11 can ship separately.
 
 ### Decisions and rollout checks
 
@@ -189,18 +190,22 @@ Prefill matching fields across documents. For example, use the saved company nam
 
 Use explicit edits first, including deliberately cleared fields, then restored overrides, then profile defaults. Test delayed profile loading, a different signed-in user, and a guest. A form opened by another user must never inherit the previous user’s edits.
 
-## Steps 8 and 9. Record more detail and reuse yesterday’s work
+## Steps 8 and 9. Record more detail and reuse the last workday’s task
 
 - Keep the note and status visible. Put optional working hours, problems, and solutions under **รายละเอียดเพิ่มเติม**.
 - Remember normal working hours and let students override them for individual days.
-- Let students copy yesterday’s entry, review it, and save it for today.
+- Let students reuse a continuing task in one tap and edit it before saving.
 - Fill CPE-PT-02 from the saved details. Keep export-only edits separate from the original log.
 
 **Step 8 — save and export.** Currently `day_entry` stores only status and note for each owner and date. Extend `models/dailyLog/Entry.ts`, the editor controller, save handler, service and both read and write paths in `repositories/dailyLog/supabaseEntryRepository.ts`. Add optional start and end times and a combined problems/solutions field matching PT-02. Decide how to represent overnight shifts before validating time order. Keep existing notes readable without migration of their text.
 
 Carry the fields through `LogFormRoute.tsx`, `models/documents/LogForm.ts` and `rules/documents/logForm.ts`. For working days, use the date-specific export edit first, then saved daily hours, then the export’s default hours initialized from the profile. Leave and holiday entries should never inherit standard hours. Keep overrides keyed by date when the range changes. Decide whether new fields belong in other export formats before changing their columns.
 
-**Step 9 — copy safely.** Use the previous calendar day relative to the day being edited. Offer a preview only when a source entry exists. Start with work notes and hours. Do not silently copy leave, holidays or unresolved problems. Preserve the target date and any unsaved text. Save only on explicit confirmation, leaving the original entry intact.
+**Step 9 — reuse the last workday’s task.** When the work note is empty, offer **ใช้ข้อความจากวันทำงานล่าสุด** beside it with the source date. Find the student’s most recent saved work entry with a nonblank note before the date being edited. Skip gaps, leave and holiday entries. Hide the action if there is no eligible note.
+
+One tap fills the editable note. Keep the date, status, hours and other details unchanged. Never overwrite saved or unsaved text. Use the normal Save button without an extra confirmation. Cancelling leaves both entries unchanged.
+
+Test Monday after a Friday shift, Tuesday after a Saturday shift on a Tuesday–Saturday schedule, a holiday or leave between shifts, and editing an older date with newer entries present.
 
 ## Step 10. Keep unfinished drafts available
 

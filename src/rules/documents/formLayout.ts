@@ -11,7 +11,7 @@ import { formatThaiDate } from "@/shared/lib/thaiDate";
 import { isInkName } from "./inks";
 import { placeMark, placeText } from "./placement";
 import { layoutScoreTotals } from "./scoreTotals";
-import { isPrintable, normalizeText, splitIntoLines } from "./textFitting";
+import { isPrintable, normalizeMultilineText, normalizeText, splitIntoLines } from "./textFitting";
 import { layoutWorkPlan } from "./workPlan";
 
 export function formFields(form: DocumentForm): Field[] {
@@ -47,8 +47,9 @@ export function fieldPage(field: Field): number | undefined {
 function printedText(field: Field, value: string): string {
   switch (field.kind) {
     case "text":
-    case "textarea":
       return normalizeText(value);
+    case "textarea":
+      return normalizeMultilineText(value);
     case "date":
       return formatThaiDate(value);
     default:
@@ -69,12 +70,21 @@ function layoutFieldText(field: Field, value: string): FieldTextLayout {
 
   const align = field.centred ? "centre" : "start";
   const lines = splitIntoLines(text, field.slots);
-  // splitIntoLines never returns more lines than there are slots.
-  const placed = lines?.map((line, index) => placeText(line, field.slots[index]!, align)) ?? [null];
-  if (field.repeatSlot) placed.push(placeText(text, field.repeatSlot, "centre"));
+  const texts: PlacedText[] = [];
+  let tooLong = lines === null;
 
-  const texts = placed.filter((item) => item !== null);
-  return texts.length === placed.length ? { texts } : { texts, problem: "too-long" };
+  lines?.forEach((line, index) => {
+    if (!line) return;
+    const placed = placeText(line, field.slots[index]!, align);
+    if (placed) texts.push(placed);
+    else tooLong = true;
+  });
+  if (field.repeatSlot) {
+    const placed = placeText(text.replace(/\n/g, " "), field.repeatSlot, "centre");
+    if (placed) texts.push(placed);
+    else tooLong = true;
+  }
+  return tooLong ? { texts, problem: "too-long" } : { texts };
 }
 
 function fieldInk(field: Field, values: FormValues): InkName | undefined {

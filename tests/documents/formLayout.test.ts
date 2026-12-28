@@ -98,3 +98,66 @@ describe("PT-08 staff total", () => {
     expect(texts({ ...allScores("5"), score_3: "-" })).not.toContain("65");
   });
 });
+
+describe("multiline fields", () => {
+  const pt06 = bundledFormRepository.getForm("pt06");
+  const outline = pt06.sections.flatMap(({ fields }) => fields).find((f) => f.key === "outline")!;
+  const baselines = outline.slots.map((slot) => slot.baseline - 1.5);
+  const outlineTexts = (value: string) => layoutForm(pt06, { outline: value });
+
+  it("keeps empty lines in the same slot order as the input box", () => {
+    const { texts, problems } = outlineTexts("บรรทัด 1\n\nบรรทัด 3");
+
+    expect(texts).toEqual([
+      { page: 1, x: 102.8, baseline: baselines[0], fontSize: 16, text: "บรรทัด 1" },
+      { page: 1, x: 102.8, baseline: baselines[2], fontSize: 16, text: "บรรทัด 3" },
+    ]);
+    expect(problems).toEqual({});
+  });
+
+  it("keeps one slot per empty line and handles CRLF and stray spaces", () => {
+    const { texts, problems } = outlineTexts("  ก  \r\n\r\n\r\n  ข  ");
+
+    expect(texts).toEqual([
+      { page: 1, x: 102.8, baseline: baselines[0], fontSize: 16, text: "ก" },
+      { page: 1, x: 102.8, baseline: baselines[3], fontSize: 16, text: "ข" },
+    ]);
+    expect(problems).toEqual({});
+  });
+
+  it("wraps long lines first, then honours the following line break", () => {
+    const longLine = "รายละเอียดงานที่ปฏิบัติ ".repeat(6);
+    const { texts, problems } = outlineTexts(`${longLine}\nสรุป`);
+
+    expect(texts.map(({ baseline }) => baseline)).toEqual([
+      baselines[0],
+      baselines[1],
+      baselines[2],
+    ]);
+    expect(texts.at(-1)!.text).toBe("สรุป");
+    expect(problems).toEqual({});
+  });
+
+  it("reports too-long when line breaks and empty lines run out of slots", () => {
+    const { texts, problems } = outlineTexts("ก".repeat(outline.slots.length + 1).split("").join("\n"));
+
+    expect(texts).toEqual([]);
+    expect(problems).toEqual({ outline: "too-long" });
+  });
+
+  it("still collapses line breaks in single-line fields", () => {
+    const { texts, problems } = layoutForm(pt06, { title_th: "  บริษัท   ทดสอบ\n จำกัด " });
+
+    expect(texts).toEqual([
+      { page: 0, x: 141.8, baseline: 660.5, fontSize: 16, text: "บริษัท ทดสอบ จำกัด" },
+    ]);
+    expect(problems).toEqual({});
+  });
+
+  it("reports unsupported characters across lines", () => {
+    const { texts, problems } = outlineTexts("บรรทัด 1\n😀\nบรรทัด 3");
+
+    expect(texts).toEqual([]);
+    expect(problems).toEqual({ outline: "unsupported-character" });
+  });
+});

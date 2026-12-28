@@ -17,8 +17,19 @@ export function normalizeText(text: string): string {
   return text.replace(INVISIBLE_CHARACTERS, "").trim().replace(/\s+/g, " ");
 }
 
+/** Multiline text as it will be printed: line breaks kept, blank lines kept, single spaces per line. */
+export function normalizeMultilineText(text: string): string {
+  return text
+    .replace(INVISIBLE_CHARACTERS, "")
+    .replace(/\r\n?/g, "\n")
+    .trim()
+    .split("\n")
+    .map((line) => line.trim().replace(/\s+/g, " "))
+    .join("\n");
+}
+
 export function isPrintable(text: string): boolean {
-  return [...text].every((character) => advances.has(character));
+  return [...text.replace(/\n/g, "")].every((character) => advances.has(character));
 }
 
 export function textWidth(text: string, fontSize: number): number {
@@ -58,23 +69,38 @@ function takeLine(text: string, slot: Slot): string {
 }
 
 /**
- * Spread text over consecutive slots, one line each. Only the last slot may
- * use a smaller font. Returns null when the text does not fit.
+ * Spread text over consecutive slots, one line each. Explicit line breaks
+ * advance to the next slot so empty lines stay empty, while lines too wide for
+ * a slot still wrap onto following slots. Only the last slot may use a smaller
+ * font. Returns null when the text does not fit; each entry holds the text for
+ * its slot, or null for a blank or unused slot.
  */
-export function splitIntoLines(text: string, slots: Slot[]): string[] | null {
-  const lines: string[] = [];
-  let remaining = text;
+export function splitIntoLines(text: string, slots: Slot[]): (string | null)[] | null {
+  const lines: (string | null)[] = Array(slots.length).fill(null);
+  let slotIndex = 0;
 
-  for (const slot of slots.slice(0, -1)) {
-    if (!remaining) return lines;
-    const line = takeLine(remaining, slot);
-    if (!line) return null;
-    lines.push(line.trim());
-    remaining = remaining.slice(line.length).trim();
+  for (const paragraph of text.split("\n")) {
+    if (!paragraph) {
+      if (slotIndex >= slots.length) return null;
+      slotIndex++;
+      continue;
+    }
+    let remaining = paragraph;
+    while (remaining) {
+      if (slotIndex >= slots.length) return null;
+      const slot = slots[slotIndex]!;
+      if (slotIndex === slots.length - 1) {
+        if (fitFontSize(remaining, slot) === null) return null;
+        lines[slotIndex] = remaining;
+        slotIndex++;
+        break;
+      }
+      const line = takeLine(remaining, slot);
+      if (!line) return null;
+      lines[slotIndex] = line.trim();
+      remaining = remaining.slice(line.length).trim();
+      slotIndex++;
+    }
   }
-
-  const lastSlot = slots.at(-1);
-  if (!remaining) return lines;
-  if (!lastSlot || fitFontSize(remaining, lastSlot) === null) return null;
-  return [...lines, remaining];
+  return lines;
 }

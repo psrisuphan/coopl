@@ -1111,7 +1111,7 @@
         }
       },
       {
-        "text": "บริษัท ทดสอบ จำกัด",
+        "text": "บริษัท ทดสอบ",
         "fontSize": 16.0,
         "centred": false,
         "ink": null,
@@ -1120,6 +1120,18 @@
           "x0": 71.0,
           "x1": 557.0,
           "baseline": 322.7
+        }
+      },
+      {
+        "text": "จำกัด",
+        "fontSize": 16.0,
+        "centred": false,
+        "ink": null,
+        "slot": {
+          "page": 3,
+          "x0": 71.0,
+          "x1": 557.0,
+          "baseline": 338.7
         }
       },
       {

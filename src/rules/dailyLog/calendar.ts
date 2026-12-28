@@ -9,8 +9,17 @@ import {
   weekFrom,
   weekStart,
 } from "@/shared/lib/days";
-import { countWeeks } from "./internship";
+import { countWeeks, isDuringInternship } from "./internship";
 import { holidayName } from "./workdays";
+
+/** Resolve "today" when the link opens, even if the homepage stayed open overnight. */
+export function requestedLogDay(request: string | null, period: InternshipPeriod, now: Day): Day | null {
+  const day = request === "today" ? now : request;
+  if (!day || !/^\d{4}-\d{2}-\d{2}$/.test(day) || !isDuringInternship(day, period)) return null;
+  // Reject impossible dates, including days that Date.parse rolls into the next month.
+  const time = Date.parse(`${day}T00:00:00Z`);
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === day ? day : null;
+}
 
 /** Full weeks, Sunday to Saturday, that cover the internship. */
 export function internshipWeeks(period: InternshipPeriod): Day[][] {

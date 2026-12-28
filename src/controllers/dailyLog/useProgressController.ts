@@ -1,5 +1,6 @@
 import type { LogOwner } from "@/models/dailyLog/LogOwner";
 import { summarizeProgress } from "@/rules/dailyLog/progressSummary";
+import { ROUTES } from "@/shared/config/routes";
 import { today } from "@/shared/lib/days";
 import { formatThaiDateRange } from "@/shared/lib/thaiDate";
 import { useEntriesController } from "./useEntriesController";
@@ -20,6 +21,7 @@ export function useProgressController({ id, period }: LogOwner) {
       totalWorkdays: progress.totalWorkdays,
       recordedDays: entries ? progress.recordedDays : undefined,
     },
+    nextStepTo: entries && progress.phase === "active" ? ROUTES.logDay("today") : ROUTES.dailyLog,
     nextStep: entries ? progress.nextStep : "เปิดบันทึกงาน",
     today: entries ? progress.today : {
       tone: "off" as const,

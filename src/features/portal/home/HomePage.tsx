@@ -3,7 +3,6 @@ import { ButtonLink } from "@/shared/components/Button/ButtonLink";
 import { PageBody } from "@/shared/components/PageBody/PageBody";
 import { PageHero } from "@/shared/components/PageHero/PageHero";
 import { PlannerArt } from "@/shared/components/PlannerArt/PlannerArt";
-import { ROUTES } from "@/shared/config/routes";
 import { SystemCards } from "../cards/SystemCards";
 import styles from "./HomePage.module.css";
 import { InternshipChart, type ChartProgress } from "./InternshipChart";
@@ -15,10 +14,13 @@ interface HomePageProps {
   progress: ChartProgress;
   today: { tone: "done" | "todo" | "off"; text: string };
   nextStep: string;
+  nextStepTo: string;
 }
 
 /** The first page for someone who is signed in. */
-export function HomePage({ profilePrompt, userName, periodText, today, nextStep, progress }: HomePageProps) {
+export function HomePage({
+  profilePrompt, userName, periodText, today, nextStep, nextStepTo, progress,
+}: HomePageProps) {
   return (
     <>
       <PageHero
@@ -29,7 +31,7 @@ export function HomePage({ profilePrompt, userName, periodText, today, nextStep,
       >
         <InternshipChart progress={progress} />
         <div className={styles.action}>
-          <ButtonLink to={ROUTES.dailyLog} icon="edit_calendar">
+          <ButtonLink to={nextStepTo} icon="edit_calendar">
             {nextStep}
           </ButtonLink>
           <p className={styles.today} data-look={today.tone} role="status">

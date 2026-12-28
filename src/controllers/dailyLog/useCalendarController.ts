@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router";
 import type { CalendarView } from "@/models/dailyLog/CalendarView";
 import type { DailyLog } from "@/models/dailyLog/DailyLog";
 import type { LogOwner } from "@/models/dailyLog/LogOwner";
-import { internshipWeeks } from "@/rules/dailyLog/calendar";
+import { internshipWeeks, requestedLogDay } from "@/rules/dailyLog/calendar";
 import { describeWeek } from "@/rules/dailyLog/calendarWeek";
 import { countStatuses } from "@/rules/dailyLog/entries";
 import { clampToPeriod, countWeeks } from "@/rules/dailyLog/internship";
@@ -28,11 +29,28 @@ function scrollToToday() {
 
 /** State and actions of the calendar page. */
 export function useCalendarController({ period }: LogOwner, { entries }: DailyLog) {
-  const currentMonth = monthOf(clampToPeriod(today(), period));
+  const now = today();
+  const currentMonth = monthOf(clampToPeriod(now, period));
+  const [params, setParams] = useSearchParams();
+  const target = requestedLogDay(params.get("day"), period, now);
   const [view, setView] = useState<CalendarView>("month");
   const [month, setMonth] = useState<Month>(currentMonth);
   const [openDay, setOpenDay] = useState<Day | null>(null);
   const [message, setMessage] = useState("");
+
+  // EntriesGate mounts this controller only once the owner's log is available.
+  useEffect(() => {
+    if (!params.has("day")) return;
+    if (target) {
+      setView("month");
+      setMonth(monthOf(target));
+      setMessage("");
+      setOpenDay(target);
+    }
+    const remaining = new URLSearchParams(params);
+    remaining.delete("day");
+    setParams(remaining, { replace: true, preventScrollReset: true });
+  }, [params, setParams, target]);
 
   const isMonth = view === "month";
   const shownRange = isMonth ? monthRange(month) : period;
@@ -60,7 +78,7 @@ export function useCalendarController({ period }: LogOwner, { entries }: DailyLo
     weeks: weeks.map((week) => describeWeek(week, entries, shownDays)),
     recording: summarizeRecording(shownDays, entries),
     statusCounts: countStatuses(shownDays, entries),
-    progress: summarizeProgress(period, entries, today()),
+    progress: summarizeProgress(period, entries, now),
     message,
     openDay,
     open(day: Day) {

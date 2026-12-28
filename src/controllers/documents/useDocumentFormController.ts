@@ -16,10 +16,10 @@ import { usePicturesController } from "./usePicturesController";
  * State and actions of one fill-in document page. We keep only what the user
  * typed; the defaults fill in the rest, even when the profile arrives later.
  */
-export function useDocumentFormController(id: FormId, student?: Student) {
+export function useDocumentFormController(id: FormId, student?: Student, ownerId?: string) {
   const document = documentCatalogService.getDocument(id);
   const form = documentFormService.getForm(id);
-  const [draft] = useState(() => documentFormService.loadDraft(id));
+  const [draft] = useState(() => documentFormService.loadDraft(id, ownerId));
   const [typedValues, setTypedValues] = useState(draft.values);
   const [ink, setInk] = useState(draft.ink);
   const [typedFileName, setTypedFileName] = useState<string | null>(null);
@@ -34,7 +34,8 @@ export function useDocumentFormController(id: FormId, student?: Student) {
   const problems = { ...layout.problems, ...pictureProblems };
   const fileName = typedFileName ?? defaultFileName(document, student);
 
-  useEffect(() => documentFormService.saveDraft(id, { values: typedValues, ink }), [
+  useEffect(() => documentFormService.saveDraft(id, { values: typedValues, ink }, ownerId), [
+    ownerId,
     id,
     typedValues,
     ink,

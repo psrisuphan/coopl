@@ -1,8 +1,8 @@
 import type { DraftRepository } from "@/interfaces/documents/DraftRepository";
 import type { FormId } from "@/models/documents/FormId";
 
-function storageKey(id: FormId): string {
-  return `coopl:draft:${id}`;
+function storageKey(id: FormId, ownerId?: string): string {
+  return `coopl:draft:${ownerId ?? "guest"}:${id}`;
 }
 
 /**
@@ -10,17 +10,17 @@ function storageKey(id: FormId): string {
  * blocked or full, the form still works.
  */
 export const sessionDraftRepository: DraftRepository = {
-  load(id) {
+  load(id, ownerId) {
     try {
-      return JSON.parse(sessionStorage.getItem(storageKey(id)) ?? "{}");
+      return JSON.parse(sessionStorage.getItem(storageKey(id, ownerId)) ?? "{}");
     } catch {
       return {};
     }
   },
 
-  save(id, draft) {
+  save(id, draft, ownerId) {
     try {
-      sessionStorage.setItem(storageKey(id), JSON.stringify(draft));
+      sessionStorage.setItem(storageKey(id, ownerId), JSON.stringify(draft));
     } catch {
       // See the note above.
     }

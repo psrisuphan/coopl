@@ -17,12 +17,12 @@ const INK_LABEL = "สีตัวอักษร";
 
 interface DocumentFormPageProps {
   formId: FormId;
-  /** Fills in the name and student id. */
+  ownerId?: string;
   student?: Student;
 }
 
-export function DocumentFormPage({ formId, student }: DocumentFormPageProps) {
-  const editor = useDocumentFormController(formId, student);
+export function DocumentFormPage({ formId, student, ownerId }: DocumentFormPageProps) {
+  const editor = useDocumentFormController(formId, student, ownerId);
   const { pagesRef, showPageOf } = usePreviewController();
 
   return (

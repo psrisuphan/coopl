@@ -12,8 +12,8 @@ export function createDocumentFormService(forms: FormRepository, drafts: DraftRe
     saveDraft: drafts.save,
 
     /** The saved draft, or an empty one. */
-    loadDraft(id: FormId): Draft {
-      const { values = {}, ink } = drafts.load(id);
+    loadDraft(id: FormId, ownerId?: string): Draft {
+      const { values = {}, ink } = drafts.load(id, ownerId);
       return { values, ink: isInkName(ink) ? ink : DEFAULT_INK };
     },
   };

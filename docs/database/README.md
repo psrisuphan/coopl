@@ -46,8 +46,9 @@ Supabase may suggest granting access to `anon` when a request is refused. Do not
 | `005_supabase_auth.sql` | Links users to Supabase Auth and adds the access rules |
 | `006_internship_details.sql` | Adds optional company, supervisor, academic and working hour fields with owner access |
 | `007_working_days.sql` | Adds an optional recurring work schedule with owner-only access |
+| `008_company_address_and_daily_details.sql` | Adds six PT-04 address fields and optional daily times and issues for PT-02 |
 
-Never edit a migration that production has already run; add a new file. Apply 007 before enabling schedule updates on a database running 001–006.
+Never edit a migration that production has already run; add a new file. Apply through 008 before deploying the new profile and log queries.
 
 ## Tests
 

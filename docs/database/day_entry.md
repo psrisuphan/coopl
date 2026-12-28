@@ -13,6 +13,9 @@ The daily log: one row per user and day. A day without a row has not been record
 | `note` | `text` | No | `''` | What the user did. May contain line breaks |
 | `created_at` | `timestamptz` | No | `now()` | When the row was created |
 | `updated_at` | `timestamptz` | No | `now()` | When the row last changed; set by a trigger |
+| `start_time` | `time without time zone` | Yes | | Local shift start |
+| `end_time` | `time without time zone` | Yes | | Local shift end. An earlier time means the next day |
+| `issues` | `text` | Yes | | Problems and solutions for PT-02 |
 
 ### Status
 

@@ -207,3 +207,29 @@ it(
     }
   }),
 );
+
+it(
+  "keeps structured addresses and daily details private and preserves legacy data",
+  asVisitor(async (visitor) => {
+    const first = await visitor.signUp("daily-details");
+    await visitor.addEntry(first.userId);
+    await visitor.query("update app_user set company_address = 'เดิม', company_postcode = '10110'");
+    const read = () => visitor.query("select start_time, end_time, issues from day_entry");
+    expect(await read()).toEqual([{ start_time: null, end_time: null, issues: null }]);
+    await visitor.query(`update app_user set company_address_no = '12/5', company_road = 'สุขุมวิท',
+      company_soi = '11', company_subdistrict = 'คลองเตย', company_district = 'วัฒนา',
+      company_province = 'กรุงเทพฯ'`);
+    await visitor.query("update day_entry set start_time = '22:30', end_time = '06:00', issues = 'ทดสอบ'");
+    await visitor.signUp("other-student");
+    expect(await read()).toEqual([]);
+    expect(await visitor.change("update day_entry set issues = null")).toBe(0);
+    expect(await visitor.change("update app_user set company_road = null where id = $1", [first.userId])).toBe(0);
+    await visitor.become(first);
+    expect(await read()).toEqual([{ start_time: "22:30:00", end_time: "06:00:00", issues: "ทดสอบ" }]);
+    expect(await visitor.query("select company_address, company_postcode, company_road from app_user"))
+      .toEqual([{ company_address: "เดิม", company_postcode: "10110", company_road: "สุขุมวิท" }]);
+    await visitor.becomeAnonymous();
+    expect(await visitor.isRefused("select company_road from app_user")).toBe(true);
+    expect(await visitor.isRefused("select issues from day_entry")).toBe(true);
+  }),
+);

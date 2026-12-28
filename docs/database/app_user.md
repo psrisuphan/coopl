@@ -31,6 +31,12 @@ One row per user: the linked Google account and the internship profile.
 | `advisor_name` | `text` | Yes | | University advisor |
 | `working_hours` | `text` | Yes | | Normal hours, e.g. 08:30-17:30 |
 | `working_days` | `text` | Yes | | Confirmed weekday digits, Sunday 0 through Saturday 6. Null uses Monday–Friday |
+| `company_address_no` | `text` | Yes | | PT-04 เลขที่ |
+| `company_road` | `text` | Yes | | PT-04 ถนน |
+| `company_soi` | `text` | Yes | | PT-04 ซอย |
+| `company_subdistrict` | `text` | Yes | | PT-04 ตำบล/แขวง |
+| `company_district` | `text` | Yes | | PT-04 อำเภอ/เขต |
+| `company_province` | `text` | Yes | | PT-04 จังหวัด |
 
 The site treats a profile as complete when both internship dates are set.
 
@@ -55,7 +61,7 @@ The site treats a profile as complete when both internship dates are set.
 | Update | Own row, only the profile columns below | No |
 | Delete | No | No |
 
-Editable columns: `prefix_th`, `first_name_th`, `last_name_th`, `student_id`, `internship_start`, `internship_end` and all optional columns from `company_th` through `working_days`.
+Editable columns: `prefix_th`, `first_name_th`, `last_name_th`, `student_id`, `internship_start`, `internship_end` and all optional columns from `company_th` through `company_province`.
 
 Policies: `app_user_select_own` and `app_user_update_own`, both requiring `auth_user_id = auth.uid()`.
 

@@ -15,7 +15,7 @@ GET /rest/v1/app_user
 
 | Name | Value |
 |---|---|
-| `select` | `internship_start,internship_end,prefix_th,first_name_th,last_name_th,student_id,company_th,company_en,company_address,company_postcode,department,job_position,supervisor_name,supervisor_position,academic_year,semester,advisor_name,working_hours,id,name,email` |
+| `select` | `internship_start,internship_end,prefix_th,first_name_th,last_name_th,student_id,company_th,company_en,company_address,company_postcode,department,job_position,supervisor_name,supervisor_position,academic_year,semester,advisor_name,working_hours,working_days,id,name,email` |
 | `auth_user_id` | `eq.<auth user ID>` |
 
 The header `Accept: application/vnd.pgrst.object+json` requests one object instead of a list.
@@ -46,6 +46,7 @@ The header `Accept: application/vnd.pgrst.object+json` requests one object inste
   "semester": null,
   "advisor_name": null,
   "working_hours": null,
+  "working_days": null,
   "id": "3f0c6a52-6a0e-4f0e-9a51-0d6f7a2b8c11",
   "name": "Somchai Jaidee",
   "email": "somchai@example.com"

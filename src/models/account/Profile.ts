@@ -11,6 +11,7 @@ export const INTERNSHIP_FIELDS = [
   "semester",
   "advisorName",
   "workingHours",
+  "workingDays",
 ] as const;
 
 export type InternshipDetails = Partial<Record<(typeof INTERNSHIP_FIELDS)[number], string>>;

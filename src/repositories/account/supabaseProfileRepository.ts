@@ -25,6 +25,7 @@ const DETAIL_COLUMNS: Record<keyof ProfileDetails, string> = {
   semester: "semester",
   advisorName: "advisor_name",
   workingHours: "working_hours",
+  workingDays: "working_days",
 };
 const COLUMNS: Record<keyof Profile, string> = {
   ...DETAIL_COLUMNS,
@@ -38,7 +39,10 @@ type Row = Record<string, string | null>;
 
 function toProfile(row: Row): Profile {
   const entries = Object.entries(COLUMNS).map(([key, column]) => [key, row[column] ?? ""]);
-  return Object.fromEntries(entries) as Profile;
+  const profile = Object.fromEntries(entries) as Profile;
+  // Undefined means unconfirmed. An empty selection in the editor is invalid.
+  if (row.working_days == null) delete profile.workingDays;
+  return profile;
 }
 
 /** The database stores an empty value as null. */

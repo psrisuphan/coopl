@@ -8,12 +8,22 @@ export const MAX_LENGTHS = { prefix: 30, firstName: 100, lastName: 100, studentI
 export function findProfileProblem(details: ProfileDetails): ProfileProblem | null {
   const { internshipStart, internshipEnd } = details;
   if (!internshipStart || !internshipEnd) return "missing-period";
-  // Dates in this format sort in calendar order.
-  return internshipEnd < internshipStart ? "end-before-start" : null;
+  if (internshipEnd < internshipStart) return "end-before-start";
+  const days = details.workingDays;
+  if (days !== undefined && (!days || !/^0?1?2?3?4?5?6?$/.test(days))) return "invalid-working-days";
+  return null;
 }
 
 export function isProfileComplete(profile: ProfileDetails): boolean {
-  return findProfileProblem(profile) === null;
+  // Only the dates determine whether setup is required.
+  const problem = findProfileProblem(profile);
+  return problem !== "missing-period" && problem !== "end-before-start";
+}
+
+/** Toggling a weekday preserves the canonical order used in the profile. */
+export function toggleWeekday(days: string, weekday: number): string {
+  const digit = String(weekday);
+  return days.includes(digit) ? days.replace(digit, "") : [...days, digit].sort().join("");
 }
 
 /** Name to print on documents, without the prefix, as in the original app. */

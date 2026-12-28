@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { toLogOwner } from "@/app/routes/toLogOwner";
 import type { Profile } from "@/models/account/Profile";
-import { displayName, findProfileProblem, tidyDetails } from "@/rules/account/profileRules";
+import { displayName, findProfileProblem, isProfileComplete, profileChanges, tidyDetails, toggleWeekday } from "@/rules/account/profileRules";
 
 const profile: Profile = {
   id: "1",
@@ -41,4 +42,27 @@ it("saves only the editable details, without spaces around them", () => {
 
   expect(details.firstName).toBe("สมชาย");
   expect(details).not.toHaveProperty("email");
+});
+
+describe("working days", () => {
+  it("uses the default without confirming it during a personal edit", () => {
+    expect(toLogOwner(profile)?.workingDays).toBe("12345");
+    expect(profileChanges(profile, { ...profile, firstName: "ใหม่" })).toEqual({ firstName: "ใหม่" });
+    const confirmed = { ...profile, workingDays: "12345" };
+    expect(profileChanges(profile, confirmed)).toEqual({ workingDays: "12345" });
+    expect(profileChanges(confirmed, { ...confirmed, companyTh: "Test" })).toEqual({ companyTh: "Test" });
+    expect(toLogOwner({ ...profile, workingDays: "23456" })?.workingDays).toBe("23456");
+  });
+
+  it("keeps weekday digits sorted and unique", () => {
+    expect(toggleWeekday("12345", 1)).toBe("2345");
+    expect(toggleWeekday("2345", 6)).toBe("23456");
+    expect(toggleWeekday("23456", 0)).toBe("023456");
+  });
+
+  it.each(["", "11", "21", "7", "abc"])("rejects %j without requiring setup again", (workingDays) => {
+    const details = { ...profile, workingDays };
+    expect(findProfileProblem(details)).toBe("invalid-working-days");
+    expect(isProfileComplete(details)).toBe(true);
+  });
 });

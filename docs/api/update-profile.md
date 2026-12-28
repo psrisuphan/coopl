@@ -22,7 +22,7 @@ The header `Prefer: return=representation` asks for the saved row.
 
 ## Request
 
-Only changed fields are sent. Omitted fields are preserved, including optional internship details from `company_th` through `working_hours`. `null` clears a value.
+Only changed fields are sent. Omitted fields are preserved, including optional internship details from `company_th` through `working_days`. `null` clears a value.
 
 ```json
 {
@@ -45,6 +45,9 @@ Only changed fields are sent. Omitted fields are preserved, including optional i
 | `department`, `job_position`, `supervisor_position` | At most 100 characters | |
 | `supervisor_name`, `advisor_name` | At most 150 characters | |
 | `academic_year`, `semester`, `working_hours` | Up to 4, 20 and 30 characters respectively | |
+| `working_days` | At least one day when selected | Null or ascending, unique digits from 0 to 6 |
+
+Sunday is 0 and Saturday is 6. A null schedule uses Monday–Friday without confirming it. Saving `"12345"` confirms that default. Saving `"23456"` selects Tuesday–Saturday. Schedule changes apply to the entire internship and preserve all daily entries.
 
 The site removes spaces around text before saving.
 
@@ -56,6 +59,6 @@ The site removes spaces around text before saving.
 
 | Code | Cause |
 |---|---|
-| `23514` | The end date is before the start date |
+| `23514` | The dates or working days are invalid |
 | `42501` | Not signed in, or the body contains a column that is not editable |
 | `PGRST116` | The user has no row |

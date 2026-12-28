@@ -6,6 +6,9 @@ export type Day = string;
 
 export const DAYS_PER_WEEK = 7;
 
+/** Sorted weekday digits in the same order as weekdayOf (Sunday = 0). */
+export const DEFAULT_WORKING_DAYS = "12345";
+
 const DAY_IN_MS = 24 * 60 * 60 * 1000;
 const TIME_ZONE = "Asia/Bangkok";
 

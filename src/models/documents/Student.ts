@@ -6,6 +6,12 @@ export interface Student {
   companyTh?: string;
   companyEn?: string;
   companyAddress?: string;
+  companyAddressNo?: string;
+  companyRoad?: string;
+  companySoi?: string;
+  companySubdistrict?: string;
+  companyDistrict?: string;
+  companyProvince?: string;
   companyPostcode?: string;
   jobPosition?: string;
   supervisorName?: string;

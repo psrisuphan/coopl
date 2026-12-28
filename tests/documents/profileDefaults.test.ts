@@ -8,6 +8,8 @@ const profile = {
   internshipStart: "2026-01-01", internshipEnd: "2026-04-01",
   prefix: "", firstName: "", lastName: "", studentId: "",
   companyTh: "บริษัท ตัวอย่าง", companyEn: "Example", companyAddress: "กรุงเทพฯ",
+  companyAddressNo: "12/5", companyRoad: "สุขุมวิท", companySoi: "11",
+  companySubdistrict: "คลองเตย", companyDistrict: "วัฒนา", companyProvince: "กรุงเทพฯ",
   companyPostcode: "10110", supervisorName: "สมชาย", supervisorPosition: "หัวหน้า",
   jobPosition: "นิสิต", academicYear: "2569", workingHours: "08:30-17:30",
   advisorName: "อาจารย์", semester: "2", department: "ไอที",
@@ -23,6 +25,8 @@ const expected: Record<FormId, Record<string, string>> = {
   pt03: { company },
   pt04: {
     company_th: company, company_en: "Example", addr_postcode: "10110",
+    addr_no: "12/5", addr_road: "สุขุมวิท", addr_soi: "11",
+    addr_subdistrict: "คลองเตย", addr_district: "วัฒนา", addr_province: "กรุงเทพฯ",
     sup_name: "สมชาย", sup_position: "หัวหน้า", job_position: "นิสิต",
   },
   pt05: { company, ...supervisor },
@@ -58,4 +62,12 @@ it("uses the supervisor position and normal hours for PT-02", () => {
     name: "", studentId: "", year: "2569", workplace: "Example",
     supervisor: "สมชาย", position: "หัวหน้า", hours: "08:30-17:30",
   });
+});
+
+it("leaves unknown PT-04 parts blank even with a saved free-text address", () => {
+  const student = documentStudent({ ...profile, companySoi: "", companyRoad: undefined });
+  const values = defaultValues(bundledFormRepository.getForm("pt04"), student);
+  expect(values).not.toHaveProperty("addr_soi");
+  expect(values).not.toHaveProperty("addr_road");
+  expect(values.addr_postcode).toBe("10110");
 });

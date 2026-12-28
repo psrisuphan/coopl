@@ -77,6 +77,23 @@ export function ProfileForm({ form, focusCompany }: ProfileFormProps) {
             <TextField label="ชื่อสถานประกอบการ (ไทย)" maxLength={200} {...field("companyTh")} />
             <TextField label="ชื่อสถานประกอบการ (อังกฤษ)" maxLength={200} {...field("companyEn")} />
             <TextField label="ที่อยู่สถานประกอบการ" maxLength={500} {...field("companyAddress")} />
+            <details className={styles.address}>
+              <summary>รายละเอียดที่อยู่สำหรับ PT-04</summary>
+              <div className={styles.details}>
+                <FieldRow>
+                  <TextField label="เลขที่" maxLength={100} {...field("companyAddressNo")} />
+                  <TextField label="ถนน" maxLength={100} {...field("companyRoad")} />
+                </FieldRow>
+                <FieldRow>
+                  <TextField label="ซอย" maxLength={100} {...field("companySoi")} />
+                  <TextField label="ตำบล/แขวง" maxLength={100} {...field("companySubdistrict")} />
+                </FieldRow>
+                <FieldRow>
+                  <TextField label="อำเภอ/เขต" maxLength={100} {...field("companyDistrict")} />
+                  <TextField label="จังหวัด" maxLength={100} {...field("companyProvince")} />
+                </FieldRow>
+              </div>
+            </details>
             <FieldRow>
               <TextField label="รหัสไปรษณีย์" maxLength={10} {...field("companyPostcode")} />
               <TextField label="เวลาเข้า–ออกงานปกติ" placeholder="08:30-17:30" maxLength={30} {...field("workingHours")} />

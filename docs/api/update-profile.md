@@ -22,7 +22,7 @@ The header `Prefer: return=representation` asks for the saved row.
 
 ## Request
 
-Only changed fields are sent. Omitted fields are preserved, including optional internship details from `company_th` through `working_days`. `null` clears a value.
+Only changed fields are sent. Omitted fields are preserved, including optional internship and address details. `null` clears a value.
 
 ```json
 {
@@ -42,6 +42,7 @@ Only changed fields are sent. Omitted fields are preserved, including optional i
 | `first_name_th`, `last_name_th` | At most 100 characters | |
 | `company_th`, `company_en` | At most 200 characters | |
 | `company_address`, `company_postcode` | Up to 500 and 10 characters respectively | |
+| `company_address_no`, `company_road`, `company_soi`, `company_subdistrict`, `company_district`, `company_province` | At most 100 characters each | |
 | `department`, `job_position`, `supervisor_position` | At most 100 characters | |
 | `supervisor_name`, `advisor_name` | At most 150 characters | |
 | `academic_year`, `semester`, `working_hours` | Up to 4, 20 and 30 characters respectively | |

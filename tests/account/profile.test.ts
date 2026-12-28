@@ -67,3 +67,9 @@ describe("working days", () => {
     expect(isProfileComplete(details)).toBe(true);
   });
 });
+
+it("sends only edited address parts, including an intentional clear", () => {
+  const before = { ...profile, companyAddress: "เดิม", companySoi: "4", companyPostcode: "10110" };
+  expect(profileChanges(before, { ...before, companySoi: "", companyRoad: "  สุขุมวิท  " }))
+    .toEqual({ companySoi: "", companyRoad: "สุขุมวิท" });
+});

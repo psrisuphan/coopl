@@ -43,6 +43,7 @@
         },
         {
           "key": "addr_no",
+          "studentKey": "companyAddressNo",
           "label": "เลขที่",
           "kind": "text",
           "slots": [
@@ -56,6 +57,7 @@
         },
         {
           "key": "addr_road",
+          "studentKey": "companyRoad",
           "label": "ถนน",
           "kind": "text",
           "slots": [
@@ -70,6 +72,7 @@
         },
         {
           "key": "addr_soi",
+          "studentKey": "companySoi",
           "label": "ซอย",
           "kind": "text",
           "slots": [
@@ -83,6 +86,7 @@
         },
         {
           "key": "addr_subdistrict",
+          "studentKey": "companySubdistrict",
           "label": "ตำบล/แขวง",
           "kind": "text",
           "slots": [
@@ -97,6 +101,7 @@
         },
         {
           "key": "addr_district",
+          "studentKey": "companyDistrict",
           "label": "อำเภอ/เขต",
           "kind": "text",
           "slots": [
@@ -110,6 +115,7 @@
         },
         {
           "key": "addr_province",
+          "studentKey": "companyProvince",
           "label": "จังหวัด",
           "kind": "text",
           "slots": [

@@ -26,6 +26,14 @@ it("asks only for dates and agreement during setup", () => {
   expect(html).not.toContain("Company");
 });
 
+it("explains document autofill and lets students defer company details", () => {
+  const student = { ...account, profile: { ...account.profile, companyTh: "" } };
+  const html = renderToStaticMarkup(createElement(InternshipPrompt, { account: student }));
+  expect(html).toContain("ระบบจะเติมให้ในเอกสารที่เกี่ยวข้อง");
+  expect(html).toContain("เพิ่มข้อมูลบริษัท");
+  expect(html).toContain("ไว้ทีหลัง");
+});
+
 it("shows the default workweek in settings without a confirmation step or schedule prompt", () => {
   const returning = {
     ...account,

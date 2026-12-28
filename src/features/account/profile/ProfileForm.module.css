@@ -66,6 +66,12 @@
   border-radius: var(--radius-card);
 }
 
+.prompt p {
+  flex: 1 1 18rem;
+  margin: 0;
+  font-size: var(--text-small);
+}
+
 .weekdays {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(3.35rem, 1fr));

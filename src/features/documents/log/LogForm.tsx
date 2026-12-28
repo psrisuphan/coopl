@@ -1,3 +1,4 @@
+import { DraftBar } from "../form/DraftBar";
 import { useLogFormController, type LogFormProps } from "@/controllers/documents/useLogFormController";
 import firstSheet from "@/data/documents/forms/pt02/page-1.png";
 import nextSheet from "@/data/documents/forms/pt02/page-2.png";
@@ -20,6 +21,7 @@ export function LogForm(props: LogFormProps) {
   return (
     <>
       <h1 className={styles.title}>CPE-PT-02 · ตารางบันทึกการปฏิบัติงาน</h1>
+      <DraftBar {...form.draft} onDelete={form.reset} />
       <div className={styles.columns}>
         <div className={styles.fields}>
           <Panel title="ช่วงวันที่" note={`${form.dayOptions.length} วัน`}>

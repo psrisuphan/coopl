@@ -1,31 +1,31 @@
 import { useMemo, useState } from "react";
 import { createDownloadHandler } from "@/handlers/documents/downloadHandler";
 import type { DownloadStatus } from "@/models/documents/DownloadStatus";
-import type { InkName } from "@/models/documents/InkName";
-import type { LogDetails, LogEdits, LogRecord, LogRow } from "@/models/documents/LogForm";
-import { layoutLogForm, selectLogRows } from "@/rules/documents/logForm";
-import { DEFAULT_INK, INKS } from "@/rules/documents/inks";
+import type { LogDetails, LogRecord, LogRow } from "@/models/documents/LogForm";
+import { layoutLogForm, selectLogRows, readLogDraft } from "@/rules/documents/logForm";
+import { INKS } from "@/rules/documents/inks";
 import { formatThaiDateWithWeekday } from "@/shared/lib/thaiDate";
+import { useDraftController } from "./useDraftController";
 
 export interface LogFormProps {
+  ownerId: string;
   records: LogRecord[];
   defaults: LogDetails;
   period: { start: string; end: string };
 }
 
 /** Edits belong to this export only. Date keys keep them attached when the range changes. */
-export function useLogFormController({ records, defaults, period }: LogFormProps) {
-  // Follow changes in profile dates until the student edits that bound for this export.
-  const [startOverride, setStart] = useState<string>();
-  const [endOverride, setEnd] = useState<string>();
-  const start = startOverride ?? period.start;
-  const end = endOverride ?? period.end;
-  const [overrides, setOverrides] = useState<Partial<LogDetails>>({});
-  const details = useMemo(() => ({ ...defaults, ...overrides }), [defaults, overrides]);
-  const [edits, setEdits] = useState<LogEdits>({});
+export function useLogFormController({ records, defaults, period, ownerId }: LogFormProps) {
+  const draft = useDraftController("pt02", ownerId);
+  const { values, setValues, ink, setInk } = draft;
+  const start = values.start ?? period.start;
+  const end = values.end ?? period.end;
+  const { details, edits } = useMemo(() => readLogDraft(values, defaults, records), [values, defaults, records]);
+  function edit(key: string, value: string) {
+    setValues(old => ({ ...old, [key]: value }));
+  }
   const [selected, setSelected] = useState("");
   const [page, setPage] = useState(0);
-  const [ink, setInk] = useState<InkName>(DEFAULT_INK);
   const [status, setStatus] = useState<DownloadStatus>("idle");
 
   const rows = useMemo(
@@ -42,6 +42,12 @@ export function useLogFormController({ records, defaults, period }: LogFormProps
     .filter(Boolean).join("_");
 
   return {
+    draft: draft.controls,
+    reset() {
+      draft.clear();
+      setSelected("");
+      setPage(0);
+    },
     start, end, rangeError, current, ink, setInk, status, count, setPage,
     page: visiblePage,
     preview: {
@@ -54,8 +60,8 @@ export function useLogFormController({ records, defaults, period }: LogFormProps
     },
     errors: result.errors,
     dayOptions: rows.map(({ day }) => ({ value: day, label: formatThaiDateWithWeekday(day) })),
-    changeStart(value: string) { setStart(value); setSelected(""); setPage(0); },
-    changeEnd(value: string) { setEnd(value); setSelected(""); setPage(0); },
+    changeStart(value: string) { edit("start", value); setSelected(""); setPage(0); },
+    changeEnd(value: string) { edit("end", value); setSelected(""); setPage(0); },
     selectDay(day: string) {
       setSelected(day);
       setPage(result.rowPages[rows.findIndex((row) => row.day === day)] ?? 0);
@@ -65,7 +71,7 @@ export function useLogFormController({ records, defaults, period }: LogFormProps
         value: details[key],
         onChange(value: string) {
           if (key === "year" || key === "workplace") setPage(0);
-          setOverrides((old) => ({ ...old, [key]: value }));
+          edit(key, value);
         },
       };
     },
@@ -74,9 +80,7 @@ export function useLogFormController({ records, defaults, period }: LogFormProps
         value: current?.[key] ?? "",
         onChange(value: string) {
           if (!current) return;
-          setEdits((old) => ({
-            ...old, [current.day]: { ...old[current.day], [key]: value },
-          }));
+          edit(`${current.day}:${key}`, value);
           setPage(result.rowPages[index] ?? 0);
         },
       };

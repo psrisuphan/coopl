@@ -22,6 +22,7 @@ export function LogFormRoute({ log, profile }: { log: DailyLog; profile: Profile
       <PageTitle>CPE-PT-02 · ตารางบันทึกการปฏิบัติงาน</PageTitle>
       <Tabs label="รูปแบบการส่งออก" tabs={EXPORT_TABS} />
       <LogForm
+        ownerId={profile.id}
         records={records}
         defaults={logDefaults(profile)}
         period={{ start: profile.internshipStart, end: profile.internshipEnd }}

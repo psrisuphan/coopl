@@ -1,8 +1,25 @@
+import type { FormValues } from "@/models/documents/FormValues";
 import type { FormLayout, PlacedText } from "@/models/documents/FormLayout";
 import type { LogDetails, LogEdits, LogRecord, LogRow } from "@/models/documents/LogForm";
 import { toBuddhistYear } from "@/shared/lib/thaiDate";
 import { placeText } from "./placement";
 import { isPrintable, normalizeText, textWidth } from "./textFitting";
+
+/** Apply explicit edits only to rows still present in the current log. */
+export function readLogDraft(values: FormValues, defaults: LogDetails, records: LogRecord[]) {
+  const details = { ...defaults };
+  for (const key of Object.keys(defaults) as (keyof LogDetails)[]) {
+    details[key] = values[key] ?? defaults[key];
+  }
+  const edits: LogEdits = {};
+  for (const { day } of records) {
+    for (const key of ["description", "issues", "hours"] as const) {
+      const value = values[`${day}:${key}`];
+      if (value !== undefined) (edits[day] ??= {})[key] = value;
+    }
+  }
+  return { details, edits };
+}
 
 export function selectLogRows(
   records: LogRecord[], start: string, end: string, hours: string, edits: LogEdits,

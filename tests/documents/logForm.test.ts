@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { PDFArray, PDFDocument } from "pdf-lib";
 import { expect, it } from "vitest";
 import { describeEntry } from "@/rules/dailyLog/entries";
-import { layoutLogForm, selectLogRows } from "@/rules/documents/logForm";
+import { layoutLogForm, readLogDraft, selectLogRows } from "@/rules/documents/logForm";
 import { textWidth } from "@/rules/documents/textFitting";
 import { writePdf } from "@/services/documents/pdfWriter";
 
@@ -123,4 +123,15 @@ it("prefers date edits, then saved hours and issues, then defaults for workdays 
   expect(selectLogRows(saved, "", records[0]!.day, details.hours, edits)[0])
     .toMatchObject({ hours: "", issues: "เฉพาะเอกสาร" });
   expect(saved[0]).toMatchObject({ hours: "22:00-06:00", issues: "ตรวจสอบ\nแก้ไข" });
+});
+
+it("restores explicit export overrides over current records without reviving removed days", () => {
+  const restored = readLogDraft({
+    name: "", "2026-12-01:hours": "", "2026-12-01:issues": "แก้แล้ว",
+    "2026-12-02:description": "deleted",
+  }, details, records.slice(0, 1));
+  expect(restored.details).toEqual({ ...details, name: "" });
+  expect(restored.edits).toEqual({ "2026-12-01": { hours: "", issues: "แก้แล้ว" } });
+  expect(selectLogRows(records.slice(0, 1), "", "", details.hours, restored.edits))
+    .toEqual([{ day: "2026-12-01", description: "งานวันที่ 1", hours: "", issues: "แก้แล้ว" }]);
 });

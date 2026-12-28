@@ -15,8 +15,11 @@ export interface LogFormProps {
 
 /** Edits belong to this export only. Date keys keep them attached when the range changes. */
 export function useLogFormController({ records, defaults, period }: LogFormProps) {
-  const [start, setStart] = useState(period.start);
-  const [end, setEnd] = useState(period.end);
+  // Follow changes in profile dates until the student edits that bound for this export.
+  const [startOverride, setStart] = useState<string>();
+  const [endOverride, setEnd] = useState<string>();
+  const start = startOverride ?? period.start;
+  const end = endOverride ?? period.end;
   const [overrides, setOverrides] = useState<Partial<LogDetails>>({});
   const details = useMemo(() => ({ ...defaults, ...overrides }), [defaults, overrides]);
   const [edits, setEdits] = useState<LogEdits>({});

@@ -22,7 +22,7 @@ The header `Prefer: return=representation` asks for the saved row.
 
 ## Request
 
-The site always sends every editable column. `null` clears a value.
+Only changed fields are sent. Omitted fields are preserved, including optional internship details from `company_th` through `working_hours`. `null` clears a value.
 
 ```json
 {
@@ -40,6 +40,11 @@ The site always sends every editable column. `null` clears a value.
 | `internship_start`, `internship_end` | Both required; the end is not before the start | The end is not before the start |
 | `prefix_th`, `student_id` | At most 30 characters | |
 | `first_name_th`, `last_name_th` | At most 100 characters | |
+| `company_th`, `company_en` | At most 200 characters | |
+| `company_address`, `company_postcode` | Up to 500 and 10 characters respectively | |
+| `department`, `job_position`, `supervisor_position` | At most 100 characters | |
+| `supervisor_name`, `advisor_name` | At most 150 characters | |
+| `academic_year`, `semester`, `working_hours` | Up to 4, 20 and 30 characters respectively | |
 
 The site removes spaces around text before saving.
 

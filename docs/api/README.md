@@ -35,6 +35,7 @@ The client library adds these to every `/rest/v1` request:
 
 - Dates are `YYYY-MM-DD`.
 - IDs are UUIDs.
+- Profile updates can include optional internship details after migration 006. Omitted fields stay unchanged.
 - An empty profile value is `null` in the database and an empty string in the front end.
 
 ## Errors

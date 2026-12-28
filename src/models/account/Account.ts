@@ -7,6 +7,7 @@ interface UnavailableAccount {
 
 interface LoadingAccount {
   status: "loading";
+  userId?: string;
 }
 
 interface SignedOutAccount {
@@ -18,11 +19,13 @@ interface SignedOutAccount {
 /** Signed in, but the profile could not be loaded. */
 interface FailedAccount {
   status: "failed";
+  userId: string;
   retry: () => void;
 }
 
 interface SignedInState {
   status: "signed-in";
+  userId: string;
   profile: Profile;
   saveProfile: (details: ProfileDetails) => Promise<void>;
 }

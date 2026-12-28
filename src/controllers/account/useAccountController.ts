@@ -7,7 +7,7 @@ import type { Profile } from "@/models/account/Profile";
 export function useAccountController(signInFailed: boolean): Account {
   // undefined until we know whether someone is signed in
   const [userId, setUserId] = useState<string | null>();
-  const [profile, setProfile] = useState<Profile | null>(null);
+  const [loadedAccount, setLoadedAccount] = useState<{ userId: string; profile: Profile } | null>(null);
   const [hasFailed, setHasFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const isAvailable = accountService.isSignInAvailable();
@@ -18,13 +18,13 @@ export function useAccountController(signInFailed: boolean): Account {
   );
 
   useEffect(() => {
-    setProfile(null);
+    setLoadedAccount(null);
     setHasFailed(false);
     if (!userId) return;
 
     let isCurrent = true;
     accountService.openAccount(userId).then(
-      (loaded) => isCurrent && setProfile(loaded),
+      (loaded) => isCurrent && setLoadedAccount({ userId, profile: loaded }),
       (error) => {
         console.error(error);
         if (isCurrent) setHasFailed(true);
@@ -38,13 +38,19 @@ export function useAccountController(signInFailed: boolean): Account {
   function currentState(): AccountState {
     if (!isAvailable) return { status: "unavailable" };
     if (userId === null) return { status: "signed-out", signInFailed };
-    if (hasFailed) return { status: "failed", retry: () => setAttempt((count) => count + 1) };
-    if (!userId || !profile) return { status: "loading" };
+    if (userId && hasFailed) {
+      return { status: "failed", userId, retry: () => setAttempt((count) => count + 1) };
+    }
+    if (!userId || loadedAccount?.userId !== userId) return { status: "loading", userId };
+    const { profile } = loadedAccount;
     return {
       status: "signed-in",
+      userId,
       profile,
-      saveProfile: async (details) =>
-        setProfile(await accountService.updateProfile(userId, details)),
+      saveProfile: async (details) => {
+        const saved = await accountService.updateProfile(userId, details, profile);
+        setLoadedAccount((current) => current?.userId === userId ? { userId, profile: saved } : current);
+      },
     };
   }
 

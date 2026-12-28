@@ -34,7 +34,7 @@ export function useProfileFormController(
   return {
     /** Props of the control for one part of the profile. */
     field: (key: keyof ProfileDetails) => ({
-      value: details[key],
+      value: details[key] ?? "",
       onChange: (value: string) => change(key, value),
     }),
     maxLengths: MAX_LENGTHS,

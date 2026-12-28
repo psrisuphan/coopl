@@ -1,5 +1,22 @@
+export const INTERNSHIP_FIELDS = [
+  "companyTh",
+  "companyEn",
+  "companyAddress",
+  "companyPostcode",
+  "department",
+  "jobPosition",
+  "supervisorName",
+  "supervisorPosition",
+  "academicYear",
+  "semester",
+  "advisorName",
+  "workingHours",
+] as const;
+
+export type InternshipDetails = Partial<Record<(typeof INTERNSHIP_FIELDS)[number], string>>;
+
 /** The part of a profile that its owner can edit. Dates are "YYYY-MM-DD". */
-export interface ProfileDetails {
+export interface ProfileDetails extends InternshipDetails {
   internshipStart: string;
   internshipEnd: string;
   prefix: string;

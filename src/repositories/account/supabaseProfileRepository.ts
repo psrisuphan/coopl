@@ -13,6 +13,18 @@ const DETAIL_COLUMNS: Record<keyof ProfileDetails, string> = {
   firstName: "first_name_th",
   lastName: "last_name_th",
   studentId: "student_id",
+  companyTh: "company_th",
+  companyEn: "company_en",
+  companyAddress: "company_address",
+  companyPostcode: "company_postcode",
+  department: "department",
+  jobPosition: "job_position",
+  supervisorName: "supervisor_name",
+  supervisorPosition: "supervisor_position",
+  academicYear: "academic_year",
+  semester: "semester",
+  advisorName: "advisor_name",
+  workingHours: "working_hours",
 };
 const COLUMNS: Record<keyof Profile, string> = {
   ...DETAIL_COLUMNS,
@@ -30,9 +42,12 @@ function toProfile(row: Row): Profile {
 }
 
 /** The database stores an empty value as null. */
-function toRow(details: ProfileDetails): Row {
+function toRow(details: Partial<ProfileDetails>): Row {
   const keys = Object.keys(DETAIL_COLUMNS) as (keyof ProfileDetails)[];
-  return Object.fromEntries(keys.map((key) => [DETAIL_COLUMNS[key], details[key] || null]));
+  return Object.fromEntries(
+    keys.filter((key) => details[key] !== undefined)
+      .map((key) => [DETAIL_COLUMNS[key], details[key] || null]),
+  );
 }
 
 export const supabaseProfileRepository: ProfileRepository = {

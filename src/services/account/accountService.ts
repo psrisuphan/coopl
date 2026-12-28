@@ -1,7 +1,7 @@
 import type { AuthRepository } from "@/interfaces/account/AuthRepository";
 import type { ProfileRepository } from "@/interfaces/account/ProfileRepository";
 import type { Profile, ProfileDetails } from "@/models/account/Profile";
-import { findProfileProblem, tidyDetails } from "@/rules/account/profileRules";
+import { findProfileProblem, profileChanges, tidyDetails } from "@/rules/account/profileRules";
 
 export function createAccountService(auth: AuthRepository, profiles: ProfileRepository) {
   return {
@@ -16,10 +16,10 @@ export function createAccountService(auth: AuthRepository, profiles: ProfileRepo
       return profiles.load(userId);
     },
 
-    async updateProfile(userId: string, details: ProfileDetails): Promise<Profile> {
+    async updateProfile(userId: string, details: ProfileDetails, before?: ProfileDetails): Promise<Profile> {
       const problem = findProfileProblem(details);
       if (problem) throw new Error(`Refusing to save a profile with a problem: ${problem}`);
-      return profiles.save(userId, tidyDetails(details));
+      return profiles.save(userId, before ? profileChanges(before, details) : tidyDetails(details));
     },
   };
 }

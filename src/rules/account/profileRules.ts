@@ -1,4 +1,4 @@
-import type { Profile, ProfileDetails } from "@/models/account/Profile";
+import { INTERNSHIP_FIELDS, type Profile, type ProfileDetails } from "@/models/account/Profile";
 import type { ProfileProblem } from "@/models/account/ProfileProblem";
 
 /** Longest text allowed in each personal detail. */
@@ -37,14 +37,23 @@ export function tidyDetails(details: ProfileDetails): ProfileDetails {
     firstName: details.firstName.trim(),
     lastName: details.lastName.trim(),
     studentId: details.studentId.trim(),
+    ...Object.fromEntries(
+      INTERNSHIP_FIELDS.filter((key) => details[key] !== undefined)
+        .map((key) => [key, details[key]?.trim()]),
+    ),
   };
+}
+
+/** Send only intentional changes, including explicit clears. */
+export function profileChanges(before: ProfileDetails, after: ProfileDetails): Partial<ProfileDetails> {
+  const original = tidyDetails(before);
+  const edited = tidyDetails(after);
+  return Object.fromEntries(
+    Object.entries(edited).filter(([key, value]) => (original[key as keyof ProfileDetails] ?? "") !== value),
+  );
 }
 
 /** Whether saving would change anything. */
 export function hasChanges(before: ProfileDetails, after: ProfileDetails): boolean {
-  const original = tidyDetails(before);
-  const edited = tidyDetails(after);
-  return (Object.keys(original) as (keyof ProfileDetails)[]).some(
-    (key) => original[key] !== edited[key],
-  );
+  return Object.keys(profileChanges(before, after)).length > 0;
 }

@@ -14,10 +14,10 @@ export function SetupForm({ account }: { account: SignedInAccount }) {
 
 interface ProfileFormProps {
   form: ReturnType<typeof useProfileFormController>;
-  focusCompany?: boolean;
+  focusSection?: "company" | "schedule";
 }
 
-export function ProfileForm({ form, focusCompany }: ProfileFormProps) {
+export function ProfileForm({ form, focusSection }: ProfileFormProps) {
   const { field, maxLengths } = form;
 
   return (
@@ -59,10 +59,32 @@ export function ProfileForm({ form, focusCompany }: ProfileFormProps) {
             </FieldRow>
           </section>
 
-          <section className={styles.details}>
+          <section className={styles.details} data-initial-focus={focusSection === "schedule" || undefined}>
+            <h3>วันทำงาน (ไม่บังคับ)</h3>
+            <p className={styles.hint}>ใช้ตารางนี้ตลอดช่วงฝึกงาน ไม่นับวันหยุดราชการไทย</p>
+            <div className={styles.weekdays} role="group" aria-label="วันทำงาน">
+              {form.weekdays.map(({ name, label, checked, toggle }) => (
+                <label key={name}>
+                  <input type="checkbox" aria-label={name} checked={checked} onChange={toggle} />
+                  {label}
+                </label>
+              ))}
+            </div>
+            {form.usingDefault && (
+              <button type="button" className={styles.confirm} onClick={form.confirmDefault}>
+                ยืนยันตารางจันทร์–ศุกร์
+              </button>
+            )}
+            {form.scheduleChanged && !form.scheduleError && (
+              <p className={styles.hint} role="status">กดบันทึกข้อมูลเพื่อยืนยันวันทำงาน</p>
+            )}
+            {form.scheduleError && <p role="alert" className={styles.error}>เลือกวันทำงานอย่างน้อย 1 วัน</p>}
+          </section>
+
+          <section className={styles.details} data-initial-focus={focusSection === "company" || undefined}>
             <h3>สถานประกอบการ (ไม่บังคับ)</h3>
             <p className={styles.hint}>ระบบจะช่วยกรอกข้อมูลเหล่านี้ในเอกสาร คุณแก้ไขแยกในแต่ละใบได้</p>
-            <TextField autoFocus={focusCompany} label="ชื่อสถานประกอบการ (ไทย)" maxLength={200} {...field("companyTh")} />
+            <TextField label="ชื่อสถานประกอบการ (ไทย)" maxLength={200} {...field("companyTh")} />
             <TextField label="ชื่อสถานประกอบการ (อังกฤษ)" maxLength={200} {...field("companyEn")} />
             <TextField label="ที่อยู่สถานประกอบการ" maxLength={500} {...field("companyAddress")} />
             <FieldRow>
@@ -105,10 +127,12 @@ export function ProfileForm({ form, focusCompany }: ProfileFormProps) {
         </button>
       </div>
 
-      {form.hasFailed && <Notice tone="error">บันทึกข้อมูลไม่สำเร็จ กรุณาลองอีกครั้ง</Notice>}
-      <Button icon="check" disabled={!form.canSave} onClick={form.save}>
-        {form.submitLabel}
-      </Button>
+      <div className={form.isFirstTime ? styles.details : styles.actions}>
+        {form.hasFailed && <Notice tone="error">บันทึกข้อมูลไม่สำเร็จ กรุณาลองอีกครั้ง</Notice>}
+        <Button icon="check" disabled={!form.canSave} onClick={form.save}>
+          {form.submitLabel}
+        </Button>
+      </div>
 
       {form.isReadingPolicy && (
         <PolicyDialog

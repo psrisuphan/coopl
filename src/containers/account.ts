@@ -7,3 +7,5 @@ export const accountService = createAccountService(
   supabaseAuthRepository,
   supabaseProfileRepository,
 );
+
+export { locallyDismissedPrompt } from "@/repositories/account/locallyDismissedPrompt";

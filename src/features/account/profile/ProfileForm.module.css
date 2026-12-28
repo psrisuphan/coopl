@@ -64,8 +64,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.85rem 1rem;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
   background: var(--color-accent-wash);
   border: 1px solid var(--color-accent-line);
   border-radius: var(--radius-card);
@@ -73,5 +73,65 @@
 
 .prompt p {
   flex: 1 1 18rem;
-  font-size: 0.95rem;
+  font-size: var(--text-small);
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(3.35rem, 1fr));
+  gap: var(--space-1);
+}
+
+.weekdays label {
+  display: flex;
+  gap: var(--space-1);
+  justify-content: center;
+  align-items: center;
+  min-height: var(--control-height);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-control);
+  font-size: var(--text-small);
+  cursor: pointer;
+}
+
+.weekdays input {
+  margin: 0;
+  accent-color: var(--color-blue);
+}
+
+.weekdays label:has(:checked) {
+  background: var(--color-lilac);
+  border-color: var(--color-blue);
+  font-weight: 600;
+}
+
+.confirm {
+  justify-self: start;
+  border: 0;
+  padding: var(--space-1) 0;
+  background: none;
+  color: var(--color-blue);
+  font-size: var(--text-small);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.error {
+  color: var(--color-danger);
+  font-size: var(--text-small);
+}
+
+.actions {
+  position: sticky;
+  bottom: -1rem;
+  margin-inline: calc(-1 * var(--space-1));
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-1) 1rem;
+  background: var(--glass-sheet);
+}
+
+.form input,
+.form button {
+  scroll-margin-block: 5rem;
 }

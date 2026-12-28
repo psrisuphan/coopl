@@ -1,7 +1,7 @@
 import { Navigate } from "react-router";
 import { useAccount } from "@/controllers/account/accountContext";
 import { useProgressController } from "@/controllers/dailyLog/useProgressController";
-import { CompanyPrompt } from "@/features/account/profile/CompanyPrompt";
+import { InternshipPrompt } from "@/features/account/profile/InternshipPrompt";
 import type { SignedInAccount } from "@/models/account/Account";
 import { HomePage } from "@/features/portal/home/HomePage";
 import { WelcomePage } from "@/features/portal/welcome/WelcomePage";
@@ -25,7 +25,7 @@ function SignedInHome({ owner, account }: { owner: LogOwner; account: SignedInAc
   return (
     <HomePage
       userName={owner.name}
-      profilePrompt={<CompanyPrompt account={account} />}
+      profilePrompt={<InternshipPrompt account={account} />}
       {...progress}
     />
   );

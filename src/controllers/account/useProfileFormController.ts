@@ -7,7 +7,10 @@ import {
   hasChanges,
   isProfileComplete,
   MAX_LENGTHS,
+  toggleWeekday,
 } from "@/rules/account/profileRules";
+import { DEFAULT_WORKING_DAYS } from "@/shared/lib/days";
+import { SHORT_WEEKDAY_NAMES, WEEKDAY_NAMES } from "@/shared/lib/thaiDate";
 
 /** State and actions of the profile form. */
 export function useProfileFormController(
@@ -21,6 +24,7 @@ export function useProfileFormController(
   const [hasAgreed, setHasAgreed] = useState(!isFirstTime);
   const [isReadingPolicy, setIsReadingPolicy] = useState(false);
 
+  const selected = details.workingDays ?? DEFAULT_WORKING_DAYS;
   const problem = findProfileProblem(details);
   const isSaving = status === "saving";
   const { change, save } = createProfileFormHandlers({
@@ -38,6 +42,16 @@ export function useProfileFormController(
       value: details[key] ?? "",
       onChange: (value: string) => change(key, value),
     }),
+    weekdays: WEEKDAY_NAMES.map((name, index) => ({
+      name,
+      label: SHORT_WEEKDAY_NAMES[index],
+      checked: selected.includes(String(index)),
+      toggle: () => change("workingDays", toggleWeekday(selected, index)),
+    })),
+    usingDefault: details.workingDays === undefined,
+    scheduleChanged: details.workingDays !== profile.workingDays,
+    confirmDefault: () => change("workingDays", DEFAULT_WORKING_DAYS),
+    scheduleError: problem === "invalid-working-days",
     maxLengths: MAX_LENGTHS,
     periodError:
       problem === "end-before-start" ? "วันสิ้นสุดอยู่ก่อนวันเริ่มฝึกงาน ลองตรวจสอบวันที่อีกครั้ง" : undefined,

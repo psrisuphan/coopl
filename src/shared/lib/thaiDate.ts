@@ -37,7 +37,7 @@ export const SHORT_MONTH_NAMES = [
 ];
 
 /** Sunday first, like the calendar. */
-const WEEKDAY_NAMES = [
+export const WEEKDAY_NAMES = [
   "วันอาทิตย์",
   "วันจันทร์",
   "วันอังคาร",

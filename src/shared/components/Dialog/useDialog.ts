@@ -6,7 +6,12 @@ export function useDialog() {
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (dialog && !dialog.open) dialog.showModal();
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    // Inputs inside a closed native dialog cannot receive focus during mounting.
+    const firstInput = dialog.querySelector<HTMLInputElement>("[data-initial-focus] input");
+    firstInput?.focus({ preventScroll: true });
+    firstInput?.scrollIntoView({ block: "center" });
   }, []);
 
   return dialogRef;

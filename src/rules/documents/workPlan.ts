@@ -38,3 +38,24 @@ export function layoutWorkPlan(rows: WorkPlanRow[], values: FormValues): WorkPla
   });
   return layout;
 }
+
+/** Move the contents, leaving each row's PDF coordinates and field keys in place. */
+export function moveWorkPlanRow(
+  rows: WorkPlanRow[], values: FormValues, from: number, to: number,
+): FormValues {
+  if (from === to || !rows[from] || !rows[to]) return values;
+
+  const order = rows.slice();
+  order.splice(to, 0, ...order.splice(from, 1));
+  const next = { ...values };
+  for (let index = Math.min(from, to); index <= Math.max(from, to); index++) {
+    const source = order[index]!;
+    const target = rows[index]!;
+    for (const key of ["topicKey", "startKey", "endKey"] as const) {
+      const value = values[source[key]];
+      if (value === undefined) delete next[target[key]];
+      else next[target[key]] = value;
+    }
+  }
+  return next;
+}

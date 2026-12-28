@@ -52,6 +52,7 @@
         },
         {
           "key": "company",
+          "studentKey": "company",
           "label": "สถานประกอบการ",
           "kind": "text",
           "slots": [

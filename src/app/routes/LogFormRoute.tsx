@@ -2,7 +2,7 @@ import { EXPORT_TABS } from "@/features/dailyLog/export/exportTabs";
 import { LogForm } from "@/features/documents/log/LogForm";
 import type { Profile } from "@/models/account/Profile";
 import type { DailyLog } from "@/models/dailyLog/DailyLog";
-import { studentName } from "@/rules/account/profileRules";
+import { logDefaults } from "./profileDefaults";
 import { describeEntry } from "@/rules/dailyLog/entries";
 import { PageBody } from "@/shared/components/PageBody/PageBody";
 import { PageTitle } from "@/shared/components/PageTitle/PageTitle";
@@ -21,7 +21,7 @@ export function LogFormRoute({ log, profile }: { log: DailyLog; profile: Profile
       <Tabs label="รูปแบบการส่งออก" tabs={EXPORT_TABS} />
       <LogForm
         records={records}
-        student={{ name: studentName(profile), studentId: profile.studentId }}
+        defaults={logDefaults(profile)}
         period={{ start: profile.internshipStart, end: profile.internshipEnd }}
       />
     </PageBody>

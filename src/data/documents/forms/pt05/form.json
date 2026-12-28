@@ -50,6 +50,7 @@
         },
         {
           "key": "company",
+          "studentKey": "company",
           "label": "ปฏิบัติงานสหกิจศึกษา ณ สถานประกอบการ",
           "kind": "text",
           "slots": [
@@ -2696,6 +2697,7 @@
       "fields": [
         {
           "key": "supervisor_name",
+          "studentKey": "supervisorName",
           "label": "ชื่อพนักงานที่ปรึกษา (ในวงเล็บใต้ลายเซ็น)",
           "kind": "text",
           "slots": [
@@ -2710,6 +2712,7 @@
         },
         {
           "key": "supervisor_position",
+          "studentKey": "supervisorPosition",
           "label": "ตำแหน่ง (พนักงานที่ปรึกษา)",
           "kind": "text",
           "slots": [

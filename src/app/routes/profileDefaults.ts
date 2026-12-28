@@ -1,0 +1,33 @@
+import type { ProfileDetails } from "@/models/account/Profile";
+import type { LogDetails } from "@/models/documents/LogForm";
+import type { Student } from "@/models/documents/Student";
+import { studentName } from "@/rules/account/profileRules";
+
+export function documentStudent(profile: ProfileDetails): Student {
+  return {
+    name: studentName(profile),
+    studentId: profile.studentId,
+    company: profile.companyTh || profile.companyEn,
+    companyTh: profile.companyTh,
+    companyEn: profile.companyEn,
+    companyAddress: profile.companyAddress,
+    companyPostcode: profile.companyPostcode,
+    jobPosition: profile.jobPosition,
+    supervisorName: profile.supervisorName,
+    supervisorPosition: profile.supervisorPosition,
+    advisorName: profile.advisorName,
+  };
+}
+
+export function logDefaults(profile: ProfileDetails): LogDetails {
+  const student = documentStudent(profile);
+  return {
+    name: student.name,
+    studentId: student.studentId,
+    year: profile.academicYear ?? "",
+    workplace: student.company ?? "",
+    supervisor: profile.supervisorName ?? "",
+    position: profile.supervisorPosition ?? "",
+    hours: profile.workingHours ?? "",
+  };
+}

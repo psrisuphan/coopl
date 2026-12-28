@@ -3,24 +3,22 @@ import { createDownloadHandler } from "@/handlers/documents/downloadHandler";
 import type { DownloadStatus } from "@/models/documents/DownloadStatus";
 import type { InkName } from "@/models/documents/InkName";
 import type { LogDetails, LogEdits, LogRecord, LogRow } from "@/models/documents/LogForm";
-import type { Student } from "@/models/documents/Student";
 import { layoutLogForm, selectLogRows } from "@/rules/documents/logForm";
 import { DEFAULT_INK, INKS } from "@/rules/documents/inks";
 import { formatThaiDateWithWeekday } from "@/shared/lib/thaiDate";
 
 export interface LogFormProps {
   records: LogRecord[];
-  student: Student;
+  defaults: LogDetails;
   period: { start: string; end: string };
 }
 
 /** Edits belong to this export only. Date keys keep them attached when the range changes. */
-export function useLogFormController({ records, student, period }: LogFormProps) {
+export function useLogFormController({ records, defaults, period }: LogFormProps) {
   const [start, setStart] = useState(period.start);
   const [end, setEnd] = useState(period.end);
-  const [details, setDetails] = useState<LogDetails>({
-    ...student, year: "", workplace: "", supervisor: "", position: "", hours: "",
-  });
+  const [overrides, setOverrides] = useState<Partial<LogDetails>>({});
+  const details = useMemo(() => ({ ...defaults, ...overrides }), [defaults, overrides]);
   const [edits, setEdits] = useState<LogEdits>({});
   const [selected, setSelected] = useState("");
   const [page, setPage] = useState(0);
@@ -64,7 +62,7 @@ export function useLogFormController({ records, student, period }: LogFormProps)
         value: details[key],
         onChange(value: string) {
           if (key === "year" || key === "workplace") setPage(0);
-          setDetails((old) => ({ ...old, [key]: value }));
+          setOverrides((old) => ({ ...old, [key]: value }));
         },
       };
     },

@@ -59,6 +59,7 @@
         },
         {
           "key": "company",
+          "studentKey": "company",
           "label": "ปฏิบัติงานสหกิจศึกษา ณ (ชื่อสถานประกอบการ)",
           "kind": "text",
           "slots": [
@@ -95,6 +96,7 @@
       "fields": [
         {
           "key": "advisor_name",
+          "studentKey": "advisorName",
           "label": "ชื่ออาจารย์ที่ปรึกษาสหกิจศึกษา (ในวงเล็บใต้ลายเซ็น)",
           "kind": "text",
           "slots": [

@@ -11,6 +11,7 @@
       "fields": [
         {
           "key": "name_th",
+          "studentKey": "companyTh",
           "label": "ภาษาไทย",
           "kind": "text",
           "slots": [
@@ -24,6 +25,7 @@
         },
         {
           "key": "name_en",
+          "studentKey": "companyEn",
           "label": "ภาษาอังกฤษ",
           "kind": "text",
           "slots": [
@@ -42,6 +44,7 @@
       "fields": [
         {
           "key": "address",
+          "studentKey": "companyAddress",
           "label": "ที่อยู่",
           "kind": "text",
           "slots": [
@@ -61,6 +64,7 @@
         },
         {
           "key": "postcode",
+          "studentKey": "companyPostcode",
           "label": "รหัสไปรษณีย์",
           "kind": "text",
           "slots": [
@@ -199,6 +203,7 @@
       "fields": [
         {
           "key": "ad_name",
+          "studentKey": "supervisorName",
           "label": "ชื่อพนักงานที่ปรึกษา",
           "kind": "text",
           "slots": [
@@ -212,6 +217,7 @@
         },
         {
           "key": "ad_position",
+          "studentKey": "supervisorPosition",
           "label": "ตำแหน่ง",
           "kind": "text",
           "slots": [

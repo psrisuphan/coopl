@@ -59,6 +59,7 @@
         },
         {
           "key": "company",
+          "studentKey": "company",
           "label": "ชื่อสถานประกอบการ (ไทย หรือ อังกฤษ)",
           "kind": "text",
           "slots": [

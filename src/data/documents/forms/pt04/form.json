@@ -15,6 +15,7 @@
       "fields": [
         {
           "key": "company_th",
+          "studentKey": "companyTh",
           "label": "สถานประกอบการ (ภาษาไทย)",
           "kind": "text",
           "slots": [
@@ -28,6 +29,7 @@
         },
         {
           "key": "company_en",
+          "studentKey": "companyEn",
           "label": "สถานประกอบการ (ภาษาอังกฤษ)",
           "kind": "text",
           "slots": [
@@ -122,6 +124,7 @@
         },
         {
           "key": "addr_postcode",
+          "studentKey": "companyPostcode",
           "label": "รหัสไปรษณีย์",
           "kind": "text",
           "slots": [
@@ -354,6 +357,7 @@
       "fields": [
         {
           "key": "sup_name",
+          "studentKey": "supervisorName",
           "label": "ชื่อ-นามสกุล",
           "kind": "text",
           "slots": [
@@ -367,6 +371,7 @@
         },
         {
           "key": "sup_position",
+          "studentKey": "supervisorPosition",
           "label": "ตำแหน่ง",
           "kind": "text",
           "slots": [
@@ -540,6 +545,7 @@
         },
         {
           "key": "job_position",
+          "studentKey": "jobPosition",
           "label": "ตำแหน่งงานที่นิสิตปฏิบัติ (Job Position)",
           "kind": "text",
           "slots": [

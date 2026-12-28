@@ -6,7 +6,7 @@ Coopl helps Thai cooperative education students record work during an internship
 
 **Planning baseline** — `bffb473` on `main`. At this baseline, all 11 steps were pending. See the [session handoff](#session-handoff) for later updates. The signed-in home chart and the CPE-PT-02 PDF export already exist. This document describes future work. Check the current branch, working tree, and recent commits before assuming anything is still pending.
 
-**Next suggested implementation** — [Step 10](#step-10-keep-unfinished-drafts-available) adds optional draft recovery after closing the browser. The [roadmap](#effort-and-risk-by-change) gives each step a stable number. Use those numbers in follow-up work.
+**Roadmap complete** — All twelve steps are implemented. See the [session handoff](#session-handoff) for verification and limitations.
 
 **What the owner requested**
 
@@ -212,15 +212,11 @@ Test Monday after a Friday shift, Tuesday after a Saturday shift on a Tuesday–
 
 ## Step 10. Keep unfinished drafts available
 
-Regular form drafts currently last for the browser tab’s session. CPE-PT-02 export adjustments are temporary.
+All nine editors autosave edits in the current tab. Select **เก็บร่างไว้ในเครื่องนี้** per form to keep its draft after closing the browser. Uncheck it to return to tab storage. Reopening restores the draft automatically. **ลบร่าง** restores the latest defaults after confirmation. **ล้างข้อมูล** clears the regular form and removes its draft. Neither operation saves another draft until a new edit.
 
-- Offer optional autosave that survives closing and reopening the browser.
-- Let students recover or explicitly delete a draft, including CPE-PT-02 export adjustments.
-- Keep sensitive document data on the device by default and separate drafts by account on shared devices.
+The [draft repository](../src/repositories/documents/sessionDraftRepository.ts) scopes keys by version, account or guest, and form. Older account-scoped tab drafts still open. Unowned drafts are ignored. Guests sharing a browser profile share guest drafts. Browser storage is local and can be cleared by the browser.
 
-Start with `repositories/documents/sessionDraftRepository.ts`. Step 7 separated guest and account keys for session drafts. Keep this separation when extending retention. Scope drafts by owner, form ID and format version. Never assign old unowned drafts to a signed-in account automatically. Clear in-memory form state on account changes.
-
-Persist only explicit text edits and relevant settings. For PT-02 restore the date range and per-date overrides over the latest saved log. Skip missing dates without recreating deleted notes. Keep photos, generated PDFs and credentials out of draft storage. Verify that clearing a draft does not immediately recreate it, and that blocked or full storage still allows editing and downloading.
+Only explicit field edits and ink are saved. PT-02 restores edited date bounds and per-date overrides over the latest log, skipping missing dates. Photos, PDFs, credentials and untouched defaults stay out of drafts. If storage is blocked or full, editing and downloading remain available.
 
 ## Step 11. Track document submissions
 
@@ -235,9 +231,9 @@ Organize CPE-PT-01 through CPE-PT-09 by internship stage. Let students set deadl
 
 Highlight upcoming deadlines and documents waiting for signatures. Let students mark a document as submitted themselves, since downloading a PDF does not confirm submission.
 
-Use `data/documents/documents.json` as the catalog and `controllers/documents/useDocumentHubController.ts` as the starting point. The first version assumes one optional deadline and one manually editable status per student and document. A submitted status is self-reported. Let students correct it. Keep guest access and the existing PT-02 route.
+The [catalog](../src/data/documents/documents.json) groups all nine documents by stage. Each account and the guest profile have one optional deadline and one manual status per document in this browser, including one for PT-02 across all export periods. These are separate from drafts. Downloads never change the status.
 
-**Decide before implementation** whether this should sync across devices and whether PT-02 needs separate submission periods. If stored in Supabase, restrict reads and writes to the owner. Keep tracking metadata separate from document contents. Do not assume official deadlines or send notifications.
+The tracker highlights pending signatures, overdue items and deadlines within seven days using Bangkok dates. Marking a document submitted hides its deadline warning. Correcting its status restores applicable warnings. No official deadlines, notifications or cross-device sync are assumed.
 
 ## Step 12. Reorder PT-05 work plan rows
 
@@ -263,7 +259,7 @@ A push to `main` triggers the [site workflow](../.github/workflows/site.yml). Fo
 
 ## Session handoff
 
-**Current status** — Steps 1–9 and 12 are implemented, including the PT-04 address follow-up. Steps 10 and 11 remain pending. The owner confirmed migrations through 008 were applied.
+**Current status** — Steps 1–12 are implemented, including the PT-04 address follow-up. The owner confirmed migrations through 008 were applied.
 
 After each implementation session, update this section and the next suggested task. Keep the step numbers stable. Record what changed even if the work is still local. Distinguish tested changes from deployed changes.
 
@@ -280,8 +276,10 @@ After each implementation session, update this section and the next suggested ta
 | 6/7 follow-up · Implemented | [Migration 008](../migrations/008_company_address_and_daily_details.sql) and [profile defaults](../tests/documents/profileDefaults.test.ts) | Checked PT-04 field mapping, partial updates, clears, reload and the downloaded PDF. Verified PT-01 retains its address. | Local Chrome with simulated records and local PostgreSQL access tests. |
 | 8 · Implemented | [Daily details](../tests/dailyLog/dailyDetails.test.ts) and [PT-02](../tests/documents/logForm.test.ts) | Checked overnight and partial shifts, failed saves, resetting, note reuse, leave and holiday handling, date range edits and multi-page Thai PDF output. | Local Chrome with simulated records. Production writes were not tested. |
 | 9 · Implemented | [Note reuse](../tests/dailyLog/previousWorkEntry.test.ts) | Empty work notes can reuse the latest earlier nonblank work note. Checked editing, cancelling, saving and protecting the source and existing drafts. | Local Chrome checks used simulated accounts. |
+| 10 · Implemented | [Draft storage tests](../tests/documents/sessionDraftRepository.test.ts) and [PT-02 tests](../tests/documents/logForm.test.ts) | Checked restore across Chrome restarts, opt-out, deletion, account switching, missing dates and downloads under storage failure. | Local browser storage only. Guest drafts are shared in the same browser profile. |
+| 11 · Implemented | [Tracker tests](../tests/documents/submissions.test.ts) and [document hub](../src/features/documents/hub/DocumentHubPage.tsx) | Checked status corrections, Bangkok date warnings, mobile layout and PDF downloads preserving submission status. | Local manual tracking, one deadline per document. |
 | 12 · Implemented | [PT-05 editor](../src/features/documents/form/WorkPlan.tsx) and [work plan tests](../tests/documents/workPlan.test.ts) | Verified one initial task, optional headings, blank separators, the 12-row limit, validation, sparse drafts, mouse and touch dragging, keyboard moves and deletion. Checked week labels at 17 widths from 320 to 1440 px. Inspected exported PDFs for unnumbered headings and moves across pages. | Local Chrome checks used synthetic data and emulated touch. |
 
 **Example request for a new session**
 
-> Read `docs/IMPROVEMENTS.md`, especially the session handoff. Check the current repository against the plan. Implement the next pending step, preserve the existing Thai UI and behavior outside that step, run the relevant checks, and update the handoff with results and any unresolved decisions.
+> Read `docs/IMPROVEMENTS.md`, especially the session handoff. Check the current repository against the plan. For any requested follow-up, preserve the existing Thai UI and behavior outside that step, run the relevant checks, and update the handoff with results and any unresolved decisions.

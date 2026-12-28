@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { createDayEditorHandlers, type EditorPhase } from "@/handlers/dailyLog/dayEditorHandlers";
 import type { DailyLog } from "@/models/dailyLog/DailyLog";
-import { DEFAULT_STATUS } from "@/rules/dailyLog/entries";
+import { DEFAULT_STATUS, previousWorkEntry } from "@/rules/dailyLog/entries";
 import { holidayName, isScheduledWeekday } from "@/rules/dailyLog/workdays";
 import type { Day } from "@/shared/lib/days";
-import { formatThaiDateWithWeekday } from "@/shared/lib/thaiDate";
+import { formatShortThaiDate, formatThaiDateWithWeekday } from "@/shared/lib/thaiDate";
 
 /** State and actions of the window for recording one day. */
 export function useDayEditorController(
@@ -17,9 +17,11 @@ export function useDayEditorController(
   const [status, setStatus] = useState(existing?.status ?? DEFAULT_STATUS);
   const [note, setNote] = useState(existing?.note ?? "");
   const [phase, setPhase] = useState<EditorPhase>("editing");
+  const entry = { day, status, note };
+  const previous = previousWorkEntry(log.entries, entry);
   const handlers = createDayEditorHandlers({
     log,
-    entry: { day, status, note },
+    entry,
     setPhase,
     onDone,
   });
@@ -32,6 +34,9 @@ export function useDayEditorController(
     setStatus,
     note,
     setNote,
+    reuse: previous && phase !== "working" && phase !== "confirming-delete"
+      ? { date: formatShortThaiDate(previous.day), apply: () => setNote(previous.note) }
+      : undefined,
     canDelete: existing !== undefined,
     isWorking: phase === "working",
     hasFailed: phase === "failed",

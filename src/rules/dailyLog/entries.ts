@@ -26,6 +26,17 @@ export function toEntryMap(entries: Iterable<Entry>): EntryMap {
   return new Map(sorted.map((entry) => [entry.day, entry]));
 }
 
+/** Use actual shifts, including extra workdays, relative to the day being edited. */
+export function previousWorkEntry(entries: EntryMap, target: Entry): Entry | undefined {
+  if (target.status !== "working" || target.note !== "") return;
+  let previous: Entry | undefined;
+  for (const entry of entries.values()) {
+    if (entry.day >= target.day) break;
+    if (entry.status === "working" && entry.note.trim()) previous = entry;
+  }
+  return previous;
+}
+
 export function withEntry(entries: EntryMap, entry: Entry): EntryMap {
   return toEntryMap([...withoutDay(entries, entry.day).values(), entry]);
 }

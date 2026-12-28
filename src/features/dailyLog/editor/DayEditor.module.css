@@ -25,3 +25,19 @@
 .actions > :first-child {
   flex: 1;
 }
+
+.reuse {
+  justify-self: start;
+  padding: 0.4rem 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent-hover);
+  font-size: var(--text-small);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.reuse:hover {
+  text-decoration: underline;
+}

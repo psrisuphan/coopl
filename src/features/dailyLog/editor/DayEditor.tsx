@@ -45,6 +45,11 @@ export function DayEditor({ day, workingDays, log, onClose, onDone }: DayEditorP
           value={editor.note}
           onChange={editor.setNote}
         />
+        {editor.reuse && (
+          <button type="button" className={styles.reuse} onClick={editor.reuse.apply}>
+            ใช้ข้อความจากวันทำงานล่าสุด ({editor.reuse.date})
+          </button>
+        )}
         {editor.hasFailed && (
           <Notice tone="error">
             ทำรายการไม่สำเร็จ ลองอีกครั้งได้โดยไม่ต้องพิมพ์ใหม่

@@ -170,3 +170,40 @@ it(
     expect(await visitor.isRefused("update app_user set working_hours = null")).toBe(true);
   }),
 );
+
+it(
+  "stores a confirmed schedule independently for each student and keeps existing logs",
+  asVisitor(async (visitor) => {
+    const first = await visitor.signUp("first-schedule");
+    await visitor.addEntry(first.userId);
+    const read = () => visitor.query("select working_days from app_user");
+    expect(await read()).toEqual([{ working_days: null }]);
+    for (const days of ["12345", "0", "6", "0123456", "23456"]) {
+      await visitor.query("update app_user set working_days = $1", [days]);
+      expect(await read()).toEqual([{ working_days: days }]);
+    }
+    await visitor.query("update app_user set company_th = 'Example'");
+    expect(await visitor.visibleNotes()).toEqual(["secret"]);
+    await visitor.signUp("other-schedule");
+    expect(await read()).toEqual([{ working_days: null }]);
+    expect(await visitor.change("update app_user set working_days = '1' where id = $1", [first.userId])).toBe(0);
+    await visitor.become(first);
+    expect(await read()).toEqual([{ working_days: "23456" }]);
+    await visitor.becomeAnonymous();
+    expect(await visitor.isRefused("select working_days from app_user")).toBe(true);
+    expect(await visitor.isRefused("update app_user set working_days = '1'")).toBe(true);
+  }),
+);
+
+it(
+  "rejects empty, repeated, unsorted and invalid weekdays",
+  asVisitor(async (visitor) => {
+    await visitor.signUp("invalid-schedule");
+    for (const value of ["", "11", "21", "7", "1,2", "abc"]) {
+      await visitor.query("savepoint invalid_days");
+      await expect(visitor.query("update app_user set working_days = $1", [value]))
+        .rejects.toMatchObject({ code: "23514" });
+      await visitor.query("rollback to savepoint invalid_days");
+    }
+  }),
+);

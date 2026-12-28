@@ -30,6 +30,7 @@ One row per user: the linked Google account and the internship profile.
 | `semester` | `text` | Yes | | Semester |
 | `advisor_name` | `text` | Yes | | University advisor |
 | `working_hours` | `text` | Yes | | Normal hours, e.g. 08:30-17:30 |
+| `working_days` | `text` | Yes | | Confirmed weekday digits, Sunday 0 through Saturday 6. Null uses Monday–Friday |
 
 The site treats a profile as complete when both internship dates are set.
 
@@ -43,6 +44,7 @@ The site treats a profile as complete when both internship dates are set.
 | Unique | `auth_user_id` |
 | Foreign key | `auth_user_id` → `auth.users (id)`, set to null when the auth user is deleted |
 | Check | `internship_start` is not after `internship_end` |
+| Check | `working_days` is null or a nonempty string of unique weekday digits in ascending order |
 
 ## Access
 
@@ -53,7 +55,7 @@ The site treats a profile as complete when both internship dates are set.
 | Update | Own row, only the profile columns below | No |
 | Delete | No | No |
 
-Editable columns: `prefix_th`, `first_name_th`, `last_name_th`, `student_id`, `internship_start`, `internship_end` and all optional columns from `company_th` through `working_hours`.
+Editable columns: `prefix_th`, `first_name_th`, `last_name_th`, `student_id`, `internship_start`, `internship_end` and all optional columns from `company_th` through `working_days`.
 
 Policies: `app_user_select_own` and `app_user_update_own`, both requiring `auth_user_id = auth.uid()`.
 

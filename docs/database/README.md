@@ -45,8 +45,9 @@ Supabase may suggest granting access to `anon` when a request is refused. Do not
 | `004_enable_rls.sql` | Enables row level security |
 | `005_supabase_auth.sql` | Links users to Supabase Auth and adds the access rules |
 | `006_internship_details.sql` | Adds optional company, supervisor, academic and working hour fields with owner access |
+| `007_working_days.sql` | Adds an optional recurring work schedule with owner-only access |
 
-Never edit a migration that production has already run; add a new file. Production has run 001 to 006.
+Never edit a migration that production has already run; add a new file. Apply 007 before enabling schedule updates on a database running 001–006.
 
 ## Tests
 

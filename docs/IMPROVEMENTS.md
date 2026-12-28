@@ -6,7 +6,7 @@ Coopl helps Thai cooperative education students record work during an internship
 
 **Planning baseline** — `bffb473` on `main`. At this baseline, all 11 steps were pending. See the [session handoff](#session-handoff) for later updates. The signed-in home chart and the CPE-PT-02 PDF export already exist. This document describes future work. Check the current branch, working tree, and recent commits before assuming anything is still pending.
 
-**Remaining work** — See the [session handoff](#session-handoff) for pending steps. The [roadmap](#effort-and-risk-by-change) gives each step a stable number. Use those numbers in follow-up work.
+**Next suggested implementation** — [Step 8](#steps-8-and-9-record-more-detail-and-reuse-the-last-workdays-task) adds optional daily details to PT-02. The [roadmap](#effort-and-risk-by-change) gives each step a stable number. Use those numbers in follow-up work.
 
 **What the owner requested**
 
@@ -15,6 +15,7 @@ Coopl helps Thai cooperative education students record work during an internship
 - Support working weeks other than Monday–Friday. Calculate progress and actual scheduled days left consistently.
 - Show two reserve weeks in the weekly log for possible extensions. Use a clear, labeled boundary so students can tell where the official period ends.
 - Let students continue a task by reusing the last workday’s note in the daily log.
+- Reorder PT-05 work plan rows without copying and pasting tasks or reselecting weeks.
 
 **Proposed scope** — Richer notes, persistent drafts, and submission tracking are suggested improvements. The build order, estimates, field choices, and defaults below are recommendations. Keep optional work independent so the owner can prioritize a requested feature directly.
 
@@ -58,8 +59,9 @@ Risk reflects the impact of a mistake. Low covers a localized, reversible UI iss
 | 9 | [Reuse the last workday’s task](#steps-8-and-9-record-more-detail-and-reuse-the-last-workdays-task) | 0.5–1 | Medium | A copy replaces today’s work. Test gaps between shifts, an existing draft, and cancellation. |
 | 10 | [Persistent local drafts](#step-10-keep-unfinished-drafts-available) | 3–5 | High | Private drafts appear under another account or vanish on reload. Test account switching, recovery, deletion, and unavailable storage. |
 | 11 | [Submission tracker](#step-11-track-document-submissions) | 3–5 | Medium | A download is mistaken for submission. Test all nine forms, changes to deadlines, and manual status updates after reopening the app. |
+| 12 | [Reorder PT-05 work plan rows](#step-12-reorder-pt-05-work-plan-rows) | TBD | Medium | A task loses its weeks or overwrites another row. Check moves across the page break in the preview and PDF. |
 
-The first release is roughly **1.5–3 developer days**. The full list is roughly **20–35 developer days** if built sequentially. These estimates assume a recurring weekly schedule, local text drafts, and manual submission tracking. Re-estimate if we add rotating shifts, historical schedule changes, attachment recovery, cloud draft sync, or automatic submission checks.
+The first release is roughly **1.5–3 developer days**. The original 11 steps total roughly **20–35 developer days** if built sequentially. These estimates assume a recurring weekly schedule, local text drafts, and manual submission tracking. Re-estimate if we add rotating shifts, historical schedule changes, attachment recovery, cloud draft sync, or automatic submission checks.
 
 ### Dependencies
 
@@ -235,6 +237,14 @@ Use `data/documents/documents.json` as the catalog and `controllers/documents/us
 
 **Decide before implementation** whether this should sync across devices and whether PT-02 needs separate submission periods. If stored in Supabase, restrict reads and writes to the owner. Keep tracking metadata separate from document contents. Do not assume official deadlines or send notifications.
 
+## Step 12. Reorder PT-05 work plan rows
+
+Drag the grip beside any of the 12 **หัวข้องาน** headings in [PT-05](../src/data/documents/forms/pt05/form.json). A line shows where the row will land. Hold near the screen edge to scroll. Press Escape to cancel or use **เลื่อนขึ้น** and **เลื่อนลง** for single steps.
+
+Move the topic, start week and end week together. For example, dragging row 5 to position 2 shifts rows 2–4 down one place. Preserve blank and partially filled rows. Keep student, company and signature sections fixed. Cancelling a drag leaves the order unchanged.
+
+Check that moving a row between positions 9 and 10 crosses the PDF page break correctly in both directions. Verify row numbers, week marks and validation messages after the move, then check the restored draft, preview and downloaded PDF against the editor.
+
 ## Release checklist
 
 Use Node.js 24 or later and the [setup guide](SETUP.md). Run commands from the repository root. Use synthetic profiles and entries for screenshots and export checks.
@@ -251,7 +261,7 @@ A push to `main` triggers the [site workflow](../.github/workflows/site.yml). Fo
 
 ## Session handoff
 
-**Current status** — Steps 1–7 and 9 are implemented. Steps 8 and 10–11 remain pending. The owner confirmed migrations 006 and 007 were applied.
+**Current status** — Steps 1–7, 9 and 12 are implemented. Steps 8, 10 and 11 remain pending. The owner confirmed migrations 006 and 007 were applied.
 
 After each implementation session, update this section and the next suggested task. Keep the step numbers stable. Record what changed even if the work is still local. Distinguish tested changes from deployed changes.
 
@@ -266,6 +276,7 @@ After each implementation session, update this section and the next suggested ta
 | 6 · Implemented | [006_internship_details.sql](../migrations/006_internship_details.sql), profile editor and company prompt | One company per profile. Save only changed fields. The company prompt can be dismissed per account on this device. Local PostgreSQL access tests and synthetic browser checks at 320, 390, 768 and 1440 px passed. | No workday prompt. |
 | 7 · Implemented | [Profile mapping](../src/app/routes/profileDefaults.ts), form definitions and PT-02 controller | All nine forms tested. Thai name first for generic company fields. Session drafts scoped to account or guest. Checked synthetic PT-01, PT-02 and PT-06 downloads. | No automatic assignment of legacy unowned drafts. Department and semester have no unambiguous matching fields. Verified the eight general forms on the live site. PT-02 was tested with synthetic entries because the live account had no logs. |
 | 9 · Implemented | [Note reuse](../tests/dailyLog/previousWorkEntry.test.ts) | Empty work notes can reuse the latest earlier nonblank work note. Checked editing, cancelling, saving and protecting the source and existing drafts. | Local Chrome checks used simulated accounts. |
+| 12 · Implemented | [Row controls](../src/controllers/documents/useWorkPlanController.ts) and [work plan tests](../tests/documents/workPlan.test.ts) | Checked mouse dragging, emulated touch, keyboard moves, edge scrolling, cancellation, validation and draft recovery in local Chrome at 320–1440 px. Inspected both downloaded PDF pages after moving a task from row 9 to 10. | Used synthetic data. Check the Site workflow for deployment status. |
 
 **Example request for a new session**
 

@@ -5,6 +5,7 @@ export type SaveStatus = "idle" | "saving" | "failed";
 
 interface Dependencies {
   details: ProfileDetails;
+  isSaving: boolean;
   updateDetails: Updater<ProfileDetails>;
   setStatus: (status: SaveStatus) => void;
   saveProfile: (details: ProfileDetails) => Promise<void>;
@@ -17,11 +18,13 @@ export function createProfileFormHandlers(dependencies: Dependencies) {
 
   return {
     change(key: keyof ProfileDetails, value: string) {
+      if (dependencies.isSaving) return;
       updateDetails((current) => ({ ...current, [key]: value }));
       setStatus("idle");
     },
 
     async save() {
+      if (dependencies.isSaving) return;
       setStatus("saving");
       try {
         await saveProfile(details);

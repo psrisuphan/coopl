@@ -7,18 +7,21 @@ import { Notice } from "@/shared/components/Notice/Notice";
 import { PolicyDialog } from "./PolicyDialog";
 import styles from "./ProfileForm.module.css";
 
-interface ProfileFormProps {
-  account: SignedInAccount;
-  focusCompany?: boolean;
-  onSaved?: () => void;
+export function SetupForm({ account }: { account: SignedInAccount }) {
+  const form = useProfileFormController(account, () => {});
+  return <ProfileForm form={form} />;
 }
 
-export function ProfileForm({ account, focusCompany, onSaved = () => {} }: ProfileFormProps) {
-  const form = useProfileFormController(account, onSaved);
+interface ProfileFormProps {
+  form: ReturnType<typeof useProfileFormController>;
+  focusCompany?: boolean;
+}
+
+export function ProfileForm({ form, focusCompany }: ProfileFormProps) {
   const { field, maxLengths } = form;
 
   return (
-    <div className={styles.form}>
+    <fieldset className={styles.form} disabled={form.isSaving} aria-busy={form.isSaving}>
       <section className={styles.period}>
         <h3>ช่วงฝึกงาน *</h3>
         <FieldRow>
@@ -113,6 +116,6 @@ export function ProfileForm({ account, focusCompany, onSaved = () => {} }: Profi
           onAccept={form.hasAgreed ? undefined : form.acceptPolicy}
         />
       )}
-    </div>
+    </fieldset>
   );
 }

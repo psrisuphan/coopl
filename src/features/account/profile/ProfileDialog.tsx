@@ -1,3 +1,4 @@
+import { useProfileFormController } from "@/controllers/account/useProfileFormController";
 import type { SignedInAccount } from "@/models/account/Account";
 import { Dialog } from "@/shared/components/Dialog/Dialog";
 import { ProfileForm } from "./ProfileForm";
@@ -9,9 +10,10 @@ interface ProfileDialogProps {
 }
 
 export function ProfileDialog({ account, focusCompany, onClose }: ProfileDialogProps) {
+  const form = useProfileFormController(account, onClose);
   return (
-    <Dialog title="แก้ไขโปรไฟล์" onClose={onClose}>
-      <ProfileForm key={account.profile.id} focusCompany={focusCompany} account={account} onSaved={onClose} />
+    <Dialog title="แก้ไขโปรไฟล์" onClose={onClose} busy={form.isSaving}>
+      <ProfileForm focusCompany={focusCompany} form={form} />
     </Dialog>
   );
 }

@@ -60,7 +60,7 @@ export function AccountCard() {
               ออกจากระบบ
             </button>
           </div>
-          {isEditing && <ProfileDialog account={account} onClose={closeProfile} />}
+          {isEditing && <ProfileDialog key={account.profile.id} account={account} onClose={closeProfile} />}
         </>
       );
   }

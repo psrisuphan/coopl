@@ -13,7 +13,7 @@ export function CompanyPrompt({ account }: { account: SignedInAccount }) {
       <p>เพิ่มข้อมูลสถานประกอบการครั้งเดียว เพื่อช่วยกรอกเอกสารสหกิจศึกษา</p>
       <Button variant="secondary" onClick={() => setEditing(true)}>เพิ่มข้อมูล</Button>
       <Button variant="quiet" onClick={dismiss}>ไว้ทีหลัง</Button>
-      {editing && <ProfileDialog focusCompany account={account} onClose={() => setEditing(false)} />}
+      {editing && <ProfileDialog key={account.profile.id} focusCompany account={account} onClose={() => setEditing(false)} />}
     </aside>
   );
 }

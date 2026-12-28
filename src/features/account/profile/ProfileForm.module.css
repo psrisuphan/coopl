@@ -1,4 +1,7 @@
 .form {
+  min-width: 0;
+  padding: 0;
+  border: 0;
   display: grid;
   gap: 1rem;
 }

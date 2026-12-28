@@ -25,6 +25,7 @@ export function useProfileFormController(
   const isSaving = status === "saving";
   const { change, save } = createProfileFormHandlers({
     details,
+    isSaving,
     updateDetails: setDetails,
     setStatus,
     saveProfile,
@@ -41,6 +42,7 @@ export function useProfileFormController(
     periodError:
       problem === "end-before-start" ? "วันสิ้นสุดอยู่ก่อนวันเริ่มฝึกงาน ลองตรวจสอบวันที่อีกครั้ง" : undefined,
     isFirstTime,
+    isSaving,
     hasAgreed,
     setHasAgreed,
     isReadingPolicy,

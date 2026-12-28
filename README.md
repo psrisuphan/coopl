@@ -89,6 +89,7 @@ Every push to `main` is tested, built and published to GitHub Pages by [site.yml
 
 ## Documentation
 
+- [Improvement plan](docs/IMPROVEMENTS.md) covers product goals, proposed changes, estimates, and how to resume work.
 - [Architecture](docs/ARCHITECTURE.md): layers, where each rule lives, and how to change a form
 - [Setup](docs/SETUP.md): configuring Supabase, Google sign-in and GitHub
 - [Database](docs/database/README.md): tables, access rules and migrations

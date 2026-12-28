@@ -1,0 +1,270 @@
+# Coopl improvement plan
+
+Coopl helps Thai cooperative education students record work during an internship and prepare CPE-PT-01 through CPE-PT-09. The goal is to **enter information once, know which workdays still need a log, and produce accurate documents without retyping or losing work**. Students should be able to start even if their employer, schedule, or end date may change.
+
+## Resume here
+
+**Planning baseline** — `bffb473` on `main`. At this baseline, all 11 steps were pending. See the [session handoff](#session-handoff) for later updates. The signed-in home chart and the CPE-PT-02 PDF export already exist. This document describes future work. Check the current branch, working tree, and recent commits before assuming anything is still pending.
+
+**Suggested first implementation** — [Step 1](#step-1-open-the-right-day), then [step 2](#step-2-reserve-two-weeks-after-the-internship-ends). Both can ship without a database migration. The [roadmap](#effort-and-risk-by-change) gives each step a stable number. Use those numbers in follow-up work.
+
+**What the owner requested**
+
+- Keep initial setup short. Require only internship dates, then offer a dismissible way to finish the profile later.
+- Remember the internship company and reuse its details across relevant documents.
+- Support working weeks other than Monday–Friday. Calculate progress and actual scheduled days left consistently.
+- Show two reserve weeks in the weekly log for possible extensions. Use a clear, labeled boundary so students can tell where the official period ends.
+
+**Proposed scope** — Direct entry links, missing-day reminders, richer notes, copying an entry, persistent drafts, and submission tracking are suggested improvements. The build order, estimates, field choices, and defaults below are recommendations. Keep optional work independent so the owner can prioritize a requested feature directly.
+
+### A student journey to test end to end
+
+A student signs in with only dates, skips the profile prompt, and records a note. Later they enter a company and choose Tuesday–Saturday. The homepage reflects that schedule, and the student can open a missed Saturday directly. They record an extra shift after the official end date while waiting for an extension. The shift stays outside official totals until they update the dates. They then export PT-02 with the company and shift included, correct a sentence for the PDF, and find the original log unchanged.
+
+### Existing behavior to preserve
+
+- The interface is in Thai. Keep labels short, use the existing illustrated style, and avoid unnecessary counts, persistent banners, or more setup screens. Keep mobile navigation usable and the footer desktop-only.
+- Google sign-in and Supabase support profiles and daily logs. The eight general forms work without an account. Keep their manual fields and local PDF generation available to guests.
+- PT-02 uses signed-in entries, an editable date range, per-date overrides, a live preview, and multi-page PDFs. Keep the original blank downloads available. Preserve CSV, Excel, and monthly reports.
+- Follow [the architecture](ARCHITECTURE.md). Connect features in `src/app/routes/`, keep date logic in pure rules, state in controllers, and Supabase access in repositories. Use shared hash routes from `src/shared/config/routes.ts`. Paths in the implementation notes below are relative to `src/` unless stated otherwise.
+
+## Recommended build order
+
+**First release — open today’s editor directly and add the two reserve weeks.** Both changes work with the existing log records. They give students an immediate improvement while we settle the schedule rules that affect progress and reminders.
+
+1. Make the homepage action open today’s entry. Keep the regular calendar link available and test returning to the calendar after saving or cancelling.
+2. Fix the weekly summary so only dates inside the official period count. Add a regression test for an internship that ends midweek.
+3. Add the 14 reserve dates and their visible boundary. Verify that saving a reserve entry leaves the official totals unchanged, then extend the end date and confirm the saved entry counts exactly once.
+
+**Next, build the optional profile and schedule before switching on missed-day reminders.** This avoids telling students to catch up on days they were never scheduled to work. Company autofill and richer daily entries can then share the same profile defaults.
+
+### Effort and risk by change
+
+Estimates assume one developer familiar with Coopl. They include implementation, migrations where needed, tests, and desktop and mobile checks. They exclude waiting for product decisions or deployment access. The ranges are planning estimates, not delivery dates.
+
+Risk reflects the impact of a mistake. Low covers a localized, reversible UI issue. Medium covers incorrect counts, navigation, or document output. High covers errors that could affect many calculations, lose saved work, or expose private data.
+
+| Order | Change | Developer days | Risk | Main risk and how to check it |
+| --- | --- | ---: | --- | --- |
+| 1 | [Open today’s entry](#step-1-open-the-right-day) | 0.5–1 | Low | Opening the wrong date or reopening the editor on Back. Test a new entry, an existing entry, and a visit outside the internship period. |
+| 2 | [Weekly totals and reserve dates](#step-2-reserve-two-weeks-after-the-internship-ends) | 1–2 | Medium | Extra days inflate totals. Test midweek and Saturday endings, a year boundary, and a later extension. |
+| 3 | [Dates-only setup and optional profile sections](#step-3-first-sign-in-and-optional-follow-up) | 1–2 | Medium | Existing users get redirected or a partial save clears other fields. Test first sign-in, returning users, and saving one section at a time. |
+| 4 | [Working schedule and days left](#step-4-working-schedule-and-days-left) | 3–5 | High | The homepage, calendar, and reports disagree. Run the same date cases through all three, including holidays, zero workdays, and a Tuesday–Saturday week. |
+| 5 | [Missing-entry notice and links](#step-5-help-students-catch-missed-entries) | 1–2 | Medium | False reminders. Exclude today, reserve dates, and days off. Hide the notice when loading fails and verify it updates after a save. |
+| 6 | [Company details, default hours, and completion prompt](#steps-6-and-7-company-details-and-document-autofill) | 2–3 | High | Profile updates erase data or expose another account’s details. Check partial saves, dismissal, reload, and switching accounts. |
+| 7 | [Autofill matching document fields](#steps-6-and-7-company-details-and-document-autofill) | 2–4 | Medium | Defaults overwrite manual edits or overflow the PDF. Start with PT-01 and PT-02, then check each matching form with long Thai names and blank fields. |
+| 8 | [Daily hours, problems, solutions, and PT-02 export](#steps-8-and-9-record-more-detail-and-reuse-yesterdays-work) | 3–5 | High | New fields are lost on save or change old entries. Round-trip old and new records, test an hours override, and inspect a multi-page Thai PDF. |
+| 9 | [Copy yesterday’s entry](#steps-8-and-9-record-more-detail-and-reuse-yesterdays-work) | 0.5–1 | Medium | A copy replaces today’s work. Preview before saving and test an empty yesterday, an existing today, and cancellation. |
+| 10 | [Persistent local drafts](#step-10-keep-unfinished-drafts-available) | 3–5 | High | Private drafts appear under another account or vanish on reload. Test account switching, recovery, deletion, and unavailable storage. |
+| 11 | [Submission tracker](#step-11-track-document-submissions) | 3–5 | Medium | A download is mistaken for submission. Test all nine forms, changes to deadlines, and manual status updates after reopening the app. |
+
+The first release is roughly **1.5–3 developer days**. The full list is roughly **20–35 developer days** if built sequentially. These estimates assume a recurring weekly schedule, local text drafts, and manual submission tracking. Re-estimate if we add rotating shifts, historical schedule changes, attachment recovery, cloud draft sync, or automatic submission checks.
+
+### Dependencies
+
+Steps 1 and 2 are independent. Step 5 reuses the editor navigation from step 1 and schedule logic from step 4. Steps 4 and 6 share the profile editor from step 3. Company storage can proceed before schedules, with the combined prompt deferred. Step 7 needs the relevant profile fields from step 6. Step 8 can add daily fields before company autofill, then use saved default hours when available. Do step 9 after deciding which fields to copy. Steps 10 and 11 can ship separately.
+
+### Decisions and rollout checks
+
+- **Before schedule work**, settle the [open schedule decisions](#step-4-working-schedule-and-days-left). A simple first version could keep the calendar-time ring, show remaining scheduled workdays beside it, and use one weekly pattern for the entire internship.
+- **Before collecting new data**, add optional fields to [the profile](database/app_user.md) and [daily entries](database/day_entry.md) in separate migrations as each feature ships. Update column permissions and API documentation. Test that old records still load and that one account cannot read or change another account’s records.
+- **Before showing the completion prompt**, make sure both company details and working days can be edited. Dismissing it must leave all features usable.
+- **Before each release**, run `npm test` and `npm run build`, then check the affected flow on mobile and desktop. For PDF changes, inspect the downloaded file as well as the preview.
+
+## Step 1. Open the right day
+
+Open today’s editor directly from **บันทึกวันนี้** on the homepage. If an entry already exists, **ดูบันทึกวันนี้** should open it for review.
+
+The homepage currently links to the calendar, where `openDay` starts empty. Pass the intended date from `features/portal/home/HomePage.tsx` through `app/routes/DailyLogRoute.tsx` to `controllers/dailyLog/useCalendarController.ts`. Reuse `features/dailyLog/editor/DayEditor.tsx`. Step 5 can use the same path for any missed date.
+
+- Resolve today in Bangkok. Wait for the correct account’s entries to load before opening the editor. Never present an empty replacement for a saved entry while loading or after a failed load.
+- Open the target month even if the requested date falls in another year. Consume the request once so closing, refreshing, or pressing Back does not unexpectedly reopen the dialog. Keep the calendar’s ordinary navigation and **บันทึกวันนี้** button working.
+- For ordinary calendar visits, invalid dates, or the homepage outside the official period, open the calendar without a dialog. Reserve dates remain editable from the weekly view.
+
+## Step 2. Reserve two weeks after the internship ends
+
+The weekly view currently stops on the Saturday of the week containing the saved end date. Students whose internship runs longer should be able to keep logging while they confirm the new end date.
+
+- Show **14 consecutive calendar days** starting the day after the saved end date. Include the remaining days of the final week in those 14 days, then add enough Sunday–Saturday rows to cover the rest. Leave the monthly view unchanged.
+- Mark the first reserve date with a visible boundary and the label **ช่วงสำรองสำหรับขยายเวลาฝึกงาน**. Outline the reserve dates even when the boundary falls midweek. Keep the label readable on mobile and include the reserve status in each date’s accessible name.
+- Let students open, save, and edit entries on reserve dates as usual. Keep any trailing cells after day 14 visually distinct from the reserve period.
+- Keep the official end date unchanged until the student edits it. Exclude reserve dates from required weekly totals, missing-entry reminders, internship progress, days remaining, and the default CPE-PT-02 date range. Allow students to include saved reserve entries by selecting a wider export range.
+- When the end date changes, retain all saved entries, count newly covered dates as regular internship days, and move the reserve window to follow the new end date.
+
+**Interpretation.** The reserve is exactly 14 calendar days, including weekends and holidays. If the owner wants two full rows after the last displayed Saturday instead, confirm the boundary before changing these examples.
+
+**Example.** If the internship ends on Wednesday, 30 December 2026, the reserve starts on Thursday, 31 December and ends on Wednesday, 13 January 2027. The boundary belongs inside the December week. Also test a Saturday end date, when the reserve fills exactly two complete rows.
+
+### Implementation and acceptance checks
+
+- The **สัปดาห์** tab uses the internal view name `internship`. In `rules/dailyLog/calendar.ts`, extend the display through the Saturday containing `addDays(end, 14)`. Keep the original period for `countWeeks`, the toolbar, progress and exports. Use the calendar helpers in `shared/lib/days.ts` for Sunday-based weeks and Bangkok dates.
+- In `controllers/dailyLog/useCalendarController.ts` and `rules/dailyLog/calendarWeek.ts`, distinguish official dates, reserve dates and padding. Currently `describeWeek` counts the entire row. Limit the weekly summary to official dates on both ends. A reserve-only row should show its reserve label without a missing-work quota. Preserve the current monthly grid and its own date range.
+- In `features/dailyLog/calendar/InternshipView.tsx` and its CSS, keep reserve styling separate from the saved status, holiday, today and keyboard focus indicators. Check the two-column mobile layout where the boundary can wrap. No extra database flag is needed because the dates determine the boundary.
+- Extend `tests/dailyLog/calendar.test.ts` at the repository root. Its existing 16 Dec 2026–15 Jan 2027 example should still count **5 official weeks**, display **7 rows** from 13 Dec through 30 Jan, and mark **16–29 Jan** as reserve. The last Saturday is padding. Check the first partial week too.
+- Save a note on 18 Jan, reopen it, then change the end date to 20 Jan. The note should enter the default PT-02 export once. The new reserve runs 21 Jan–3 Feb. Shortening the period again must leave that note available in the monthly view and explicitly chosen export ranges.
+
+## Step 3. First sign-in and optional follow-up
+
+Keep the current minimum for setup. Ask only for the internship start and end dates on first sign-in. Move optional fields to the profile so students can start logging even if they do not know their supervisor or schedule yet.
+
+`features/account/setup/SetupPage.tsx` and `features/account/profile/ProfileDialog.tsx` share `ProfileForm.tsx`. Give setup a dates-only variant and keep the full settings editor. Preserve the date validation in `rules/account/profileRules.ts` and the routing check in `app/routes/toLogOwner.ts`. A missing employer must never create a login loop.
+
+Ship the prompt in step 6 when both sections exist. After setup, show a small, dismissible homepage prompt such as **เพิ่มข้อมูลฝึกงาน** with a short explanation of the benefit.
+
+> เพิ่มข้อมูลบริษัทและวันทำงาน เพื่อกรอกเอกสารอัตโนมัติและดูจำนวนวันทำงานที่เหลือ
+>
+> **เพิ่มข้อมูล** · **ไว้ทีหลัง**
+
+- Link directly to the unfinished sections. Let students save one section at a time and return through profile settings.
+- Keep access to the homepage, daily log, and document exports independent of optional profile completion. Existing users should never be sent back through setup for these additions.
+- Hide the prompt once students have added company details and confirmed their working days, or dismissed it. Keep settings accessible either way.
+
+## Step 4. Working schedule and days left
+
+Let each student select their usual working days from all seven days of the week. Keep Monday through Friday with Thai public holidays excluded as the default for new and existing accounts. Let students confirm that default or change it later. Working hours are a separate, optional setting.
+
+Use one schedule wherever the app counts expected workdays. Show remaining workdays on the homepage with wording such as **เหลือวันทำงานอีก 18 วัน**. Keep saved entries intact when the schedule changes.
+
+### Proposed counting rules
+
+- Count scheduled workdays within the internship dates, including both endpoints. Apply holiday exclusions once.
+- Count today as elapsed if scheduled, consistent with the current workday counter. Remaining workdays are scheduled dates after today. Before the internship, all scheduled days remain. After it ends, none remain.
+- Calculate workday progress as elapsed scheduled days divided by total scheduled days. Show a dash if the period has no scheduled days. Label the ring clearly if it switches from calendar time to workday progress.
+- Keep attendance and saved notes separate from scheduled time. A missed log does not add a day to the internship. An entry on a day off stays visible and exportable.
+
+**Example.** For a Tuesday–Saturday schedule over two full weeks without holidays, there are 10 workdays. On the first Friday, 4 have elapsed and 6 remain. Saturday counts and Monday does not.
+
+**Open decisions.** Should a schedule change recalculate earlier weeks and reminders? Should students be able to override public holidays, add one-off shifts, or set an effective date for changes? Should the homepage ring switch to workday progress or keep calendar progress alongside the workdays-left count?
+
+### How to keep the numbers consistent
+
+Store the selected weekdays on the profile. One option is a nullable list of unique weekday numbers, Sunday 0 through Saturday 6, matching `weekday()`. An unset value uses the default schedule and leaves the confirmation prompt eligible. Explicitly saving Monday–Friday counts as confirmation. Proposed validation requires at least one selected day. A short internship may still contain zero scheduled days.
+
+Pass the schedule through `app/routes/toLogOwner.ts`. Centralize expected-day logic in `rules/dailyLog/workdays.ts` and use it in `internship.ts`, `calendar.ts`, and `calendarWeek.ts`. Review hardcoded weekend hints in the day editor and weekly summary tooltip. Update `controllers/dailyLog/useProgressController.ts` and `features/portal/home/InternshipChart.tsx` together.
+
+| Question | What to count |
+| --- | --- |
+| How much of the internship has passed? | The existing ring uses calendar dates through today. Keep that meaning unless the label and calculation change together. |
+| How many workdays are left? | Scheduled dates strictly after today within the official period. Elapsed plus remaining must equal total scheduled days. |
+| How many days did the student record? | Distinct saved dates in the selected range, including days off. Keep the existing extra recorded days in both sides of the recording meter. |
+| Which days need attention? | Scheduled dates before today within the official period that have no entry. Never subtract the raw recorded count from elapsed workdays. |
+
+The printable monthly report currently counts actual entries by status. Keep those totals, the monthly calendar, and CSV/Excel exports faithful to the selected range, including weekend and reserve records. Apply schedule filtering only to expected-day metrics.
+
+## Step 5. Help students catch missed entries
+
+Show a homepage notice only when past scheduled workdays have no entry. Keep missing entries separate from the time left in the internship.
+
+> **ยังไม่ได้บันทึก 3 วัน**<br>
+> 14, 16 และ 17 ธ.ค.<br>
+> **ดูวันที่ยังไม่ได้บันทึก →**
+
+- Check dates within the internship period through yesterday. Keep today’s reminder separate.
+- Use the same schedule and holiday rules as the progress calculation. A scheduled Saturday can be missing, while a regular Monday off should never trigger a reminder.
+- Count saved leave and holiday entries as recorded.
+- Link each missing date to its editor and update the notice after saving.
+
+Reuse step 1’s date navigation and step 4’s workday rule. Compute the list only after a successful load. For a long backlog, show the count and a few dates with a link to the full list. On return from editing, refresh the count and remove the notice when the last gap is filled.
+
+**Test case.** Set the start to Tuesday, the end to Sunday and today to that Sunday. Use a Tuesday–Saturday schedule with no holidays. Log Tuesday, Wednesday, Friday and Sunday. Thursday and Saturday are still missing. Saving leave for Thursday should leave only Saturday. A note on Sunday must never hide a missed shift.
+
+## Steps 6 and 7. Company details and document autofill
+
+Save the internship company with the student’s account so details are available across sessions and devices. Let students save any of these fields individually.
+
+- Company name and address
+- Department and position
+- Supervisor’s name and position
+- Academic year and semester
+- University advisor
+- Normal working hours
+
+Prefill matching fields across documents. For example, use the saved company name in CPE-PT-01 and in **สถานที่ฝึกงาน** on CPE-PT-02. Fill the supervisor’s name and position where applicable. Leave unknown fields blank and preserve manual edits when the profile changes. Editing a form should never change the saved company details.
+
+**Step 6 — profile storage.** Start with one current company per student. Keep Thai and English names separate when provided. Distinguish the student’s position, workplace supervisor, and university advisor. Save only the edited section or merge it with the existing profile. The current `repositories/account/supabaseProfileRepository.ts` maps empty strings to null, so sending a blank field for an untouched section could erase data. Test reading and updating each section independently. Decide whether **ไว้ทีหลัง** applies to the account or the current device before storing it.
+
+**Step 7 — form defaults.** The eight general forms use `app/routes/DocumentRoute.tsx` and `rules/documents/formLayout.ts`. PT-02 uses `app/routes/LogFormRoute.tsx` and `controllers/documents/useLogFormController.ts`. Check the following candidate mappings against each form’s labels in `data/documents/forms/` before wiring them up.
+
+| Document | Candidate fields and safeguards |
+| --- | --- |
+| PT-01 | Company `name_th`, `name_en`, `address`, `postcode`. Workplace supervisor `ad_name`, `ad_position`. Leave coordinator details separate. |
+| PT-02 | `workplace`, `supervisor`, `position`, `year`, `hours`. The position here belongs to the supervisor. |
+| PT-03 | `company`. Never copy the company address into the student’s accommodation. |
+| PT-04 | `company_th`, `company_en`, `sup_name`, `sup_position`, student `job_position`. Use structured address fields only when known. |
+| PT-05 and PT-06 | `company`, `supervisor_name`, `supervisor_position`. Keep signatures and signing dates empty. |
+| PT-07 and PT-08 | `company`. Leave the evaluator and scores for the person evaluating. |
+| PT-09 | `company` and the university advisor’s `advisor_name`. Leave the signature and signing date empty. |
+
+Use explicit edits first, including deliberately cleared fields, then restored overrides, then profile defaults. Test delayed profile loading, a different signed-in user, and a guest. A form opened by another user must never inherit the previous user’s edits.
+
+## Steps 8 and 9. Record more detail and reuse yesterday’s work
+
+- Keep the note and status visible. Put optional working hours, problems, and solutions under **รายละเอียดเพิ่มเติม**.
+- Remember normal working hours and let students override them for individual days.
+- Let students copy yesterday’s entry, review it, and save it for today.
+- Fill CPE-PT-02 from the saved details. Keep export-only edits separate from the original log.
+
+**Step 8 — save and export.** Currently `day_entry` stores only status and note for each owner and date. Extend `models/dailyLog/Entry.ts`, the editor controller, save handler, service and both read and write paths in `repositories/dailyLog/supabaseEntryRepository.ts`. Add optional start and end times and a combined problems/solutions field matching PT-02. Decide how to represent overnight shifts before validating time order. Keep existing notes readable without migration of their text.
+
+Carry the fields through `LogFormRoute.tsx`, `models/documents/LogForm.ts` and `rules/documents/logForm.ts`. For working days, use the date-specific export edit first, then saved daily hours, then the export’s default hours initialized from the profile. Leave and holiday entries should never inherit standard hours. Keep overrides keyed by date when the range changes. Decide whether new fields belong in other export formats before changing their columns.
+
+**Step 9 — copy safely.** Use the previous calendar day relative to the day being edited. Offer a preview only when a source entry exists. Start with work notes and hours. Do not silently copy leave, holidays or unresolved problems. Preserve the target date and any unsaved text. Save only on explicit confirmation, leaving the original entry intact.
+
+## Step 10. Keep unfinished drafts available
+
+Regular form drafts currently last for the browser tab’s session. CPE-PT-02 export adjustments are temporary.
+
+- Offer optional autosave that survives closing and reopening the browser.
+- Let students recover or explicitly delete a draft, including CPE-PT-02 export adjustments.
+- Keep sensitive document data on the device by default and separate drafts by account on shared devices.
+
+Start with `repositories/documents/sessionDraftRepository.ts`. Step 7 separated guest and account keys for session drafts. Keep this separation when extending retention. Scope drafts by owner, form ID and format version. Never assign old unowned drafts to a signed-in account automatically. Clear in-memory form state on account changes.
+
+Persist only explicit text edits and relevant settings. For PT-02 restore the date range and per-date overrides over the latest saved log. Skip missing dates without recreating deleted notes. Keep photos, generated PDFs and credentials out of draft storage. Verify that clearing a draft does not immediately recreate it, and that blocked or full storage still allows editing and downloading.
+
+## Step 11. Track document submissions
+
+Organize CPE-PT-01 through CPE-PT-09 by internship stage. Let students set deadlines and update each document’s status.
+
+| Status | Meaning |
+| --- | --- |
+| ยังไม่ได้กรอก | Not started |
+| กำลังกรอก | In progress |
+| รอลงนาม | Awaiting signatures |
+| ส่งแล้ว | Submitted |
+
+Highlight upcoming deadlines and documents waiting for signatures. Let students mark a document as submitted themselves, since downloading a PDF does not confirm submission.
+
+Use `data/documents/documents.json` as the catalog and `controllers/documents/useDocumentHubController.ts` as the starting point. The first version assumes one optional deadline and one manually editable status per student and document. A submitted status is self-reported. Let students correct it. Keep guest access and the existing PT-02 route.
+
+**Decide before implementation** whether this should sync across devices and whether PT-02 needs separate submission periods. If stored in Supabase, restrict reads and writes to the owner. Keep tracking metadata separate from document contents. Do not assume official deadlines or send notifications.
+
+## Release checklist
+
+Use Node.js 24 or later and the [setup guide](SETUP.md). Run commands from the repository root. Use synthetic profiles and entries for screenshots and export checks.
+
+| Area | Evidence to collect before marking the step complete |
+| --- | --- |
+| Automated checks | Add regression cases for the behavior changed. Run `npm test`, `npm run build` and `git diff --check`. Review any changes to expected results in `tests/dailyLog/goldenLog.test.ts` and `tests/documents/goldenLayout.test.ts`. |
+| Calendar and profile | Test a new and a returning user, a slow or failed fetch, retry, and a failed save without losing typed text. Check Bangkok midnight, a holiday, and dates spanning two months or years. |
+| UI | Run `npm run dev`. Check 320 px, 390 px, tablet and desktop widths with long Thai text. Check keyboard focus, accessible labels, and that status is clear without color. |
+| PDF | Test short and long names, Thai marks, both ink colors, multi-line notes and at least three PT-02 pages. Check each page against the preview for duplicate rows, missing entries, clipping, overlapping dotted lines, and matching parentheses around supervisor names. Include PT-06 when changing shared layout or autofill. |
+| Data changes | Add a new numbered SQL migration under `migrations/`. Update the [database](database/README.md) and [API](api/README.md) docs and test with `tests/database/access.test.ts` and `tests/database/docs.test.ts`. The local test database applies migrations in filename order. Document columns in schema order. |
+
+A push to `main` triggers the [site workflow](../.github/workflows/site.yml). For schema changes, verify the additive migration and permissions in the target environment before publishing a client that selects the new columns. Keep the prior client working so it can be redeployed without deleting new data. A passing local database test does not establish that the hosted database was migrated.
+
+## Session handoff
+
+**Current status** — Steps 6 and 7 are implemented. The owner confirmed migration 006 was applied. Steps 1–5 and 8–11 remain pending. Step 1 is still the next suggested task.
+
+After each implementation session, update this section and the next suggested task. Keep the step numbers stable. Record what changed even if the work is still local. Distinguish tested changes from deployed changes.
+
+| Step and status | Code or migration reference | Decisions and checks completed | Remaining work or blockers |
+| --- | --- | --- | --- |
+| Planning baseline | `bffb473` | Existing homepage and PT-02 features identified. Requirements and suggested implementation order documented. | Steps 1–11 pending at baseline. |
+| 6 · Implemented | [006_internship_details.sql](../migrations/006_internship_details.sql), profile editor and company prompt | One company per profile. Save only changed fields. Company-only reminder dismissed per account on this device. Local PostgreSQL access tests and synthetic browser checks at 320, 390, 768 and 1440 px passed. | Combine with workday confirmation after step 4. |
+| 7 · Implemented | [Profile mapping](../src/app/routes/profileDefaults.ts), form definitions and PT-02 controller | All nine forms tested. Thai name first for generic company fields. Session drafts scoped to account or guest. Checked synthetic PT-01, PT-02 and PT-06 downloads. | No automatic assignment of legacy unowned drafts. Department and semester have no unambiguous matching fields. Verify with hosted accounts after deployment. |
+
+**Example request for a new session**
+
+> Read `docs/IMPROVEMENTS.md`, especially the session handoff. Check the current repository against the plan. Implement the next pending step, preserve the existing Thai UI and behavior outside that step, run the relevant checks, and update the handoff with results and any unresolved decisions.

@@ -6,7 +6,7 @@ Coopl helps Thai cooperative education students record work during an internship
 
 **Planning baseline** — `bffb473` on `main`. At this baseline, all 11 steps were pending. See the [session handoff](#session-handoff) for later updates. The signed-in home chart and the CPE-PT-02 PDF export already exist. This document describes future work. Check the current branch, working tree, and recent commits before assuming anything is still pending.
 
-**Next suggested implementation** — [Step 3](#step-3-first-sign-in-and-optional-follow-up) simplifies first sign-in, followed by [step 4](#step-4-working-schedule-and-days-left) for working schedules. The [roadmap](#effort-and-risk-by-change) gives each step a stable number. Use those numbers in follow-up work.
+**Next suggested implementation** — [Step 5](#step-5-help-students-catch-missed-entries) adds links to missed scheduled days. The [roadmap](#effort-and-risk-by-change) gives each step a stable number. Use those numbers in follow-up work.
 
 **What the owner requested**
 
@@ -134,7 +134,7 @@ Use one schedule wherever the app counts expected workdays. Show remaining workd
 
 **Example.** For a Tuesday–Saturday schedule over two full weeks without holidays, there are 10 workdays. On the first Friday, 4 have elapsed and 6 remain. Saturday counts and Monday does not.
 
-**Open decisions.** Should a schedule change recalculate earlier weeks and reminders? Should students be able to override public holidays, add one-off shifts, or set an effective date for changes? Should the homepage ring switch to workday progress or keep calendar progress alongside the workdays-left count?
+**Decisions.** One schedule applies to the entire internship, including earlier weeks. Thai public holidays stay excluded. Students can record extra shifts on days off. The ring shows calendar time and the homepage lists remaining scheduled days separately.
 
 ### How to keep the numbers consistent
 
@@ -255,7 +255,7 @@ A push to `main` triggers the [site workflow](../.github/workflows/site.yml). Fo
 
 ## Session handoff
 
-**Current status** — Steps 1, 2, 6 and 7 are implemented. Steps 3–5 and 8–11 remain pending. Start with step 3. Steps 1 and 2 use the existing schema. The owner confirmed migration 006 was applied for step 6.
+**Current status** — Steps 1–4, 6 and 7 are implemented. Steps 5 and 8–11 remain pending. Start with step 5. The owner confirmed migrations 006 and 007 were applied.
 
 After each implementation session, update this section and the next suggested task. Keep the step numbers stable. Record what changed even if the work is still local. Distinguish tested changes from deployed changes.
 
@@ -264,7 +264,9 @@ After each implementation session, update this section and the next suggested ta
 | Planning baseline | `bffb473` | Existing homepage and PT-02 features identified. Requirements and suggested implementation order documented. | Steps 1–11 pending at baseline. |
 | 1 · Implemented | [Calendar controller](../src/controllers/dailyLog/useCalendarController.ts) and [link tests](../tests/dailyLog/requestedLogDay.test.ts) | The homepage uses `#/daily-log?day=today`. Explicit dates use YYYY-MM-DD. The calendar consumes the request after loading the signed-in log. Verified Bangkok midnight, saved and new entries, failed load and retry, Back, Forward and refresh locally. | Step 5 can reuse `ROUTES.logDay(day)`. |
 | 2 · Implemented | [Week rules](../src/rules/dailyLog/calendarWeek.ts) and [calendar tests](../tests/dailyLog/calendar.test.ts) | Weekly totals use official dates. The next 14 dates are editable. Verified 320, 390, 768 and 1440 px, extension, shortening, the monthly view and a downloaded PT-02 with synthetic entries. | Browser tests used simulated Supabase responses. Check the Site workflow for deployment status. |
-| 6 · Implemented | [006_internship_details.sql](../migrations/006_internship_details.sql), profile editor and company prompt | One company per profile. Save only changed fields. Company-only reminder dismissed per account on this device. Local PostgreSQL access tests and synthetic browser checks at 320, 390, 768 and 1440 px passed. | Combine with workday confirmation after step 4. |
+| 3 · Implemented | [Setup form](../src/features/account/profile/ProfileForm.tsx) and [setup test](../tests/account/setup.test.ts) | First sign-in asks only for dates and policy agreement. Optional profile sections remain in settings. The homepage prompt remembers dismissal per profile on this device. | No schedule confirmation required. |
+| 4 · Implemented | [007_working_days.sql](../migrations/007_working_days.sql) and [schedule tests](../tests/dailyLog/workingDays.test.ts) | Default Monday–Friday. Tested Tue–Sat, public holidays, zero workdays, failed saves, changing schedules and retaining extra records. Browser checks at 320, 390, 768 and 1440 px used simulated accounts. | Check the Site workflow for deployment status. Reuse `isWorkday` in step 5. |
+| 6 · Implemented | [006_internship_details.sql](../migrations/006_internship_details.sql), profile editor and company prompt | One company per profile. Save only changed fields. Company and schedule reminder dismissed per account on this device. Local PostgreSQL access tests and synthetic browser checks at 320, 390, 768 and 1440 px passed. | Combined with optional workday confirmation in step 4. |
 | 7 · Implemented | [Profile mapping](../src/app/routes/profileDefaults.ts), form definitions and PT-02 controller | All nine forms tested. Thai name first for generic company fields. Session drafts scoped to account or guest. Checked synthetic PT-01, PT-02 and PT-06 downloads. | No automatic assignment of legacy unowned drafts. Department and semester have no unambiguous matching fields. Verified the eight general forms on the live site. PT-02 was tested with synthetic entries because the live account had no logs. |
 
 **Example request for a new session**

@@ -8,6 +8,7 @@ import { PageBody } from "@/shared/components/PageBody/PageBody";
 import { PageTitle } from "@/shared/components/PageTitle/PageTitle";
 import { ROUTES } from "@/shared/config/routes";
 import styles from "./DocumentFormPage.module.css";
+import { DraftBar } from "./DraftBar";
 import { DocumentPreview } from "./DocumentPreview";
 import { DownloadPanel } from "./DownloadPanel";
 import { FormSection } from "./FormSection";
@@ -31,11 +32,12 @@ export function DocumentFormPage({ formId, student, ownerId }: DocumentFormPageP
       <PageTitle>{editor.title}</PageTitle>
       <header className={styles.header}>
         <BackLink to={ROUTES.documents}>แบบฟอร์ม</BackLink>
-        <Button variant="quiet" icon="ink_eraser" onClick={editor.clear}>
+        <Button variant="quiet" icon="ink_eraser" onClick={() => editor.clear()}>
           ล้างข้อมูล
         </Button>
         <h1>{editor.title}</h1>
       </header>
+      <DraftBar {...editor.draft} onDelete={() => editor.clear(false)} />
       <div className={styles.columns}>
         <form className={styles.form} onSubmit={(event) => event.preventDefault()}>
           {editor.sections.map(({ title, rows, controls }) => {

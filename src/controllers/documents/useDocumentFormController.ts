@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { documentCatalogService, documentFormService } from "@/containers/documents";
 import { createDownloadHandler } from "@/handlers/documents/downloadHandler";
 import type { DownloadStatus } from "@/models/documents/DownloadStatus";
@@ -11,6 +11,7 @@ import { DEFAULT_INK, isInkName } from "@/rules/documents/inks";
 import { toPreviewPages } from "@/rules/documents/previewPages";
 import { PROBLEM_MESSAGES } from "@/rules/documents/problemMessages";
 import { workPlanEditor } from "@/rules/documents/workPlan";
+import { useDraftController } from "./useDraftController";
 import { usePicturesController } from "./usePicturesController";
 import { useWorkPlanController } from "./useWorkPlanController";
 
@@ -21,11 +22,10 @@ import { useWorkPlanController } from "./useWorkPlanController";
 export function useDocumentFormController(id: FormId, student?: Student, ownerId?: string) {
   const document = documentCatalogService.getDocument(id);
   const form = documentFormService.getForm(id);
-  const [draft] = useState(() => documentFormService.loadDraft(id, ownerId));
-  const [typedValues, setTypedValues] = useState(draft.values);
+  const draft = useDraftController(id, ownerId);
+  const { values: typedValues, setValues: setTypedValues, ink, setInk } = draft;
   const plan = form.workPlan;
   const workPlan = useWorkPlanController(plan, typedValues, setTypedValues);
-  const [ink, setInk] = useState(draft.ink);
   const [typedFileName, setTypedFileName] = useState<string | null>(null);
   const [downloadStatus, setDownloadStatus] = useState<DownloadStatus>("idle");
   const { pictures, problems: pictureProblems, ...pictureHandlers } = usePicturesController();
@@ -38,13 +38,6 @@ export function useDocumentFormController(id: FormId, student?: Student, ownerId
   const layout = useMemo(() => layoutForm(form, values, pictures), [form, values, pictures]);
   const problems = { ...layout.problems, ...pictureProblems };
   const fileName = typedFileName ?? defaultFileName(document, student);
-
-  useEffect(() => documentFormService.saveDraft(id, { values: typedValues, ink }, ownerId), [
-    ownerId,
-    id,
-    typedValues,
-    ink,
-  ]);
 
   return {
     title: `${document.code} · ${document.title}`,
@@ -63,8 +56,10 @@ export function useDocumentFormController(id: FormId, student?: Student, ownerId
       setTypedValues((current) => ({ ...current, [key]: value })),
     addPicture: pictureHandlers.addPicture,
     removePicture: pictureHandlers.removePicture,
-    clear() {
-      setTypedValues(clearedValues(form));
+    draft: draft.controls,
+    clear(blank = true) {
+      draft.clear(blank ? clearedValues(form) : {});
+      setTypedFileName(null);
       workPlan.reset();
       pictureHandlers.clearPictures();
     },

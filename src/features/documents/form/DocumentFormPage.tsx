@@ -37,11 +37,12 @@ export function DocumentFormPage({ formId, student, ownerId }: DocumentFormPageP
       </header>
       <div className={styles.columns}>
         <form className={styles.form} onSubmit={(event) => event.preventDefault()}>
-          {editor.sections.map(({ title, rows }) => (
+          {editor.sections.map(({ title, rows, controls }) => (
             <FormSection
               key={title}
               title={title}
               rows={rows}
+              controls={controls}
               editor={editor}
               onFocusField={showPageOf}
             />

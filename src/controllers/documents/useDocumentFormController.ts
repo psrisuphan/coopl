@@ -10,7 +10,9 @@ import { countFilled, describeProblems, groupIntoRows } from "@/rules/documents/
 import { DEFAULT_INK, isInkName } from "@/rules/documents/inks";
 import { toPreviewPages } from "@/rules/documents/previewPages";
 import { PROBLEM_MESSAGES } from "@/rules/documents/problemMessages";
+import { moveWorkPlanRow } from "@/rules/documents/workPlan";
 import { usePicturesController } from "./usePicturesController";
+import { useWorkPlanController } from "./useWorkPlanController";
 
 /**
  * State and actions of one fill-in document page. We keep only what the user
@@ -21,6 +23,10 @@ export function useDocumentFormController(id: FormId, student?: Student, ownerId
   const form = documentFormService.getForm(id);
   const [draft] = useState(() => documentFormService.loadDraft(id, ownerId));
   const [typedValues, setTypedValues] = useState(draft.values);
+  const plan = form.workPlan;
+  const controls = useWorkPlanController(plan, (from, to) => {
+    if (plan) setTypedValues((current) => moveWorkPlanRow(plan, current, from, to));
+  });
   const [ink, setInk] = useState(draft.ink);
   const [typedFileName, setTypedFileName] = useState<string | null>(null);
   const [downloadStatus, setDownloadStatus] = useState<DownloadStatus>("idle");
@@ -43,7 +49,9 @@ export function useDocumentFormController(id: FormId, student?: Student, ownerId
 
   return {
     title: `${document.code} · ${document.title}`,
-    sections: form.sections.map(({ title, fields }) => ({ title, rows: groupIntoRows(fields) })),
+    sections: form.sections.map(({ title, fields }) => ({
+      title, rows: groupIntoRows(fields), controls: controls(fields[0]),
+    })),
 
     /** What the control of one field shows. */
     valueOf: (key: string) => values[key] ?? "",

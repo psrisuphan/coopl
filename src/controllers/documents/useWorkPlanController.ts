@@ -1,6 +1,14 @@
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import {
+  useEffect, useLayoutEffect, useRef, useState,
+  type Dispatch, type PointerEvent as ReactPointerEvent, type SetStateAction,
+} from "react";
 import type { Field } from "@/models/documents/Field";
+import type { FormValues } from "@/models/documents/FormValues";
 import type { WorkPlanRow } from "@/models/documents/WorkPlanRow";
+import {
+  deleteWorkPlanRow, freeWorkPlanRow, insertSeparator, isSeparator, moveWorkPlanRow,
+  removeSeparator, workPlanSize,
+} from "@/rules/documents/workPlan";
 
 interface Drag {
   from: number;
@@ -12,28 +20,39 @@ const EDGE = 56;
 /** Only the grip captures the pointer. Inputs and the rest of the page scroll normally. */
 export function useWorkPlanController(
   plan: WorkPlanRow[] | undefined,
-  move: (from: number, to: number) => void,
+  values: FormValues,
+  setValues: Dispatch<SetStateAction<FormValues>>,
 ) {
   const [drag, setDrag] = useState<Drag>();
   const gesture = useRef<AbortController | null>(null);
   useEffect(() => () => gesture.current?.abort(), []);
 
-  function commit(rows: HTMLElement[], from: number, to: number) {
-    if (from === to || !rows[to]) return;
-    move(from, to);
-    // Keep keyboard focus with the task and show the destination page in the preview.
+  const [size, setSize] = useState(() => workPlanSize(plan ?? [], values));
+  const [menu, setMenu] = useState<number>();
+  const listRef = useRef<HTMLDivElement>(null);
+  const [focus, setFocus] = useState<{ index: number; selector: string }>();
+
+  // Focus after React has inserted the row or moved its open controls.
+  useLayoutEffect(() => {
+    if (!focus) return;
+    const row = listRef.current?.querySelector<HTMLElement>(`[data-plan-row="${focus.index}"]`);
+    const target = row?.querySelector<HTMLElement>(focus.selector) ?? row?.querySelector("button");
+    target?.focus({ preventScroll: true });
+    row?.scrollIntoView({ block: "nearest" });
+  }, [focus]);
+
+  function commit(from: number, to: number, keyboard = false) {
+    if (!plan || from === to || to < 0 || to >= size) return;
+    setValues((current) => moveWorkPlanRow(plan, current, from, to));
+    setMenu(keyboard ? to : undefined);
     const direction = to < from ? "up" : "down";
-    const row = rows[to];
-    const button = row.querySelector<HTMLButtonElement>(`[data-move="${direction}"]:enabled`)
-      ?? row.querySelector<HTMLButtonElement>("[data-move]:enabled");
-    button?.focus({ preventScroll: true });
-    row.scrollIntoView({ block: "nearest" });
+    setFocus({ index: to, selector: keyboard ? `[data-move="${direction}"]:enabled` : "button" });
   }
 
   function start(event: ReactPointerEvent<HTMLElement>, from: number) {
     if (!event.isPrimary || event.button !== 0 || gesture.current) return;
     const grip: HTMLElement = event.currentTarget;
-    const rows = planRows(grip);
+    const rows = Array.from(listRef.current!.querySelectorAll<HTMLElement>("[data-plan-row]"));
     const pointer = event.pointerId;
     const controller = new AbortController();
     gesture.current = controller;
@@ -90,7 +109,7 @@ export function useWorkPlanController(
       x = e.clientX;
       y = e.clientY;
       cancel();
-      if (frame !== undefined) commit(rows, from, destination());
+      if (frame !== undefined) commit(from, destination());
     }, { signal });
     grip.addEventListener("lostpointercapture", cancel, { signal });
     window.addEventListener("blur", cancel, { signal });
@@ -99,25 +118,67 @@ export function useWorkPlanController(
     }, { signal });
   }
 
-  return function controls(topic: Field | undefined) {
+  function edit(index: number, count: number) {
+    setSize(count);
+    setMenu(undefined);
+    setFocus({ index, selector: "input" });
+  }
+
+  function insert(index: number) {
+    if (!plan) return;
+    const free = freeWorkPlanRow(plan, values, index);
+    if (free < 0) return;
+    setValues((current) => insertSeparator(plan, current, index));
+    edit(index, Math.max(size, free + 1));
+  }
+
+  function controls(topic: Field | undefined) {
     if (!plan || !topic) return;
     const index = plan.findIndex((row) => row.topicKey === topic.key);
-    if (index < 0) return;
+    const row = plan[index];
+    if (!row) return;
+    const separator = isSeparator(row, values);
+    const free = freeWorkPlanRow(plan, values, index);
+    const hasContent = separator ? !!values[row.topicKey] : free !== index;
     return {
-      topic,
-      index,
-      last: index === plan.length - 1,
+      topic, separator, index,
+      open: menu === index,
+      toggle: () => setMenu(menu === index ? undefined : index),
+      canInsert: free >= 0,
+      insert: () => insert(index),
+      convert: () => {
+        setValues((current) => removeSeparator(plan, current, index));
+        edit(index, size);
+      },
+      remove: () => {
+        const question = separator ? "ลบบรรทัดคั่นและชื่อกลุ่มนี้?" : "ลบงานนี้และช่วงสัปดาห์ที่เลือก?";
+        if (hasContent && !window.confirm(question)) return;
+        const count = Math.max(1, size - 1);
+        setValues((current) => deleteWorkPlanRow(plan, current, index));
+        edit(Math.min(index, count - 1), count);
+      },
       dragging: drag?.from === index,
       drop: drag?.to === index && drag.from !== index
         ? (drag.from < index ? "after" : "before") : undefined,
       start: (event: ReactPointerEvent<HTMLElement>) => start(event, index),
-      step: (button: HTMLButtonElement, delta: number) => {
-        if (!gesture.current) commit(planRows(button), index, index + delta);
+      step: (delta: number) => {
+        if (!gesture.current) commit(index, index + delta, true);
       },
     };
-  };
-}
+  }
 
-function planRows(control: HTMLElement) {
-  return Array.from(control.closest("form")!.querySelectorAll<HTMLElement>("[data-plan-row]"));
+  return {
+    listRef, size, controls,
+    limit: plan?.length ?? 0,
+    addTask: () => {
+      if (plan && size < plan.length) edit(size, size + 1);
+    },
+    addSeparator: () => {
+      if (plan) insert(freeWorkPlanRow(plan, values, size - 1) === size - 1 ? size - 1 : size);
+    },
+    reset: () => {
+      setSize(1);
+      setMenu(undefined);
+    },
+  };
 }

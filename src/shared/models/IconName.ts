@@ -2,6 +2,7 @@
 export type IconName =
   | "account_circle"
   | "add_photo_alternate"
+  | "add_row"
   | "arrow_back"
   | "arrow_forward"
   | "beach_access"
@@ -20,6 +21,7 @@ export type IconName =
   | "edit_document"
   | "expand_more"
   | "flag"
+  | "format_list_numbered"
   | "home"
   | "inbox"
   | "ink_eraser"

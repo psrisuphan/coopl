@@ -10,7 +10,7 @@ import { countFilled, describeProblems, groupIntoRows } from "@/rules/documents/
 import { DEFAULT_INK, isInkName } from "@/rules/documents/inks";
 import { toPreviewPages } from "@/rules/documents/previewPages";
 import { PROBLEM_MESSAGES } from "@/rules/documents/problemMessages";
-import { moveWorkPlanRow } from "@/rules/documents/workPlan";
+import { workPlanEditor } from "@/rules/documents/workPlan";
 import { usePicturesController } from "./usePicturesController";
 import { useWorkPlanController } from "./useWorkPlanController";
 
@@ -24,9 +24,7 @@ export function useDocumentFormController(id: FormId, student?: Student, ownerId
   const [draft] = useState(() => documentFormService.loadDraft(id, ownerId));
   const [typedValues, setTypedValues] = useState(draft.values);
   const plan = form.workPlan;
-  const controls = useWorkPlanController(plan, (from, to) => {
-    if (plan) setTypedValues((current) => moveWorkPlanRow(plan, current, from, to));
-  });
+  const workPlan = useWorkPlanController(plan, typedValues, setTypedValues);
   const [ink, setInk] = useState(draft.ink);
   const [typedFileName, setTypedFileName] = useState<string | null>(null);
   const [downloadStatus, setDownloadStatus] = useState<DownloadStatus>("idle");
@@ -36,6 +34,7 @@ export function useDocumentFormController(id: FormId, student?: Student, ownerId
     () => ({ ...defaultValues(form, student), ...typedValues }),
     [form, student, typedValues],
   );
+  const editorForm = workPlanEditor(form, values, workPlan.size);
   const layout = useMemo(() => layoutForm(form, values, pictures), [form, values, pictures]);
   const problems = { ...layout.problems, ...pictureProblems };
   const fileName = typedFileName ?? defaultFileName(document, student);
@@ -49,8 +48,9 @@ export function useDocumentFormController(id: FormId, student?: Student, ownerId
 
   return {
     title: `${document.code} · ${document.title}`,
-    sections: form.sections.map(({ title, fields }) => ({
-      title, rows: groupIntoRows(fields), controls: controls(fields[0]),
+    workPlan,
+    sections: editorForm.sections.map(({ title, fields }) => ({
+      title, rows: groupIntoRows(fields), controls: workPlan.controls(fields[0]),
     })),
 
     /** What the control of one field shows. */
@@ -65,15 +65,16 @@ export function useDocumentFormController(id: FormId, student?: Student, ownerId
     removePicture: pictureHandlers.removePicture,
     clear() {
       setTypedValues(clearedValues(form));
+      workPlan.reset();
       pictureHandlers.clearPictures();
     },
     ink,
     setInk,
 
     previewPages: toPreviewPages(form, documentFormService.getPageImages(id), layout, ink),
-    progress: countFilled(form, values, pictures),
+    progress: countFilled(editorForm, values, pictures),
     /** Empty when everything fits. */
-    missingFields: describeProblems(form, problems),
+    missingFields: describeProblems(editorForm, problems),
 
     fileName,
     setFileName: setTypedFileName,

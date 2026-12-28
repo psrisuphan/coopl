@@ -11,6 +11,7 @@ import styles from "./DocumentFormPage.module.css";
 import { DocumentPreview } from "./DocumentPreview";
 import { DownloadPanel } from "./DownloadPanel";
 import { FormSection } from "./FormSection";
+import { WorkPlan } from "./WorkPlan";
 import { InkPicker } from "./InkPicker";
 
 const INK_LABEL = "สีตัวอักษร";
@@ -37,16 +38,16 @@ export function DocumentFormPage({ formId, student, ownerId }: DocumentFormPageP
       </header>
       <div className={styles.columns}>
         <form className={styles.form} onSubmit={(event) => event.preventDefault()}>
-          {editor.sections.map(({ title, rows, controls }) => (
-            <FormSection
-              key={title}
-              title={title}
-              rows={rows}
-              controls={controls}
-              editor={editor}
-              onFocusField={showPageOf}
-            />
-          ))}
+          {editor.sections.map(({ title, rows, controls }) => {
+            if (controls) {
+              return controls.index === 0
+                ? <WorkPlan key="plan" editor={editor} onFocusField={showPageOf} />
+                : null;
+            }
+            return (
+              <FormSection key={title} title={title} rows={rows} editor={editor} onFocusField={showPageOf} />
+            );
+          })}
           <section className={styles.ink}>
             <h2>{INK_LABEL}</h2>
             <InkPicker label={INK_LABEL} value={editor.ink} onChange={editor.setInk} />

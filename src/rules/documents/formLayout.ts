@@ -28,6 +28,15 @@ export function defaultValues(form: DocumentForm, student?: Student): FormValues
   return values;
 }
 
+/** Explicit blanks override profile defaults even if the profile loads after Clear. */
+export function clearedValues(form: DocumentForm): FormValues {
+  const values: FormValues = {};
+  for (const { key, studentKey } of formFields(form)) {
+    if (studentKey) values[key] = "";
+  }
+  return values;
+}
+
 /** The page a field is printed on, if it is printed at all. */
 export function fieldPage(field: Field): number | undefined {
   const target = field.slots[0] ?? field.imageArea ?? field.options?.[0]?.markSlot;

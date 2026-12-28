@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import type { FormId } from "@/models/documents/FormId";
 import { bundledFormRepository } from "@/repositories/documents/bundledFormRepository";
-import { defaultValues, layoutForm } from "@/rules/documents/formLayout";
+import { clearedValues, defaultValues, layoutForm } from "@/rules/documents/formLayout";
 import { documentStudent, logDefaults } from "@/app/routes/profileDefaults";
 
 const profile = {
@@ -33,6 +33,17 @@ const expected: Record<FormId, Record<string, string>> = {
 };
 
 for (const id of Object.keys(expected) as FormId[]) {
+  it(`keeps ${id} blank when profile defaults arrive after clearing`, () => {
+    const form = bundledFormRepository.getForm(id);
+    const cleared = clearedValues(form);
+    const student = { ...documentStudent(profile), name: "สมชาย", studentId: "123" };
+    const defaults = defaultValues(form, student);
+    expect(Object.keys(cleared).sort()).toEqual(Object.keys(defaults).sort());
+    const values = { ...defaults, ...cleared };
+    expect(Object.values(values).every((value) => value === "")).toBe(true);
+    expect(layoutForm(form, values).texts).toEqual([]);
+  });
+
   it(`fills only matching fields on ${id}`, () => {
     const form = bundledFormRepository.getForm(id);
     expect(defaultValues(form)).toEqual({});

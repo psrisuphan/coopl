@@ -5,7 +5,7 @@ import type { DownloadStatus } from "@/models/documents/DownloadStatus";
 import type { FormId } from "@/models/documents/FormId";
 import type { Student } from "@/models/documents/Student";
 import { defaultFileName } from "@/rules/documents/fileName";
-import { defaultValues, layoutForm } from "@/rules/documents/formLayout";
+import { clearedValues, defaultValues, layoutForm } from "@/rules/documents/formLayout";
 import { countFilled, describeProblems, groupIntoRows } from "@/rules/documents/formProgress";
 import { DEFAULT_INK, isInkName } from "@/rules/documents/inks";
 import { toPreviewPages } from "@/rules/documents/previewPages";
@@ -56,7 +56,7 @@ export function useDocumentFormController(id: FormId, student?: Student, ownerId
     addPicture: pictureHandlers.addPicture,
     removePicture: pictureHandlers.removePicture,
     clear() {
-      setTypedValues({});
+      setTypedValues(clearedValues(form));
       pictureHandlers.clearPictures();
     },
     ink,

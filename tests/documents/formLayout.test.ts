@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { FORM_IDS } from "@/models/documents/FormId";
 import type { PlacedText } from "@/models/documents/FormLayout";
 import type { FormValues } from "@/models/documents/FormValues";
 import { bundledFormRepository } from "@/repositories/documents/bundledFormRepository";
@@ -159,5 +160,44 @@ describe("multiline fields", () => {
 
     expect(texts).toEqual([]);
     expect(problems).toEqual({ outline: "unsupported-character" });
+  });
+
+  it("keeps empty lines in every form's multiline text box", () => {
+    const boxes = FORM_IDS.flatMap((id) => {
+      const form = bundledFormRepository.getForm(id);
+      return form.sections.flatMap((section) =>
+        section.fields.filter((field) => field.kind === "textarea").map((field) => ({ id, field })),
+      );
+    });
+    expect(boxes.map(({ id, field }) => `${id}.${field.key}`)).toEqual([
+      "pt04.job_description",
+      "pt06.outline",
+      "pt07.comments",
+      "pt08.comments",
+    ]);
+
+    for (const { id, field } of boxes) {
+      const form = bundledFormRepository.getForm(id);
+      const { texts, problems } = layoutForm(form, { [field.key]: "บรรทัด 1\n\nบรรทัด 3" });
+      const slot = (index: number) => field.slots[index]!;
+
+      expect(texts, `${id}.${field.key}`).toEqual([
+        {
+          page: slot(0).page,
+          x: slot(0).x0 + 2,
+          baseline: slot(0).baseline - 1.5,
+          fontSize: 16,
+          text: "บรรทัด 1",
+        },
+        {
+          page: slot(2).page,
+          x: slot(2).x0 + 2,
+          baseline: slot(2).baseline - 1.5,
+          fontSize: 16,
+          text: "บรรทัด 3",
+        },
+      ]);
+      expect(problems, `${id}.${field.key}`).toEqual({});
+    }
   });
 });

@@ -35,30 +35,30 @@ export function ProfileForm({ form, focusCompany }: ProfileFormProps) {
         </FieldRow>
       </section>
 
-      <section className={styles.details}>
-        <h3>ข้อมูลส่วนตัว (ไม่บังคับ)</h3>
-        <FieldRow>
-          <TextField
-            label="คำนำหน้าชื่อ"
-            placeholder="เช่น นาย นางสาว"
-            maxLength={maxLengths.prefix}
-            {...field("prefix")}
-          />
-          <TextField label="ชื่อ" maxLength={maxLengths.firstName} {...field("firstName")} />
-        </FieldRow>
-        <FieldRow>
-          <TextField label="นามสกุล" maxLength={maxLengths.lastName} {...field("lastName")} />
-          <TextField
-            label="รหัสนิสิต"
-            placeholder="เช่น 6512345678"
-            maxLength={maxLengths.studentId}
-            {...field("studentId")}
-          />
-        </FieldRow>
-      </section>
-
       {!form.isFirstTime && (
         <>
+          <section className={styles.details}>
+            <h3>ข้อมูลส่วนตัว (ไม่บังคับ)</h3>
+            <FieldRow>
+              <TextField
+                label="คำนำหน้าชื่อ"
+                placeholder="เช่น นาย นางสาว"
+                maxLength={maxLengths.prefix}
+                {...field("prefix")}
+              />
+              <TextField label="ชื่อ" maxLength={maxLengths.firstName} {...field("firstName")} />
+            </FieldRow>
+            <FieldRow>
+              <TextField label="นามสกุล" maxLength={maxLengths.lastName} {...field("lastName")} />
+              <TextField
+                label="รหัสนิสิต"
+                placeholder="เช่น 6512345678"
+                maxLength={maxLengths.studentId}
+                {...field("studentId")}
+              />
+            </FieldRow>
+          </section>
+
           <section className={styles.details}>
             <h3>สถานประกอบการ (ไม่บังคับ)</h3>
             <p className={styles.hint}>ระบบจะช่วยกรอกข้อมูลเหล่านี้ในเอกสาร คุณแก้ไขแยกในแต่ละใบได้</p>

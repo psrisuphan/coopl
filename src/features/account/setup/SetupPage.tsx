@@ -16,7 +16,7 @@ export function SetupPage() {
           <Navigate to={ROUTES.home} replace />
         ) : (
           <WelcomeLayout
-            title="ตั้งค่าโปรไฟล์"
+            title="กำหนดช่วงฝึกงาน"
             back={
               <Button variant="quiet" icon="logout" onClick={account.signOut}>
                 ออกจากระบบ

@@ -239,9 +239,9 @@ Use `data/documents/documents.json` as the catalog and `controllers/documents/us
 
 ## Step 12. Reorder PT-05 work plan rows
 
-Drag the grip beside any of the 12 **หัวข้องาน** headings in [PT-05](../src/data/documents/forms/pt05/form.json). A line shows where the row will land. Hold near the screen edge to scroll. Press Escape to cancel or use **เลื่อนขึ้น** and **เลื่อนลง** for single steps.
+Start [PT-05](../src/data/documents/forms/pt05/form.json) with one editable task. Restore existing drafts through the last used row, including week-only entries and unnamed separators. Show the row count and one pair of actions below the list, **เพิ่มงาน** and **เพิ่มบรรทัดคั่น**. A separator uses one of the 12 slots and can be blank or hold an unnumbered group heading.
 
-Move the topic, start week and end week together. For example, dragging row 5 to position 2 shifts rows 2–4 down one place. Preserve blank and partially filled rows. Keep student, company and signature sections fixed. Cancelling a drag leaves the order unchanged.
+Drag the grip to move a task with both weeks or move a separator with its heading. Hold near the screen edge to scroll and press Escape to cancel. Use **จัดการ** for single-step moves, inserting a separator above the current task, converting a heading to a task or removing a row. Confirm before deleting populated rows. Keep the student, company and signature sections fixed.
 
 Check that moving a row between positions 9 and 10 crosses the PDF page break correctly in both directions. Verify row numbers, week marks and validation messages after the move, then check the restored draft, preview and downloaded PDF against the editor.
 
@@ -276,7 +276,7 @@ After each implementation session, update this section and the next suggested ta
 | 6 · Implemented | [006_internship_details.sql](../migrations/006_internship_details.sql), profile editor and company prompt | One company per profile. Save only changed fields. The company prompt can be dismissed per account on this device. Local PostgreSQL access tests and synthetic browser checks at 320, 390, 768 and 1440 px passed. | No workday prompt. |
 | 7 · Implemented | [Profile mapping](../src/app/routes/profileDefaults.ts), form definitions and PT-02 controller | All nine forms tested. Thai name first for generic company fields. Session drafts scoped to account or guest. Checked synthetic PT-01, PT-02 and PT-06 downloads. | No automatic assignment of legacy unowned drafts. Department and semester have no unambiguous matching fields. Verified the eight general forms on the live site. PT-02 was tested with synthetic entries because the live account had no logs. |
 | 9 · Implemented | [Note reuse](../tests/dailyLog/previousWorkEntry.test.ts) | Empty work notes can reuse the latest earlier nonblank work note. Checked editing, cancelling, saving and protecting the source and existing drafts. | Local Chrome checks used simulated accounts. |
-| 12 · Implemented | [Row controls](../src/controllers/documents/useWorkPlanController.ts) and [work plan tests](../tests/documents/workPlan.test.ts) | Checked mouse dragging, emulated touch, keyboard moves, edge scrolling, cancellation, validation and draft recovery in local Chrome at 320–1440 px. Inspected both downloaded PDF pages after moving a task from row 9 to 10. | Used synthetic data. Check the Site workflow for deployment status. |
+| 12 · Implemented | [PT-05 editor](../src/features/documents/form/WorkPlan.tsx) and [work plan tests](../tests/documents/workPlan.test.ts) | Verified one initial task, optional headings, blank separators, the 12-row limit, validation, sparse drafts, mouse and touch dragging, keyboard moves and deletion. Checked week labels at 17 widths from 320 to 1440 px. Inspected exported PDFs for unnumbered headings and moves across pages. | Local Chrome checks used synthetic data and emulated touch. |
 
 **Example request for a new session**
 

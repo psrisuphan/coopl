@@ -1,0 +1,44 @@
+import { expect, it, vi } from "vitest";
+import { documentCatalogService } from "@/containers/documents";
+import { submissionRepository as store } from "@/repositories/documents/submissionRepository";
+import { deadlineHint, STAGES, submission } from "@/rules/documents/submissions";
+import { today } from "@/shared/lib/days";
+
+it("lists all nine documents exactly once across the internship stages", () => {
+  const documents = documentCatalogService.listDocuments();
+  const ids = STAGES.flatMap(stage => documents.filter(doc => doc.stage === stage).map(doc => doc.id));
+  expect(ids.sort()).toEqual(Array.from({ length: 9 }, (_, i) => "pt0" + (i + 1)));
+});
+
+it("highlights the next seven days and overdue documents until submission", () => {
+  const now = today(new Date("2026-12-31T17:00:00Z"));
+  const hint = (day?: string) => deadlineHint(submission("signature", day), now);
+  expect(hint()).toBeUndefined();
+  expect(hint("2026-12-31")).toBe("เกินกำหนด 1 วัน");
+  expect(hint("2027-01-01")).toBe("ครบกำหนดวันนี้");
+  expect(hint("2027-01-08")).toBe("อีก 7 วัน");
+  expect(hint("2027-01-09")).toBeUndefined();
+  expect(deadlineHint(submission("submitted", "2026-12-31"), now)).toBeUndefined();
+  expect(submission("bad", "2027-02-29")).toEqual(submission());
+});
+
+it("isolates guest and account metadata and allows correcting a submission", () => {
+  const items = new Map<string, string>();
+  vi.stubGlobal("localStorage", {
+    getItem: items.get.bind(items), setItem: items.set.bind(items), removeItem: items.delete.bind(items),
+  });
+  try {
+    const sent = submission("submitted", "2027-01-01");
+    store.save("pt02", sent, "one");
+    expect(store.load("pt02", "one")).toEqual(sent);
+    expect(store.load("pt03", "one")).toEqual(submission());
+    expect(store.load("pt02", "two")).toEqual(submission());
+    expect(store.load("pt02")).toEqual(submission());
+    store.save("pt02", submission("editing"), "one");
+    expect(store.load("pt02", "one")).toEqual(submission("editing"));
+    store.save("pt02", submission(), "one");
+    expect(items.size).toBe(0);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});

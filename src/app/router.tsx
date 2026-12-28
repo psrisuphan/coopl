@@ -5,7 +5,7 @@ import { CalendarPage } from "@/features/dailyLog/calendar/CalendarPage";
 import { ExportPage } from "@/features/dailyLog/export/ExportPage";
 import { ReportPage } from "@/features/dailyLog/report/ReportPage";
 import { DownloadsPage } from "@/features/documents/downloads/DownloadsPage";
-import { DocumentHubPage } from "@/features/documents/hub/DocumentHubPage";
+import { DocumentHubRoute } from "./routes/DocumentHubRoute";
 import { ROUTES } from "@/shared/config/routes";
 import { AppLayout } from "./layout/AppLayout";
 import { DailyLogRoute } from "./routes/DailyLogRoute";
@@ -23,7 +23,7 @@ export function createRouter() {
       element: <AppLayout />,
       children: [
         { path: ROUTES.home, element: <HomeRoute /> },
-        { path: ROUTES.documents, element: <DocumentHubPage /> },
+        { path: ROUTES.documents, element: <DocumentHubRoute /> },
         { path: ROUTES.document(":id"), element: <DocumentRoute /> },
         { path: ROUTES.downloads, element: <DownloadsPage /> },
         { path: ROUTES.dailyLog, element: <DailyLogRoute page={CalendarPage} /> },

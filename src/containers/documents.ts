@@ -13,3 +13,4 @@ export const documentFormService = createDocumentFormService(
   sessionDraftRepository,
 );
 export const pdfService = createPdfService(documentCatalogService, siteFileRepository);
+export { submissionRepository as submissionStore } from "@/repositories/documents/submissionRepository";

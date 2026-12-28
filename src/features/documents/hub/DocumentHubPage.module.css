@@ -1,0 +1,119 @@
+.summary, .row, .row a, .controls, .group {
+  display: grid;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.summary {
+  grid-template-columns: auto 1fr auto;
+  color: var(--color-green);
+}
+
+.summary progress {
+  width: 100%;
+  height: 0.8rem;
+  accent-color: var(--color-green);
+}
+
+.summary small, .controls label {
+  color: var(--color-text-muted);
+}
+
+.group h2 {
+  font-size: var(--text-section);
+}
+
+.row {
+  grid-template-columns: 1fr 21rem;
+  padding: 0.9rem 1.2rem;
+  background: var(--color-surface);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
+}
+
+.row a {
+  grid-template-columns: 4.8rem 1fr auto;
+  padding-right: 0.8rem;
+  color: var(--color-green);
+  text-decoration: none;
+}
+
+.row img {
+  width: 100%;
+  height: 4.5rem;
+  object-fit: contain;
+}
+
+.row h3 {
+  font-size: 1.05rem;
+  color: var(--color-text);
+}
+
+.row a:hover h3 {
+  text-decoration: underline;
+}
+
+.controls {
+  grid-template-columns: 1fr 1.1fr;
+  gap: 0.3rem 0.65rem;
+}
+
+.controls select {
+  appearance: none;
+  background: url("../../../shared/assets/icons/expand_more.svg") right 0.6rem center / 1.15rem no-repeat;
+  padding-right: 2rem;
+  cursor: pointer;
+}
+
+.row[data-status="signature"] select {
+  background-color: var(--color-leave-soft);
+  color: var(--color-leave-text);
+  border-color: var(--color-leave);
+}
+
+.row[data-status="submitted"] select {
+  background-color: var(--color-mint);
+  color: var(--color-green);
+  border-color: var(--color-green);
+}
+
+.controls strong, .controls span {
+  grid-column: 1 / -1;
+  justify-self: end;
+  font-size: var(--text-small);
+  color: var(--color-danger);
+}
+
+.controls strong[data-overdue="false"] {
+  color: var(--color-leave-text);
+  background: var(--color-leave-soft);
+  padding: 0 0.5rem;
+  border-radius: var(--radius-pill);
+}
+
+@container (width < 48rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.85rem;
+  }
+
+  .row a {
+    grid-template-columns: 3.4rem 1fr auto;
+    padding: 0;
+  }
+
+  .row img {
+    height: 3.4rem;
+  }
+
+  .controls input, .controls select {
+    padding-left: 0.45rem;
+    padding-right: 0.35rem;
+    font-size: 0.9rem;
+  }
+
+  .controls select {
+    padding-right: 1.5rem;
+    background-position: right 0.25rem center;
+  }
+}

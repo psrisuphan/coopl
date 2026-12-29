@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { toLogOwner } from "@/app/routes/toLogOwner";
 import type { Profile } from "@/models/account/Profile";
-import { displayName, findProfileProblem, isProfileComplete, profileChanges, tidyDetails, toggleWeekday } from "@/rules/account/profileRules";
+import { displayName, findProfileProblem, formatCompanyAddress, isProfileComplete, profileChanges, tidyDetails, toggleWeekday } from "@/rules/account/profileRules";
 
 const profile: Profile = {
   id: "1",
@@ -71,5 +71,16 @@ describe("working days", () => {
 it("sends only edited address parts, including an intentional clear", () => {
   const before = { ...profile, companyAddress: "เดิม", companySoi: "4", companyPostcode: "10110" };
   expect(profileChanges(before, { ...before, companySoi: "", companyRoad: "  สุขุมวิท  " }))
-    .toEqual({ companySoi: "", companyRoad: "สุขุมวิท" });
+    .toEqual({ companySoi: "", companyRoad: "สุขุมวิท", companyAddress: "" });
+  expect(profileChanges(before, { ...before, firstName: "ใหม่" })).toEqual({ firstName: "ใหม่" });
+});
+
+it("joins company address parts in printed order without the separately printed postcode", () => {
+  expect(formatCompanyAddress({
+    ...profile,
+    companyAddressNo: " 12/5 ", companyRoad: "สุขุมวิท", companySoi: "",
+    companySubdistrict: "คลองเตย", companyDistrict: "วัฒนา",
+    companyProvince: "กรุงเทพฯ", companyPostcode: "10110",
+  })).toBe("12/5 สุขุมวิท คลองเตย วัฒนา กรุงเทพฯ");
+  expect(formatCompanyAddress({ ...profile, companyAddress: "เดิม" })).toBe("");
 });

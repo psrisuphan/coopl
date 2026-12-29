@@ -45,3 +45,23 @@ it("shows the default workweek in settings without a confirmation step or schedu
   expect(html).not.toContain("ยืนยัน");
   expect(renderToStaticMarkup(createElement(InternshipPrompt, { account: returning }))).toBe("");
 });
+
+it("shows the structured company address directly without the duplicate free-text field", () => {
+  const returning = {
+    ...account,
+    profile: {
+      ...account.profile,
+      internshipStart: "2027-01-04", internshipEnd: "2027-01-17",
+      companyAddress: "legacy free text", companyAddressNo: "12/5",
+      companyRoad: "สุขุมวิท", companySoi: "11", companySubdistrict: "คลองเตย",
+      companyDistrict: "วัฒนา", companyProvince: "กรุงเทพฯ", companyPostcode: "10110",
+    },
+  };
+  const html = renderToStaticMarkup(createElement(ProfileDialog, { account: returning, onClose: vi.fn() }));
+  expect(html.match(/ที่อยู่สถานประกอบการ/g)).toHaveLength(1);
+  expect(html).not.toContain("legacy free text");
+  expect(html).not.toContain("<details");
+  for (const label of ["เลขที่", "ถนน", "ซอย", "ตำบล/แขวง", "อำเภอ/เขต", "จังหวัด", "รหัสไปรษณีย์"]) {
+    expect(html).toContain(label);
+  }
+});

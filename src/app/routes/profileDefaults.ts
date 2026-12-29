@@ -1,7 +1,7 @@
 import type { ProfileDetails } from "@/models/account/Profile";
 import type { LogDetails } from "@/models/documents/LogForm";
 import type { Student } from "@/models/documents/Student";
-import { studentName } from "@/rules/account/profileRules";
+import { formatCompanyAddress, studentName } from "@/rules/account/profileRules";
 
 export function documentStudent(profile: ProfileDetails): Student {
   return {
@@ -10,7 +10,7 @@ export function documentStudent(profile: ProfileDetails): Student {
     company: profile.companyTh || profile.companyEn,
     companyTh: profile.companyTh,
     companyEn: profile.companyEn,
-    companyAddress: profile.companyAddress,
+    companyAddress: formatCompanyAddress(profile) || profile.companyAddress,
     companyAddressNo: profile.companyAddressNo,
     companyRoad: profile.companyRoad,
     companySoi: profile.companySoi,

@@ -208,7 +208,6 @@ export const en: Record<MessageKey, string> = {
   "account.profile.companyTh": "Company name (Thai)",
   "account.profile.companyEn": "Company name (English)",
   "account.profile.companyAddress": "Company address",
-  "account.profile.addressDetails": "Address details for PT-04 and PT-06",
   "account.profile.addressNo": "House number",
   "account.profile.road": "Road",
   "account.profile.soi": "Soi",

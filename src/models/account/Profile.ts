@@ -1,6 +1,7 @@
 export const INTERNSHIP_FIELDS = [
   "companyTh",
   "companyEn",
+  /** Legacy free-text address, read only as a fallback for older profiles. */
   "companyAddress",
   "companyAddressNo",
   "companyRoad",

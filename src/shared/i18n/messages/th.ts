@@ -206,7 +206,6 @@ export const th = {
   "account.profile.companyTh": "ชื่อสถานประกอบการ (ไทย)",
   "account.profile.companyEn": "ชื่อสถานประกอบการ (อังกฤษ)",
   "account.profile.companyAddress": "ที่อยู่สถานประกอบการ",
-  "account.profile.addressDetails": "รายละเอียดที่อยู่สำหรับ PT-04 และ PT-06",
   "account.profile.addressNo": "เลขที่",
   "account.profile.road": "ถนน",
   "account.profile.soi": "ซอย",

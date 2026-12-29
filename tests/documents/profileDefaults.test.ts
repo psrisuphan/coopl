@@ -24,7 +24,8 @@ const address = {
 };
 const expected: Record<FormId, Record<string, string>> = {
   pt01: {
-    name_th: company, name_en: "Example", address: "กรุงเทพฯ", postcode: "10110",
+    name_th: company, name_en: "Example",
+    address: "12/5 สุขุมวิท 11 คลองเตย วัฒนา กรุงเทพฯ", postcode: "10110",
     ad_name: "สมชาย", ad_position: "หัวหน้า",
   },
   pt03: { company },
@@ -65,6 +66,17 @@ it("uses the supervisor position and normal hours for PT-02", () => {
     name: "", studentId: "", year: "2569", workplace: "Example",
     supervisor: "สมชาย", position: "หัวหน้า", hours: "08:30-17:30",
   });
+});
+
+it("uses a legacy free-text address only when every structured address part is blank", () => {
+  const legacy = {
+    ...profile,
+    companyAddress: "ที่อยู่เดิม",
+    companyAddressNo: "", companyRoad: "", companySoi: "",
+    companySubdistrict: "", companyDistrict: "", companyProvince: "",
+  };
+  expect(documentStudent(legacy).companyAddress).toBe("ที่อยู่เดิม");
+  expect(documentStudent(profile).companyAddress).toBe("12/5 สุขุมวิท 11 คลองเตย วัฒนา กรุงเทพฯ");
 });
 
 it.each(["pt04", "pt06"] as const)("leaves unknown %s parts blank even with a saved free-text address", id => {

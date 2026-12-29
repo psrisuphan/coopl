@@ -1,9 +1,26 @@
-import { INTERNSHIP_FIELDS, type Profile, type ProfileDetails } from "@/models/account/Profile";
+import { INTERNSHIP_FIELDS, type InternshipDetails, type Profile, type ProfileDetails } from "@/models/account/Profile";
 import type { ProfileProblem } from "@/models/account/ProfileProblem";
 import { DEFAULT_WORKING_DAYS } from "@/shared/lib/days";
 
 /** Longest text allowed in each personal detail. */
 export const MAX_LENGTHS = { prefix: 30, firstName: 100, lastName: 100, studentId: 30 };
+
+const COMPANY_ADDRESS_FIELDS = [
+  "companyAddressNo",
+  "companyRoad",
+  "companySoi",
+  "companySubdistrict",
+  "companyDistrict",
+  "companyProvince",
+] as const;
+
+/** The company address from its separate fields, in printed order. Postcode prints separately. */
+export function formatCompanyAddress(details: InternshipDetails): string {
+  return COMPANY_ADDRESS_FIELDS
+    .map((key) => details[key]?.trim())
+    .filter(Boolean)
+    .join(" ");
+}
 
 /** Only the internship period is required; personal details are optional. */
 export function findProfileProblem(details: ProfileDetails): ProfileProblem | null {
@@ -60,9 +77,13 @@ export function profileChanges(before: ProfileDetails, after: ProfileDetails): P
   const original = tidyDetails(before);
   original.workingDays ??= DEFAULT_WORKING_DAYS;
   const edited = tidyDetails(after);
-  return Object.fromEntries(
+  const changes = Object.fromEntries(
     Object.entries(edited).filter(([key, value]) => (original[key as keyof ProfileDetails] ?? "") !== value),
   );
+  // Once structured address parts are edited, drop the legacy free-text address.
+  const addressEdited = COMPANY_ADDRESS_FIELDS.some((key) => original[key] !== edited[key]);
+  if (addressEdited && original.companyAddress) changes.companyAddress = "";
+  return changes;
 }
 
 /** Whether saving would change anything. */

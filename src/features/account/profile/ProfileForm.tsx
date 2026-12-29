@@ -78,24 +78,21 @@ export function ProfileForm({ form, focusCompany }: ProfileFormProps) {
             <h3>{t("account.profile.company")}</h3>
             <TextField label={t("account.profile.companyTh")} maxLength={200} {...field("companyTh")} />
             <TextField label={t("account.profile.companyEn")} maxLength={200} {...field("companyEn")} />
-            <TextField label={t("account.profile.companyAddress")} maxLength={500} {...field("companyAddress")} />
-            <details className={styles.address}>
-              <summary>{t("account.profile.addressDetails")}</summary>
-              <div className={styles.details}>
-                <FieldRow>
-                  <TextField label={t("account.profile.addressNo")} maxLength={100} {...field("companyAddressNo")} />
-                  <TextField label={t("account.profile.road")} maxLength={100} {...field("companyRoad")} />
-                </FieldRow>
-                <FieldRow>
-                  <TextField label={t("account.profile.soi")} maxLength={100} {...field("companySoi")} />
-                  <TextField label={t("account.profile.subdistrict")} maxLength={100} {...field("companySubdistrict")} />
-                </FieldRow>
-                <FieldRow>
-                  <TextField label={t("account.profile.district")} maxLength={100} {...field("companyDistrict")} />
-                  <TextField label={t("account.profile.province")} maxLength={100} {...field("companyProvince")} />
-                </FieldRow>
-              </div>
-            </details>
+            <div className={styles.address}>
+              <h4>{t("account.profile.companyAddress")}</h4>
+              <FieldRow>
+                <TextField label={t("account.profile.addressNo")} maxLength={100} {...field("companyAddressNo")} />
+                <TextField label={t("account.profile.road")} maxLength={100} {...field("companyRoad")} />
+              </FieldRow>
+              <FieldRow>
+                <TextField label={t("account.profile.soi")} maxLength={100} {...field("companySoi")} />
+                <TextField label={t("account.profile.subdistrict")} maxLength={100} {...field("companySubdistrict")} />
+              </FieldRow>
+              <FieldRow>
+                <TextField label={t("account.profile.district")} maxLength={100} {...field("companyDistrict")} />
+                <TextField label={t("account.profile.province")} maxLength={100} {...field("companyProvince")} />
+              </FieldRow>
+            </div>
             <FieldRow>
               <TextField label={t("account.profile.postcode")} maxLength={10} {...field("companyPostcode")} />
               <TextField label={t("account.profile.workingHours")} placeholder="08:30-17:30" maxLength={30} {...field("workingHours")} />

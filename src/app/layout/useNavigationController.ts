@@ -9,7 +9,7 @@ import { navigationFor } from "./navigation";
 export function useNavigationController() {
   const location = useLocation();
   const account = useAccount();
-  const signedOut = account.status !== "signed-in";
+  const signedOut = account.status === "signed-out" || account.status === "unavailable";
   const { t } = useLanguage();
   const drawer = useRef<HTMLDialogElement>(null);
   const area = navigationFor(location.pathname);

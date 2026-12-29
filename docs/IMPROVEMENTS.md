@@ -6,7 +6,7 @@ Coopl helps Thai cooperative education students record work during an internship
 
 **Planning baseline** — `bffb473` on `main`. At this baseline, all 11 steps were pending. See the [session handoff](#session-handoff) for later updates. The signed-in home chart and the CPE-PT-02 PDF export already exist. This document describes future work. Check the current branch, working tree, and recent commits before assuming anything is still pending.
 
-**Roadmap complete** — All twelve steps are implemented. See the [session handoff](#session-handoff) for verification and limitations.
+**Implemented** — All twelve original steps and follow-ups 13 and 16 are complete. See the [session handoff](#session-handoff) for verification and limitations.
 
 **What the owner requested**
 
@@ -60,6 +60,8 @@ Risk reflects the impact of a mistake. Low covers a localized, reversible UI iss
 | 10 | [Persistent local drafts](#step-10-keep-unfinished-drafts-available) | 3–5 | High | Private drafts appear under another account or vanish on reload. Test account switching, recovery, deletion, and unavailable storage. |
 | 11 | [Submission tracker](#step-11-track-document-submissions) | 3–5 | Medium | A download is mistaken for submission. Test all nine forms, changes to deadlines, and manual status updates after reopening the app. |
 | 12 | [Reorder PT-05 work plan rows](#step-12-reorder-pt-05-work-plan-rows) | TBD | Medium | A task loses its weeks or overwrites another row. Check moves across the page break in the preview and PDF. |
+| 13 | [PT-06 address autofill](#step-13-autofill-the-pt-06-company-address) | — | Low | Check partial addresses, explicit clears and the exported PDF. |
+| 16 | [Homepage deadlines](#step-16-show-document-deadlines-on-the-homepage) | — | Medium | Check account isolation, deadline boundaries and updates across tabs. |
 
 The first release is roughly **1.5–3 developer days**. The original 11 steps total roughly **20–35 developer days** if built sequentially. These estimates assume a recurring weekly schedule, local text drafts, and manual submission tracking. Re-estimate if we add rotating shifts, historical schedule changes, attachment recovery, cloud draft sync, or automatic submission checks.
 
@@ -185,7 +187,7 @@ Prefill matching fields across documents. For example, use the saved company nam
 | PT-02 | `workplace`, `supervisor`, `position`, `year`, `hours`. The position here belongs to the supervisor. |
 | PT-03 | `company`. Never copy the company address into the student’s accommodation. |
 | PT-04 | `company_th`, `company_en`, `sup_name`, `sup_position`, student `job_position`. Fill the seven address fields only from their matching profile values. |
-| PT-05 and PT-06 | `company`, `supervisor_name`, `supervisor_position`. Keep signatures and signing dates empty. |
+| PT-05 and PT-06 | `company`, `supervisor_name`, `supervisor_position`. PT-06 also uses the same seven address fields as PT-04. Keep signatures and signing dates empty. |
 | PT-07 and PT-08 | `company`. Leave the evaluator and scores for the person evaluating. |
 | PT-09 | `company` and the university advisor’s `advisor_name`. Leave the signature and signing date empty. |
 
@@ -243,6 +245,16 @@ Drag the grip to move a task with both weeks or move a separator with its headin
 
 Check that moving a row between positions 9 and 10 crosses the PDF page break correctly in both directions. Verify row numbers, week marks and validation messages after the move, then check the restored draft, preview and downloaded PDF against the editor.
 
+## Step 13. Autofill the PT-06 company address
+
+[PT-06](../src/data/documents/forms/pt06/form.json) uses the same seven optional profile values as PT-04. Unknown parts stay blank. Explicit edits and clears apply to that form alone. This reuses migration 008.
+
+## Step 16. Show document deadlines on the homepage
+
+The homepage shows the first three unsubmitted documents due within seven days or overdue, ordered by deadline and then code. Each reminder opens its editor, including the PT-02 export route. **ดูทั้งหมด** opens the tracker. No reminders appear when nothing is due.
+
+Guests and signed-in students see their own browser-local deadlines. The homepage follows the tracker's Bangkok dates and updates after changes in another tab. No new database fields or notification permissions are needed.
+
 ## Release checklist
 
 Use Node.js 24 or later and the [setup guide](SETUP.md). Run commands from the repository root. Use synthetic profiles and entries for screenshots and export checks.
@@ -259,7 +271,7 @@ A push to `main` triggers the [site workflow](../.github/workflows/site.yml). Fo
 
 ## Session handoff
 
-**Current status** — Steps 1–12 are implemented, including the PT-04 address follow-up. The owner confirmed migrations through 008 were applied.
+**Current status** — Steps 1–13 and 16 are implemented, including the PT-04 address follow-up. The owner confirmed migrations through 008 were applied.
 
 After each implementation session, update this section and the next suggested task. Keep the step numbers stable. Record what changed even if the work is still local. Distinguish tested changes from deployed changes.
 
@@ -280,6 +292,8 @@ After each implementation session, update this section and the next suggested ta
 | 11 · Implemented | [Tracker tests](../tests/documents/submissions.test.ts) and [document hub](../src/features/documents/hub/DocumentHubPage.tsx) | Checked status corrections, Bangkok date warnings, mobile layout and PDF downloads preserving submission status. | Local manual tracking, one deadline per document. |
 | 10/11 follow-up · Implemented | [Draft tests](../tests/documents/sessionDraftRepository.test.ts) and [submission tests](../tests/documents/submissions.test.ts) | Reproduced both stale writes locally. Verified deletion followed by another edit and reload, opt-out, private draft isolation, PT-05 row changes and simultaneous status and deadline updates across two browser tabs. | Local guest checks. Shared drafts do not support collaborative text merging. |
 | 12 · Implemented | [PT-05 editor](../src/features/documents/form/WorkPlan.tsx) and [work plan tests](../tests/documents/workPlan.test.ts) | Verified one initial task, optional headings, blank separators, the 12-row limit, validation, sparse drafts, mouse and touch dragging, keyboard moves and deletion. Checked week labels at 17 widths from 320 to 1440 px. Inspected exported PDFs for unnumbered headings and moves across pages. | Local Chrome checks used synthetic data and emulated touch. |
+| 13 · Implemented | [Profile defaults](../tests/documents/profileDefaults.test.ts) | Checked all seven address fields, local edits, clears, reload and the downloaded two-page PT-06 PDF using a synthetic profile. | Profile fields remain optional. |
+| 16 · Implemented | [Deadline reminders](../src/features/documents/hub/DocumentDeadlines.tsx) and [tests](../tests/documents/submissions.test.ts) | Checked guest and simulated account views, empty state, cross-tab changes, PT-02 and PT-06 links, and layouts from 320 to 1440 px. | Uses existing browser-local tracker data. |
 
 **Example request for a new session**
 

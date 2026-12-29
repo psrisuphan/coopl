@@ -26,7 +26,12 @@ export function Dialog({ title, onClose, children, busy = false, confirmClose = 
       ref={dialog.dialogRef}
       className={`${styles.dialog} ${wide ? styles.wide : ""}`}
       aria-labelledby={titleId}
-      onClose={onClose}
+      onClose={(event) => {
+        // Some browsers close a native dialog on Escape even after cancel is prevented.
+        // Reopen it until the parent has actually decided to unmount the dialog.
+        if (busy || confirmClose) event.currentTarget.showModal();
+        onClose();
+      }}
       onClick={dialog.onClick}
       onCancel={(event) => {
         if (busy) {

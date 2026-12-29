@@ -123,10 +123,10 @@ export function useDraftController(id: PdfFormId, ownerId?: string, userId = own
     return removed;
   }
 
-  function toggleCloud() {
+  async function toggleCloud() {
     if (!sync || !remote || busy) return;
     if (active && !conflict) {
-      if (!window.confirm(t("docs.form.draft.confirmStopSync"))) return;
+      if (!(await confirm({ message: t("docs.form.draft.confirmStopSync") }))) return;
       if (!documentFormService.saveDraft(id, { values, ink }, ownerId, false)) {
         setError(t("docs.form.draft.errSaveTab"));
         return;
@@ -135,7 +135,7 @@ export function useDraftController(id: PdfFormId, ownerId?: string, userId = own
       sync.enqueue(null, true);
       return;
     }
-    if (remote.draft && !window.confirm(t("docs.form.draft.confirmReplace"))) return;
+    if (remote.draft && !(await confirm({ message: t("docs.form.draft.confirmReplace") }))) return;
     if (persistent) moving.current = { values, ink };
     if (conflict) sync.accept();
     setState({ ...state, persistent: false, status: "pending" });
@@ -150,16 +150,16 @@ export function useDraftController(id: PdfFormId, ownerId?: string, userId = own
     controls: {
       cloud: remote && sync && {
         active, phase: remote.phase, toggle: toggleCloud, retry: sync.retry,
-        choose: conflict || (!active && remote.draft && remote.phase === "ready") ? () => {
+        choose: conflict || (!active && remote.draft && remote.phase === "ready") ? async () => {
           const question = remote.draft ? t("docs.form.draft.confirmReplaceLocal") : t("docs.form.draft.confirmDiscard");
-          if (window.confirm(question)) openAccountDraft();
+          if (await confirm({ message: question })) openAccountDraft();
         } : undefined,
         deleted: !remote.draft,
       },
       persistent, restored: status === "restored", error, canDelete,
-      toggle() {
+      async toggle() {
         if (!persistent && documentFormService.readDeviceDraft(id, ownerId)
-          && !window.confirm(t("docs.form.draft.confirmReplaceTab"))) return;
+          && !(await confirm({ message: t("docs.form.draft.confirmReplaceTab") }))) return;
         const saved = documentFormService.saveDraft(id, { values, ink }, ownerId, !persistent, true);
         if (saved === "removed") return resetFromDevice();
         setError(saved ? "" : t("docs.form.draft.errChangeStorage"));

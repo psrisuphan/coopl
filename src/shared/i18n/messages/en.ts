@@ -281,6 +281,7 @@ export const en: Record<MessageKey, string> = {
   "account.profile.contactsEmpty": "No contacts yet. Add the people who sign or give information on your forms.",
   "account.profile.addContact": "Add contact",
   "account.profile.removeContact": "Remove contact",
+  "account.profile.confirmRemoveContact": "Remove this contact? It will be deleted when you save.",
   "account.profile.contactUnnamed": "New contact",
   "account.profile.contactName": "Full name",
   "account.profile.contactPosition": "Position",

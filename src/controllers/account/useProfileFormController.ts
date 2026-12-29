@@ -109,7 +109,11 @@ export function useProfileFormController(
         changeContacts((list) => list.map((item) =>
           item.id === contact.id ? { ...item, sameAsCompanyAddress: value } : item));
       },
-      remove() {
+      async remove() {
+        if (!(await confirm({
+          message: t("account.profile.confirmRemoveContact"),
+          confirmLabel: t("account.profile.removeContact"),
+        }))) return;
         changeContacts((list) => list.filter((item) => item.id !== contact.id));
         setExpandedContacts((current) => {
           if (!current.has(contact.id)) return current;

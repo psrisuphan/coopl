@@ -9,6 +9,7 @@ import {
   deleteWorkPlanRow, freeWorkPlanRow, insertSeparator, isSeparator, moveWorkPlanRow,
   removeSeparator, workPlanSize,
 } from "@/rules/documents/workPlan";
+import { useConfirm } from "@/shared/components/ConfirmDialog/confirmContext";
 import { useLanguage } from "@/shared/i18n/languageContext";
 
 interface Drag {
@@ -26,6 +27,7 @@ export function useWorkPlanController(
   draftRevision: number,
 ) {
   const { t } = useLanguage();
+  const confirm = useConfirm();
   const [drag, setDrag] = useState<Drag>();
   const gesture = useRef<AbortController | null>(null);
   useEffect(() => () => gesture.current?.abort(), []);
@@ -163,11 +165,14 @@ export function useWorkPlanController(
         setValues((current) => removeSeparator(plan, current, index));
         edit(index, size);
       },
-      remove: () => {
+      remove: async () => {
         const question = separator
           ? t("docs.form.plan.confirmRemoveSeparator")
           : t("docs.form.plan.confirmRemoveTask");
-        if (hasContent && !window.confirm(question)) return;
+        const label = separator
+          ? t("docs.form.plan.removeSeparator")
+          : t("docs.form.plan.removeTask");
+        if (hasContent && !(await confirm({ message: question, confirmLabel: label }))) return;
         const count = Math.max(1, size - 1);
         setValues((current) => deleteWorkPlanRow(plan, current, index));
         edit(Math.min(index, count - 1), count);

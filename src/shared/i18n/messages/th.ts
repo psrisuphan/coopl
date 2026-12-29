@@ -279,6 +279,7 @@ export const th = {
   "account.profile.contactsEmpty": "ยังไม่มีรายชื่อผู้เกี่ยวข้อง เพิ่มบุคคลที่ลงนามหรือให้ข้อมูลในแบบฟอร์มของคุณ",
   "account.profile.addContact": "เพิ่มผู้เกี่ยวข้อง",
   "account.profile.removeContact": "ลบผู้เกี่ยวข้อง",
+  "account.profile.confirmRemoveContact": "ลบผู้เกี่ยวข้องนี้ใช่ไหม? ระบบจะลบให้เมื่อบันทึก",
   "account.profile.contactUnnamed": "ผู้เกี่ยวข้องใหม่",
   "account.profile.contactName": "ชื่อ-นามสกุล",
   "account.profile.contactPosition": "ตำแหน่ง",

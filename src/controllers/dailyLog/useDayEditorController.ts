@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createDayEditorHandlers, type EditorPhase } from "@/handlers/dailyLog/dayEditorHandlers";
 import type { DailyLog } from "@/models/dailyLog/DailyLog";
+import { canCopyNote } from "@/rules/dailyLog/copyNote";
 import { DEFAULT_STATUS, previousWorkEntry } from "@/rules/dailyLog/entries";
 import { holidayName, isScheduledWeekday } from "@/rules/dailyLog/workdays";
 import type { Day } from "@/shared/lib/days";
@@ -13,6 +14,7 @@ export function useDayEditorController(
   log: DailyLog,
   onDone: (message: string) => void,
 ) {
+  const [copying, setCopying] = useState(false);
   const existing = log.entries.get(day);
   const [status, setStatus] = useState(existing?.status ?? DEFAULT_STATUS);
   const [note, setNote] = useState(existing?.note ?? "");
@@ -46,6 +48,10 @@ export function useDayEditorController(
     reuse: previous && phase !== "working" && phase !== "confirming-delete"
       ? { date: formatShortThaiDate(previous.day), apply: () => setNote(previous.note) }
       : undefined,
+    copying,
+    back: () => setCopying(false),
+    startCopy: phase === "editing" && canCopyNote(existing, entry)
+      ? () => setCopying(true) : undefined,
     canDelete: existing !== undefined,
     isWorking: phase === "working",
     hasFailed: phase === "failed",

@@ -1,5 +1,6 @@
 import { useDayEditorController } from "@/controllers/dailyLog/useDayEditorController";
 import type { DailyLog } from "@/models/dailyLog/DailyLog";
+import type { LogOwner } from "@/models/dailyLog/LogOwner";
 import { Button } from "@/shared/components/Button/Button";
 import { Dialog } from "@/shared/components/Dialog/Dialog";
 import { FieldRow } from "@/shared/components/Field/FieldRow";
@@ -7,13 +8,13 @@ import { TextField } from "@/shared/components/Field/TextField";
 import { Notice } from "@/shared/components/Notice/Notice";
 import { SegmentedControl } from "@/shared/components/SegmentedControl/SegmentedControl";
 import type { Day } from "@/shared/lib/days";
+import { CopyNoteDialog } from "./CopyNoteDialog";
 import styles from "./DayEditor.module.css";
 import { STATUS_OPTIONS } from "./statusOptions";
 
 interface DayEditorProps {
   day: Day;
-  workingDays: string;
-  workingHours?: string;
+  owner: LogOwner;
   log: DailyLog;
   onClose: () => void;
   /** Called after saving or deleting, with a message for the user. */
@@ -21,8 +22,18 @@ interface DayEditorProps {
 }
 
 /** The window for recording one day. */
-export function DayEditor({ day, workingDays, workingHours, log, onClose, onDone }: DayEditorProps) {
+export function DayEditor({ day, owner, log, onClose, onDone }: DayEditorProps) {
+  const { workingDays, workingHours } = owner;
   const editor = useDayEditorController(day, workingDays, log, onDone);
+
+  if (editor.copying) {
+    return (
+      <CopyNoteDialog
+        day={day} note={editor.note} owner={owner} log={log}
+        onBack={editor.back} onClose={onClose} onDone={onDone}
+      />
+    );
+  }
 
   return (
     <Dialog title={editor.title} onClose={onClose} busy={editor.isWorking}>
@@ -47,6 +58,11 @@ export function DayEditor({ day, workingDays, workingHours, log, onClose, onDone
           value={editor.note}
           onChange={editor.setNote}
         />
+        {editor.startCopy && (
+          <button type="button" className={styles.reuse} onClick={editor.startCopy}>
+            คัดลอกโน้ตไปวันอื่น
+          </button>
+        )}
         {editor.reuse && (
           <button type="button" className={styles.reuse} onClick={editor.reuse.apply}>
             ใช้ข้อความจากวันทำงานล่าสุด ({editor.reuse.date})

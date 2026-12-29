@@ -36,8 +36,7 @@ export function CalendarPage({ owner, log }: { owner: LogOwner; log: DailyLog })
         <DayEditor
           key={calendar.openDay}
           day={calendar.openDay}
-          workingDays={owner.workingDays}
-          workingHours={owner.workingHours}
+          owner={owner}
           log={log}
           onClose={calendar.close}
           onDone={calendar.finish}

@@ -11,10 +11,12 @@ import { ROUTES } from "@/shared/config/routes";
 
 interface AccountGateProps {
   children: (account: SignedInAccount) => ReactNode;
+  /** A page-shaped placeholder to show while the account loads. */
+  loading?: ReactNode;
 }
 
 /** Shows its content only to someone who is signed in. */
-export function AccountGate({ children }: AccountGateProps) {
+export function AccountGate({ children, loading }: AccountGateProps) {
   const account = useAccount();
   const { t } = useLanguage();
 
@@ -22,7 +24,7 @@ export function AccountGate({ children }: AccountGateProps) {
     case "signed-in":
       return children(account);
     case "loading":
-      return <Loading label={t("common.loadingAccount")} />;
+      return loading ?? <Loading label={t("common.loadingAccount")} />;
     case "failed":
       return (
         <PageBody>

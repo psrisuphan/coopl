@@ -2,8 +2,11 @@ import { createHashRouter, Navigate } from "react-router";
 import { LoginPage } from "@/features/account/login/LoginPage";
 import { SetupPage } from "@/features/account/setup/SetupPage";
 import { CalendarPage } from "@/features/dailyLog/calendar/CalendarPage";
+import { CalendarPageSkeleton } from "@/features/dailyLog/calendar/CalendarPageSkeleton";
 import { ExportPage } from "@/features/dailyLog/export/ExportPage";
+import { ExportPageSkeleton } from "@/features/dailyLog/export/ExportPageSkeleton";
 import { DownloadsPage } from "@/features/documents/downloads/DownloadsPage";
+import { DocumentFormSkeleton } from "@/features/documents/form/DocumentFormSkeleton";
 import { DocumentHubRoute } from "./routes/DocumentHubRoute";
 import { ROUTES } from "@/shared/config/routes";
 import { AppLayout } from "./layout/AppLayout";
@@ -25,10 +28,10 @@ export function createRouter() {
         { path: ROUTES.documents, element: <DocumentHubRoute /> },
         { path: ROUTES.document(":id"), element: <DocumentRoute /> },
         { path: ROUTES.downloads, element: <DownloadsPage /> },
-        { path: ROUTES.dailyLog, element: <DailyLogRoute page={CalendarPage} /> },
-        { path: ROUTES.logExport, element: <DailyLogRoute page={ExportPage} /> },
+        { path: ROUTES.dailyLog, element: <DailyLogRoute page={CalendarPage} loading={<CalendarPageSkeleton />} /> },
+        { path: ROUTES.logExport, element: <DailyLogRoute page={ExportPage} loading={<ExportPageSkeleton />} /> },
         { path: ROUTES.document("pt02"), element: <Navigate to={ROUTES.logForm} replace /> },
-        { path: ROUTES.logForm, element: <DailyLogRoute page={LogFormRoute} /> },
+        { path: ROUTES.logForm, element: <DailyLogRoute page={LogFormRoute} loading={<DocumentFormSkeleton />} /> },
         { path: "*", element: <NotFoundPage /> },
       ],
     },

@@ -10,16 +10,18 @@ import { useLanguage } from "@/shared/i18n/languageContext";
 interface EntriesGateProps {
   ownerId: string;
   children: (log: DailyLog) => ReactNode;
+  /** A page-shaped placeholder to show while entries load. */
+  loading?: ReactNode;
 }
 
 /** Loads the owner's entries, then shows the content that needs them. */
-export function EntriesGate({ ownerId, children }: EntriesGateProps) {
+export function EntriesGate({ ownerId, children, loading }: EntriesGateProps) {
   const state = useEntriesController(ownerId);
   const { t } = useLanguage();
 
   switch (state.status) {
     case "loading":
-      return <Loading label={t("log.loading")} />;
+      return loading ?? <Loading label={t("log.loading")} />;
     case "failed":
       return (
         <PageBody>

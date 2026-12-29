@@ -6,12 +6,14 @@ PostgreSQL, hosted by Supabase. The browser connects through the Data API, so pe
 |---|---|
 | [`app_user`](app_user.md) | One row per user, with their profile |
 | [`day_entry`](day_entry.md) | One row per recorded day |
+| [`document_submission`](document_submission.md) | Status and optional deadline per account and document |
 
 ## Relationships
 
 ```mermaid
 erDiagram
   AUTH_USERS |o--o| APP_USER : "auth_user_id"
+  AUTH_USERS ||--o{ DOCUMENT_SUBMISSION : "auth_user_id"
   APP_USER ||--o{ DAY_ENTRY : "user_id"
 ```
 
@@ -29,7 +31,7 @@ Requests run as one of two roles:
 Two mechanisms work together:
 
 1. **Privileges** decide which operations and columns a role may use.
-2. **Row level security** decides which rows. Each policy compares `app_user.auth_user_id` with `auth.uid()`, the ID in the signed session token.
+2. **Row level security** decides which rows. Each policy compares the owner’s Auth ID with `auth.uid()`, the ID in the signed session token.
 
 Supabase may suggest granting access to `anon` when a request is refused. Do not follow that suggestion: being refused is the intended behaviour.
 
@@ -47,8 +49,9 @@ Supabase may suggest granting access to `anon` when a request is refused. Do not
 | `006_internship_details.sql` | Adds optional company, supervisor, academic and working hour fields with owner access |
 | `007_working_days.sql` | Adds an optional recurring work schedule with owner-only access |
 | `008_company_address_and_daily_details.sql` | Adds six PT-04 address fields and optional daily times and issues for PT-02 |
+| `009_document_submissions.sql` | Adds owner-only submission tracking across devices |
 
-Never edit a migration that production has already run; add a new file. Apply through 008 before deploying the new profile and log queries.
+Never edit a migration that production has already run; add a new file. Apply through 009 before deploying the account tracker.
 
 ## Tests
 

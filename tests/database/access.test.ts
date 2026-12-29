@@ -233,3 +233,35 @@ it(
     expect(await visitor.isRefused("select issues from day_entry")).toBe(true);
   }),
 );
+
+describe("document submission tracking", () => {
+  const insert = "insert into document_submission(auth_user_id,document_id,status) values ($1,'pt06','signature')";
+  it("keeps tracker rows private and prevents reassignment", asVisitor(async visitor => {
+    const a = await visitor.signUp("tracker-a");
+    await visitor.query(insert, [a.authId]);
+    const b = await visitor.signUp("tracker-b");
+    expect(await visitor.query("select * from document_submission")).toEqual([]);
+    expect(await visitor.change("update document_submission set deadline='2027-01-01'")).toBe(0);
+    expect(await visitor.isRefused(insert, [a.authId])).toBe(true);
+    await visitor.become(a);
+    expect(await visitor.isRefused("update document_submission set auth_user_id=$1", [b.authId])).toBe(true);
+    expect(await visitor.isRefused("delete from document_submission")).toBe(true);
+    await visitor.becomeAnonymous();
+    expect(await visitor.isRefused("select * from document_submission")).toBe(true);
+    expect(await visitor.isRefused(insert, [a.authId])).toBe(true);
+  }));
+
+  it("preserves other fields and prevents older imports undoing a reset", asVisitor(async visitor => {
+    const { authId } = await visitor.signUp("tracker");
+    await visitor.query(insert, [authId]);
+    await visitor.query(`insert into document_submission(auth_user_id,document_id,deadline)
+      values ($1,'pt06','2027-01-01') on conflict (auth_user_id,document_id)
+      do update set deadline=excluded.deadline`, [authId]);
+    expect(await visitor.query("select status,deadline::text from document_submission"))
+      .toEqual([{ status: "signature", deadline: "2027-01-01" }]);
+    await visitor.query("update document_submission set deadline=null,status='pending'");
+    await visitor.query(insert + " on conflict do nothing", [authId]);
+    expect(await visitor.query("select status,deadline from document_submission"))
+      .toEqual([{ status: "pending", deadline: null }]);
+  }));
+});

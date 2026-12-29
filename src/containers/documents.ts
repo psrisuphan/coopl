@@ -1,3 +1,6 @@
+import { submissionRepository } from "@/repositories/documents/submissionRepository";
+import { supabaseSubmissionRepository } from "@/repositories/documents/supabaseSubmissionRepository";
+import { createSubmissionSync } from "@/services/documents/submissionSync";
 import { bundledDocumentRepository } from "@/repositories/documents/bundledDocumentRepository";
 import { bundledFormRepository } from "@/repositories/documents/bundledFormRepository";
 import { sessionDraftRepository } from "@/repositories/documents/sessionDraftRepository";
@@ -13,4 +16,5 @@ export const documentFormService = createDocumentFormService(
   sessionDraftRepository,
 );
 export const pdfService = createPdfService(documentCatalogService, siteFileRepository);
-export { submissionRepository as submissionStore } from "@/repositories/documents/submissionRepository";
+export { submissionRepository as submissionStore };
+export const submissionSync = createSubmissionSync(supabaseSubmissionRepository, submissionRepository);

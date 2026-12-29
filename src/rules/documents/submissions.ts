@@ -1,17 +1,8 @@
+import { STATUSES, type Submission } from "@/models/documents/Submission";
 import { daysApart } from "@/shared/lib/days";
 
 export const STAGES = ["ก่อนเริ่มฝึกงาน", "เริ่มฝึกงาน", "ระหว่างฝึกงาน", "สิ้นสุดการฝึกงาน"];
-export const STATUSES = {
-  pending: "ยังไม่ได้กรอก",
-  editing: "กำลังกรอก",
-  signature: "รอลงนาม",
-  submitted: "ส่งแล้ว",
-};
-
-export interface Submission {
-  status: keyof typeof STATUSES;
-  deadline: string;
-}
+export { STATUSES, type Submission };
 
 export function submission(status?: string, deadline?: string): Submission {
   const valid = deadline && /^\d{4}-\d{2}-\d{2}$/.test(deadline)

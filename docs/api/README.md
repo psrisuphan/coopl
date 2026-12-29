@@ -11,9 +11,10 @@ coopl has no server of its own. These are the requests its front end makes to Su
 | [Update the profile](update-profile.md) | `PATCH /rest/v1/app_user` |
 | [List entries](list-entries.md) | `GET /rest/v1/day_entry` |
 | [Save an entry](save-entry.md) | `POST /rest/v1/day_entry` |
+| [Sync submission tracking](document-submissions.md) | `GET` and `POST /rest/v1/document_submission` |
 | [Delete an entry](delete-entry.md) | `DELETE /rest/v1/day_entry` |
 
-Making documents involves no API: the browser does all of it.
+The browser generates documents locally.
 
 ## Base URL
 

@@ -6,7 +6,7 @@ Coopl helps Thai cooperative education students record work during an internship
 
 **Planning baseline** — `bffb473` on `main`. At this baseline, all 11 steps were pending. See the [session handoff](#session-handoff) for later updates. The signed-in home chart and the CPE-PT-02 PDF export already exist. This document describes future work. Check the current branch, working tree, and recent commits before assuming anything is still pending.
 
-**Implemented** — Steps 1–17 are implemented. See the [session handoff](#session-handoff) for verification and limitations.
+**Implemented** — Steps 1–18 are implemented. See the [session handoff](#session-handoff) for verification and limitations.
 
 **What the owner requested**
 
@@ -65,6 +65,7 @@ Risk reflects the impact of a mistake. Low covers a localized, reversible UI iss
 | 15 | [Review before download](#step-15-review-before-download) | — | Medium | Check that reminders never block incomplete PDFs. |
 | 16 | [Homepage deadlines](#step-16-show-document-deadlines-on-the-homepage) | — | Medium | Check account isolation, deadline boundaries and updates across tabs. |
 | 17 | [Copy a work note to multiple dates](#step-17-copy-a-work-note-to-multiple-dates) | — | Medium | Protect occupied days during concurrent saves and retries. |
+| 18 | [Sync document drafts](#step-18-sync-document-drafts) | — | High | Prevent stale saves from overwriting another device or recreating a deleted draft, and keep private drafts with their account. |
 
 The first release is roughly **1.5–3 developer days**. The original 11 steps total roughly **20–35 developer days** if built sequentially. These estimates assume a recurring weekly schedule, local text drafts, and manual submission tracking. Re-estimate if we add rotating shifts, historical schedule changes, attachment recovery, cloud draft sync, or automatic submission checks.
 
@@ -272,6 +273,12 @@ Open a saved workday with a nonblank note and choose **คัดลอกโน�
 
 Each new working entry uses the usual hours and has no issues recorded. Copying leaves the source unchanged. A failed request keeps the selection for retry. The [batch insert](api/save-entry.md#copy-a-note-to-multiple-days) skips days filled elsewhere and reports the number actually copied.
 
+## Step 18. Sync document drafts
+
+Signed-in editors can opt in per form with **ซิงก์ร่างกับบัญชี**. Drafts sync through [migration 010](../migrations/010_document_drafts.sql) and the [API](api/document-drafts.md), one row per Auth user and document. Guests and unsynced drafts stay in browser storage.
+
+Each save advances a revision, and a stale device reloads the newer draft instead of overwriting it. Deletion writes a null draft so older devices cannot recreate it. Conflicting local and account drafts stay visible until the student chooses which one to keep. Failed saves remain in the editor for retry, and the browser keeps a local copy while a write is outstanding. Signing out or switching accounts unloads the previous account's synced draft.
+
 ## Release checklist
 
 Use Node.js 24 or later and the [setup guide](SETUP.md). Run commands from the repository root. Use synthetic profiles and entries for screenshots and export checks.
@@ -288,7 +295,7 @@ A push to `main` triggers the [site workflow](../.github/workflows/site.yml). Fo
 
 ## Session handoff
 
-**Current status** — Steps 1–17 are implemented, including the PT-04 address follow-up. The owner confirmed migrations through 009 were applied.
+**Current status** — Steps 1–18 are implemented, including the PT-04 address follow-up. The owner confirmed migrations through 009 were applied. Migration 010 is added locally and must be applied before deploying cloud draft sync.
 
 After each implementation session, update this section and the next suggested task. Keep the step numbers stable. Record what changed even if the work is still local. Distinguish tested changes from deployed changes.
 
@@ -314,6 +321,7 @@ After each implementation session, update this section and the next suggested ta
 | 15 · Implemented | [Review rules](../tests/documents/completeness.test.ts) | Checked all nine forms, working days, blank separators, mobile and desktop controls, and downloading an incomplete PT-06 PDF. | Advisory checks only. |
 | 16 · Implemented | [Deadline reminders](../src/features/documents/hub/DocumentDeadlines.tsx) and [tests](../tests/documents/submissions.test.ts) | Checked guest and simulated account views, empty state, cross-tab changes, PT-02 and PT-06 links, and layouts from 320 to 1440 px. | Uses the same data as the tracker. |
 | 17 · Implemented | [Picker rules](../tests/dailyLog/copyNote.test.ts), [request tests](../tests/dailyLog/insertMissing.test.ts) and [database checks](../tests/database/access.test.ts) | Checked the local calendar at 320 px and desktop width with synthetic data, cross-year selection, clearing, retry and concurrent leave. | Saved notes only, within official dates. No migration or live account writes. |
+| 18 · Implemented | [Sync queue](../tests/documents/draftSync.test.ts), [request tests](../tests/documents/supabaseDraftRepository.test.ts) and [database checks](../tests/database/access.test.ts) | Checked revisions, deletion conflicts, retries, owner-only PostgreSQL access and simulated signed-in views with offline failure. | Migration 010 was not applied to the hosted database and signed-in production writes were not tested. |
 
 **Example request for a new session**
 

@@ -1,5 +1,5 @@
 import {
-  useEffect, useLayoutEffect, useRef, useState,
+  useEffect, useEffectEvent, useLayoutEffect, useRef, useState,
   type Dispatch, type PointerEvent as ReactPointerEvent, type SetStateAction,
 } from "react";
 import type { Field } from "@/models/documents/Field";
@@ -22,6 +22,7 @@ export function useWorkPlanController(
   plan: WorkPlanRow[] | undefined,
   values: FormValues,
   setValues: Dispatch<SetStateAction<FormValues>>,
+  draftRevision: number,
 ) {
   const [drag, setDrag] = useState<Drag>();
   const gesture = useRef<AbortController | null>(null);
@@ -31,6 +32,16 @@ export function useWorkPlanController(
   const [menu, setMenu] = useState<number>();
   const listRef = useRef<HTMLDivElement>(null);
   const [focus, setFocus] = useState<{ index: number; selector: string }>();
+
+  const restoreRows = useEffectEvent(() => {
+    gesture.current?.abort();
+    setDrag(undefined);
+    setMenu(undefined);
+    setSize(workPlanSize(plan ?? [], values));
+  });
+  useLayoutEffect(() => {
+    if (draftRevision) restoreRows();
+  }, [draftRevision]);
 
   // Focus after React has inserted the row or moved its open controls.
   useLayoutEffect(() => {

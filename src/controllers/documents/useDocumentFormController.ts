@@ -25,7 +25,7 @@ export function useDocumentFormController(id: FormId, student?: Student, ownerId
   const draft = useDraftController(id, ownerId);
   const { values: typedValues, setValues: setTypedValues, ink, setInk } = draft;
   const plan = form.workPlan;
-  const workPlan = useWorkPlanController(plan, typedValues, setTypedValues);
+  const workPlan = useWorkPlanController(plan, typedValues, setTypedValues, draft.revision);
   const [typedFileName, setTypedFileName] = useState<string | null>(null);
   const [downloadStatus, setDownloadStatus] = useState<DownloadStatus>("idle");
   const { pictures, problems: pictureProblems, ...pictureHandlers } = usePicturesController();
@@ -58,7 +58,7 @@ export function useDocumentFormController(id: FormId, student?: Student, ownerId
     removePicture: pictureHandlers.removePicture,
     draft: draft.controls,
     clear(blank = true) {
-      draft.clear(blank ? clearedValues(form) : {});
+      if (!draft.clear(blank ? clearedValues(form) : {})) return;
       setTypedFileName(null);
       workPlan.reset();
       pictureHandlers.clearPictures();

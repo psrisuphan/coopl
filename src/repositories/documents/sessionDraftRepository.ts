@@ -1,3 +1,4 @@
+import type { Draft } from "@/models/documents/Draft";
 import type { DraftRepository } from "@/interfaces/documents/DraftRepository";
 import type { PdfFormId } from "@/models/documents/FormId";
 import { isInkName } from "@/rules/documents/inks";
@@ -25,29 +26,49 @@ function discard(name: string, persistent: boolean) {
   }
 }
 
+// null means absent. An inaccessible store must not look like a deletion.
+function readDevice(id: PdfFormId, ownerId?: string) {
+  try {
+    return decode(localStorage.getItem(key(id, ownerId)));
+  } catch {
+    return undefined;
+  }
+}
+
+function decode(raw: string | null): Draft | null {
+  if (!raw) return null;
+  const { values, ink } = JSON.parse(raw);
+  if (values && typeof values === "object" && !Array.isArray(values)
+    && Object.values(values).every(value => typeof value === "string") && isInkName(ink)) {
+    return { values, ink };
+  }
+  return null;
+}
+
 /** A tab draft moves to device storage only on explicit opt-in. */
 export const sessionDraftRepository: DraftRepository = {
+  key,
+  readDevice,
   load(id, ownerId) {
-    for (const persistent of [true, false]) {
-      try {
-        const raw = storage(persistent).getItem(key(id, ownerId))
-          ?? (persistent ? null : sessionStorage.getItem(previousKey(id, ownerId)));
-        if (!raw) continue;
-        const { values, ink } = JSON.parse(raw);
-        if (values && typeof values === "object" && !Array.isArray(values)
-          && Object.values(values).every(value => typeof value === "string") && isInkName(ink)) {
-          return { values, ink, persistent };
-        }
-      } catch {
-        // A blocked or damaged store must not prevent opening the other one.
-      }
+    // Keep an independent tab draft when another tab opts into sharing.
+    try {
+      const tab = decode(sessionStorage.getItem(key(id, ownerId))
+        ?? sessionStorage.getItem(previousKey(id, ownerId)));
+      if (tab) return { ...tab, persistent: false };
+    } catch {
+      // A blocked or damaged tab store must not prevent opening a form.
     }
-    return {};
+    const device = readDevice(id, ownerId);
+    return device ? { ...device, persistent: true } : {};
   },
 
   save(id, { values, ink }, ownerId, persistent = false, move = false) {
     const name = key(id, ownerId);
     try {
+      // A queued edit may run before the other tab's storage event.
+      // Only an explicit opt-in may create a persistent draft.
+      const needsExistingDraft = persistent ? !move : move;
+      if (needsExistingDraft && localStorage.getItem(name) === null) return "removed";
       storage(persistent).setItem(name, JSON.stringify({ values, ink }));
       if (move && !discard(name, !persistent)) {
         discard(name, persistent);
@@ -60,9 +81,9 @@ export const sessionDraftRepository: DraftRepository = {
     }
   },
 
-  remove(id, ownerId) {
+  remove(id, ownerId, persistent = true) {
     const name = key(id, ownerId);
-    const local = discard(name, true);
+    const local = !persistent || discard(name, true);
     const tab = discard(name, false);
     return discard(previousKey(id, ownerId), false) && tab && local;
   },

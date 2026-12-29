@@ -44,7 +44,7 @@ export function useLogFormController({ records, defaults, period, ownerId }: Log
   return {
     draft: draft.controls,
     reset() {
-      draft.clear();
+      if (!draft.clear()) return;
       setSelected("");
       setPage(0);
     },

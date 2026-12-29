@@ -68,3 +68,55 @@ it("keeps the scoped tab draft when device data is malformed or storage is full"
     vi.unstubAllGlobals();
   }
 });
+
+it.each(["delete", "opt out", "clear storage"])(
+  "does not let a late autosave resurrect a shared draft after %s", action => {
+    const tab = setupStorage();
+    const device = setupStorage();
+    vi.stubGlobal("sessionStorage", tab);
+    vi.stubGlobal("localStorage", device);
+    try {
+      const repo = sessionDraftRepository;
+      const draft = { values: { road: "old" }, ink: "blue" } as const;
+      expect(repo.save("pt04", draft, "a", true, true)).toBe(true);
+      expect(repo.readDevice("pt04", "a")).toEqual(draft);
+      if (action === "delete") repo.remove("pt04", "a");
+      if (action === "opt out") repo.save("pt04", draft, "a", false, true);
+      if (action === "clear storage") device.data.clear();
+      expect(repo.save("pt04", draft, "a", true)).toBe("removed");
+      expect(repo.readDevice("pt04", "a")).toBeNull();
+      expect(repo.load("pt04", "a").values).toEqual(action === "opt out" ? draft.values : undefined);
+      expect(repo.save("pt04", draft, "a", true, true)).toBe(true);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  },
+);
+
+it("distinguishes inaccessible storage from a deleted draft", () => {
+  vi.stubGlobal("localStorage", { getItem() { throw new Error("blocked"); } });
+  try {
+    expect(sessionDraftRepository.readDevice("pt02", "a")).toBeUndefined();
+    expect(sessionDraftRepository.save("pt02", { values: {}, ink: "black" }, "a", true)).toBe(false);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
+it("keeps a tab-only draft independent when another tab shares the same form", () => {
+  const tab = setupStorage();
+  const device = setupStorage();
+  vi.stubGlobal("sessionStorage", tab);
+  vi.stubGlobal("localStorage", device);
+  try {
+    const repo = sessionDraftRepository;
+    const shared = { values: { road: "shared" }, ink: "blue" } as const;
+    repo.save("pt04", { values: { road: "private" }, ink: "black" }, "a");
+    device.setItem(repo.key("pt04", "a"), JSON.stringify(shared));
+    expect(repo.load("pt04", "a").values?.road).toBe("private");
+    expect(repo.remove("pt04", "a", false)).toBe(true);
+    expect(repo.readDevice("pt04", "a")).toEqual(shared);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});

@@ -8,6 +8,8 @@ export function createDocumentFormService(forms: FormRepository, drafts: DraftRe
   return {
     getForm: forms.getForm,
     getPageImages: forms.getPageImages,
+    draftKey: drafts.key,
+    readDeviceDraft: drafts.readDevice,
     saveDraft: drafts.save,
     removeDraft: drafts.remove,
 

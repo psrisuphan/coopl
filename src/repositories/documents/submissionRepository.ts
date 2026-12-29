@@ -5,12 +5,28 @@ function key(id: string, ownerId?: string) {
 }
 
 export const submissionRepository = {
+  key,
+
   load(id: string, ownerId?: string) {
     try {
       const data = JSON.parse(localStorage.getItem(key(id, ownerId)) ?? "{}");
       return submission(data.status, data.deadline);
     } catch {
       return submission();
+    }
+  },
+
+  /** Read inside the lock so concurrent edits to different fields compose. */
+  async update(id: string, patch: Partial<Submission>, ownerId?: string) {
+    const apply = () => {
+      const next = { ...this.load(id, ownerId), ...patch };
+      return this.save(id, next, ownerId) ? next : undefined;
+    };
+    if (!globalThis.navigator?.locks) return apply();
+    try {
+      return await navigator.locks.request(key(id, ownerId), apply);
+    } catch {
+      return undefined;
     }
   },
 

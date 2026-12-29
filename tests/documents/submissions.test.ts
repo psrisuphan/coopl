@@ -42,3 +42,24 @@ it("isolates guest and account metadata and allows correcting a submission", () 
     vi.unstubAllGlobals();
   }
 });
+
+it("preserves another tab's status or deadline even before its storage event arrives", async () => {
+  const items = new Map<string, string>();
+  vi.stubGlobal("localStorage", {
+    getItem: items.get.bind(items), setItem: items.set.bind(items), removeItem: items.delete.bind(items),
+  });
+  try {
+    await Promise.all([
+      store.update("pt04", { status: "signature" }, "a"),
+      store.update("pt04", { deadline: "2027-03-10" }, "a"),
+    ]);
+    expect(store.load("pt04", "a")).toEqual(submission("signature", "2027-03-10"));
+    await store.update("pt04", { status: "submitted" }, "a");
+    expect(store.load("pt04", "a")).toEqual(submission("submitted", "2027-03-10"));
+    await store.update("pt04", { deadline: "" }, "a");
+    expect(store.load("pt04", "a")).toEqual(submission("submitted"));
+    expect(store.load("pt04")).toEqual(submission());
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});

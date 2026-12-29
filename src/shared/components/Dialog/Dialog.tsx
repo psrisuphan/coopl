@@ -9,12 +9,14 @@ interface DialogProps {
   onClose: () => void;
   children: ReactNode;
   busy?: boolean;
+  /** Keeps the dialog open on Escape so the parent can ask before discarding edits. */
+  confirmClose?: boolean;
   /** Uses the wider, fixed-height layout for sectioned editors. */
   wide?: boolean;
 }
 
 /** A window over the page. Escape, its close button and a click outside dismiss it. */
-export function Dialog({ title, onClose, children, busy = false, wide = false }: DialogProps) {
+export function Dialog({ title, onClose, children, busy = false, confirmClose = false, wide = false }: DialogProps) {
   const dialog = useDialog({ busy, onClose });
   const titleId = useId();
   const { t } = useLanguage();
@@ -26,7 +28,14 @@ export function Dialog({ title, onClose, children, busy = false, wide = false }:
       aria-labelledby={titleId}
       onClose={onClose}
       onClick={dialog.onClick}
-      onCancel={(event) => { if (busy) event.preventDefault(); }}
+      onCancel={(event) => {
+        if (busy) {
+          event.preventDefault();
+        } else if (confirmClose) {
+          event.preventDefault();
+          onClose();
+        }
+      }}
     >
       <header className={styles.header}>
         <h2 id={titleId}>{title}</h2>

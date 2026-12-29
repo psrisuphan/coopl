@@ -25,7 +25,7 @@ interface DayEditorProps {
 /** The window for recording one day. */
 export function DayEditor({ day, owner, log, onClose, onDone }: DayEditorProps) {
   const { workingDays, workingHours } = owner;
-  const editor = useDayEditorController(day, workingDays, log, onDone);
+  const editor = useDayEditorController(day, workingDays, log, onDone, onClose);
   const { language, t } = useLanguage();
 
   if (editor.copying) {
@@ -38,7 +38,12 @@ export function DayEditor({ day, owner, log, onClose, onDone }: DayEditorProps) 
   }
 
   return (
-    <Dialog title={editor.title} onClose={onClose} busy={editor.isWorking}>
+    <Dialog
+      title={editor.title}
+      onClose={editor.requestClose}
+      busy={editor.isWorking}
+      confirmClose={editor.isDirty}
+    >
       <fieldset className={styles.editor} disabled={editor.isWorking}>
         {(editor.holiday || editor.isDayOff) && (
           <p className={styles.hints}>

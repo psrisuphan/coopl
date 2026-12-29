@@ -3,6 +3,8 @@ import type { MessageKey } from "./th";
 /** English interface messages. Official documents keep their Thai text. */
 export const en: Record<MessageKey, string> = {
   "common.close": "Close",
+  "common.cancel": "Cancel",
+  "common.confirm": "Confirm",
   "common.loadingAccount": "Loading account…",
   "common.home": "Back to home",
 
@@ -122,6 +124,8 @@ export const en: Record<MessageKey, string> = {
   "log.editor.failed": "Something went wrong. Try again without retyping.",
   "log.editor.confirmDelete": "Delete this entry? This cannot be undone.",
   "log.editor.confirmDeleteButton": "Delete entry",
+  "log.editor.confirmDiscard": "Discard your changes to this day?",
+  "log.editor.discard": "Discard changes",
   "log.editor.cancel": "Cancel",
   "log.editor.saving": "Saving…",
   "log.editor.save": "Save",
@@ -241,6 +245,8 @@ export const en: Record<MessageKey, string> = {
   "account.profile.tab.education": "Education",
   "account.profile.tab.educationNote": "Academic year and semester",
   "account.profile.unsaved": "Unsaved changes",
+  "account.profile.confirmDiscard": "Discard your unsaved changes and close?",
+  "account.profile.discard": "Discard changes",
   "account.profile.period": "Internship period *",
   "account.profile.start": "Start date",
   "account.profile.end": "End date",

@@ -1,6 +1,8 @@
 /** Thai interface messages. Keys are shared with the English file. */
 export const th = {
   "common.close": "ปิด",
+  "common.cancel": "ยกเลิก",
+  "common.confirm": "ยืนยัน",
   "common.loadingAccount": "กำลังโหลดข้อมูลบัญชี…",
   "common.home": "กลับหน้าหลัก",
 
@@ -120,6 +122,8 @@ export const th = {
   "log.editor.failed": "ทำรายการไม่สำเร็จ ลองอีกครั้งได้โดยไม่ต้องพิมพ์ใหม่",
   "log.editor.confirmDelete": "ต้องการลบบันทึกนี้ไหม? ลบแล้วจะกู้คืนไม่ได้",
   "log.editor.confirmDeleteButton": "ยืนยันการลบ",
+  "log.editor.confirmDiscard": "ทิ้งการแก้ไขของวันนี้ใช่ไหม?",
+  "log.editor.discard": "ทิ้งการแก้ไข",
   "log.editor.cancel": "ยกเลิก",
   "log.editor.saving": "กำลังบันทึก…",
   "log.editor.save": "บันทึก",
@@ -239,6 +243,8 @@ export const th = {
   "account.profile.tab.education": "การศึกษา",
   "account.profile.tab.educationNote": "ปีการศึกษาและภาคเรียน",
   "account.profile.unsaved": "มีการเปลี่ยนแปลงที่ยังไม่บันทึก",
+  "account.profile.confirmDiscard": "ปิดโดยไม่บันทึกการเปลี่ยนแปลงใช่ไหม?",
+  "account.profile.discard": "ทิ้งการเปลี่ยนแปลง",
   "account.profile.period": "ช่วงฝึกงาน *",
   "account.profile.start": "วันที่เริ่ม",
   "account.profile.end": "วันที่สิ้นสุด",

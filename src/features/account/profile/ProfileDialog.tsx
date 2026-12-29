@@ -14,7 +14,13 @@ export function ProfileDialog({ account, focusCompany, onClose }: ProfileDialogP
   const form = useProfileFormController(account, onClose, focusCompany ? "company" : "internship");
   const { t } = useLanguage();
   return (
-    <Dialog title={t("account.profile.title")} onClose={onClose} busy={form.isSaving} wide={!form.isFirstTime}>
+    <Dialog
+      title={t("account.profile.title")}
+      onClose={form.requestClose}
+      busy={form.isSaving}
+      confirmClose={form.hasUnsavedChanges}
+      wide={!form.isFirstTime}
+    >
       <ProfileForm form={form} />
     </Dialog>
   );

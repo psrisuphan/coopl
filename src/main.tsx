@@ -4,6 +4,7 @@ import { RouterProvider } from "react-router/dom";
 import { createRouter } from "@/app/router";
 import { takeSignInFailure } from "@/handlers/account/signInResult";
 import { AccountProvider } from "@/features/account/provider/AccountProvider";
+import { ConfirmProvider } from "@/shared/components/ConfirmDialog/ConfirmProvider";
 import { LanguageProvider } from "@/shared/i18n/LanguageProvider";
 import { ThemeProvider } from "@/shared/theme/ThemeProvider";
 import "@/shared/styles/tokens.css";
@@ -16,9 +17,11 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <LanguageProvider>
       <ThemeProvider>
-        <AccountProvider signInFailed={signInFailed}>
-          <RouterProvider router={router} />
-        </AccountProvider>
+        <ConfirmProvider>
+          <AccountProvider signInFailed={signInFailed}>
+            <RouterProvider router={router} />
+          </AccountProvider>
+        </ConfirmProvider>
       </ThemeProvider>
     </LanguageProvider>
   </StrictMode>,

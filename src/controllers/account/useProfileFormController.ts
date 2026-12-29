@@ -11,6 +11,7 @@ import {
   MAX_LENGTHS,
   toggleWeekday,
 } from "@/rules/account/profileRules";
+import { useConfirm } from "@/shared/components/ConfirmDialog/confirmContext";
 import { blankContact } from "@/shared/lib/contacts";
 import { DEFAULT_WORKING_DAYS } from "@/shared/lib/days";
 import { useLanguage } from "@/shared/i18n/languageContext";
@@ -26,6 +27,7 @@ export function useProfileFormController(
   initialSection: ProfileSection = "internship",
 ) {
   const { language, t } = useLanguage();
+  const confirm = useConfirm();
   const [details, setDetails] = useState<ProfileDetails>(profile);
   const [status, setStatus] = useState<SaveStatus>("idle");
   const [section, setSection] = useState<ProfileSection>(initialSection);
@@ -68,6 +70,15 @@ export function useProfileFormController(
     saveProfile,
     onSaved,
   });
+
+  async function requestClose() {
+    if (isSaving) return;
+    if (hasUnsavedChanges && !(await confirm({
+      message: t("account.profile.confirmDiscard"),
+      confirmLabel: t("account.profile.discard"),
+    }))) return;
+    onSaved();
+  }
 
   return {
     /** Props of the control for one part of the profile. */
@@ -145,6 +156,7 @@ export function useProfileFormController(
     },
     canSave: !problem && hasAgreed && !isSaving && (isFirstTime || hasUnsavedChanges),
     save,
+    requestClose,
     hasFailed: status === "failed",
     submitLabel: isSaving
       ? t("account.profile.saving")

@@ -1,9 +1,11 @@
 import { today } from "@/shared/lib/days";
-import { formatShortThaiDate } from "@/shared/lib/thaiDate";
+import { useLanguage } from "@/shared/i18n/languageContext";
+import { formatShortDate } from "@/shared/lib/localDate";
 import styles from "./PlannerArt.module.css";
 
 /** A study buddy at a desk. The little flip calendar shows the local date. */
 export function PlannerArt({ size }: { size: "small" | "large" }) {
+  const { language } = useLanguage();
   return (
     <svg
       className={styles.scene}
@@ -60,7 +62,7 @@ export function PlannerArt({ size }: { size: "small" | "large" }) {
         <path fill="#ff754d" d="M49 187v-12q0-5 6-5h71q6 0 6 5v12Z" />
         <path d="M66 164v12m49-12v12" />
         <text x="90" y="215" textAnchor="middle" fontSize="18" fontWeight="700" fill="#202638" stroke="none">
-          {formatShortThaiDate(today())}
+          {formatShortDate(today(), language)}
         </text>
       </g>
       {/* A sprig in a striped pot */}

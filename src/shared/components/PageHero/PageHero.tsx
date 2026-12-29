@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { IconName } from "@/shared/models/IconName";
 import type { Stat } from "@/shared/models/Stat";
 import type { Tone } from "@/shared/models/Tone";
+import { useLanguage } from "@/shared/i18n/languageContext";
 import { ArtPanel } from "../ArtPanel/ArtPanel";
 import { Icon } from "../Icon/Icon";
 import { PageTitle } from "../PageTitle/PageTitle";
@@ -23,6 +24,7 @@ interface PageHeroProps {
 /** The illustrated heading at the top of a main page. */
 export function PageHero(props: PageHeroProps) {
   const { title, note, stats = [], percent, tone, art, children } = props;
+  const { t } = useLanguage();
 
   return (
     <header
@@ -53,8 +55,8 @@ export function PageHero(props: PageHeroProps) {
         )}
         {percent !== undefined && (
           <div className={styles.progress}>
-            ผ่านไป {percent}%
-            <ProgressBar value={percent} max={100} label="ความคืบหน้าช่วงฝึกงาน" />
+            {t("hero.elapsed", { percent })}
+            <ProgressBar value={percent} max={100} label={t("hero.progressAria")} />
           </div>
         )}
         {children}

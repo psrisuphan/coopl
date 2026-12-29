@@ -1,4 +1,5 @@
 import { type ReactNode, useId } from "react";
+import { useLanguage } from "@/shared/i18n/languageContext";
 import { Icon } from "../Icon/Icon";
 import styles from "./Dialog.module.css";
 import { useDialog } from "./useDialog";
@@ -14,6 +15,7 @@ interface DialogProps {
 export function Dialog({ title, onClose, children, busy = false }: DialogProps) {
   const dialogRef = useDialog();
   const titleId = useId();
+  const { t } = useLanguage();
 
   return (
     <dialog
@@ -25,7 +27,7 @@ export function Dialog({ title, onClose, children, busy = false }: DialogProps) 
     >
       <header className={styles.header}>
         <h2 id={titleId}>{title}</h2>
-        <button type="button" className={styles.close} aria-label="ปิด" disabled={busy} onClick={onClose}>
+        <button type="button" className={styles.close} aria-label={t("common.close")} disabled={busy} onClick={onClose}>
           <Icon name="close" />
         </button>
       </header>

@@ -14,8 +14,13 @@
   cursor: pointer;
 }
 
-.google:hover {
+.google:hover:not(:disabled) {
   background: var(--color-accent-hover);
+}
+
+.google:disabled {
+  opacity: 0.72;
+  cursor: progress;
 }
 
 .google img {

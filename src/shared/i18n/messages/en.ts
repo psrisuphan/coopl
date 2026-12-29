@@ -226,6 +226,7 @@ export const en: Record<MessageKey, string> = {
   "account.login.failed": "Could not sign in. Please try again.",
   "account.login.unavailable": "Sign-in is unavailable right now.",
   "account.login.google": "Sign in with Google",
+  "account.login.redirecting": "Redirecting to Google…",
   "account.prompt.text": "Enter your company details once and they will be filled in on related documents.",
   "account.prompt.add": "Add company details",
   "account.prompt.later": "Later",

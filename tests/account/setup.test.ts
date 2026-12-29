@@ -13,7 +13,7 @@ const account: SignedInAccount = {
     prefix: "", firstName: "Existing", lastName: "", studentId: "",
     internshipStart: "", internshipEnd: "", companyTh: "Company",
   },
-  signIn: vi.fn(), signOut: vi.fn(), saveProfile: vi.fn(),
+  signIn: vi.fn(), signingIn: false, signOut: vi.fn(), saveProfile: vi.fn(),
 };
 
 it("asks only for dates and agreement during setup", () => {

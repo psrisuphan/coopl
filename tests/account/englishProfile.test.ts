@@ -15,7 +15,7 @@ const account: SignedInAccount = {
     prefix: "", firstName: "Existing", lastName: "", studentId: "",
     internshipStart: "2027-01-04", internshipEnd: "2027-01-17", companyTh: "Company",
   },
-  signIn: vi.fn(), signOut: vi.fn(), saveProfile: vi.fn(),
+  signIn: vi.fn(), signingIn: false, signOut: vi.fn(), saveProfile: vi.fn(),
 };
 
 function inLanguage<T>(language: Language, element: React.ReactElement<T>) {

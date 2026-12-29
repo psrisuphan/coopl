@@ -10,6 +10,8 @@ export function useAccountController(signInFailed: boolean): Account {
   const [loadedAccount, setLoadedAccount] = useState<{ userId: string; profile: Profile } | null>(null);
   const [hasFailed, setHasFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [signingIn, setSigningIn] = useState(false);
+  const [localSignInFailed, setLocalSignInFailed] = useState(false);
   const isAvailable = accountService.isSignInAvailable();
 
   useEffect(
@@ -35,9 +37,22 @@ export function useAccountController(signInFailed: boolean): Account {
     };
   }, [userId, attempt]);
 
+  async function signIn() {
+    if (signingIn) return;
+    setLocalSignInFailed(false);
+    setSigningIn(true);
+    try {
+      await accountService.signIn();
+    } catch (error) {
+      console.error(error);
+      setSigningIn(false);
+      setLocalSignInFailed(true);
+    }
+  }
+
   function currentState(): AccountState {
     if (!isAvailable) return { status: "unavailable" };
-    if (userId === null) return { status: "signed-out", signInFailed };
+    if (userId === null) return { status: "signed-out", signInFailed: signInFailed || localSignInFailed };
     if (userId && hasFailed) {
       return { status: "failed", userId, retry: () => setAttempt((count) => count + 1) };
     }
@@ -56,7 +71,8 @@ export function useAccountController(signInFailed: boolean): Account {
 
   return {
     ...currentState(),
-    signIn: accountService.signIn,
+    signIn,
+    signingIn,
     signOut: accountService.signOut,
   };
 }

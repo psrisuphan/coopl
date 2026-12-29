@@ -224,6 +224,7 @@ export const th = {
   "account.login.failed": "เข้าสู่ระบบไม่สำเร็จ กรุณาลองอีกครั้ง",
   "account.login.unavailable": "ขณะนี้ยังเข้าสู่ระบบไม่ได้",
   "account.login.google": "เข้าสู่ระบบด้วย Google",
+  "account.login.redirecting": "กำลังพาไปยัง Google…",
   "account.prompt.text": "กรอกข้อมูลบริษัทครั้งเดียว ระบบจะเติมให้ในเอกสารที่เกี่ยวข้อง",
   "account.prompt.add": "เพิ่มข้อมูลบริษัท",
   "account.prompt.later": "ไว้ทีหลัง",

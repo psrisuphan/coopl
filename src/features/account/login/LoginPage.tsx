@@ -25,9 +25,15 @@ export function LoginPage() {
       {account.status === "unavailable" ? (
         <Notice tone="warning">{t("account.login.unavailable")}</Notice>
       ) : (
-        <button type="button" className={styles.google} onClick={account.signIn}>
+        <button
+          type="button"
+          className={styles.google}
+          disabled={account.signingIn}
+          aria-busy={account.signingIn}
+          onClick={account.signIn}
+        >
           <img src={googleLogo} alt="" />
-          {t("account.login.google")}
+          {account.signingIn ? t("account.login.redirecting") : t("account.login.google")}
         </button>
       )}
     </WelcomeLayout>

@@ -39,6 +39,8 @@ export type AccountState =
 
 interface AccountActions {
   signIn: () => Promise<void>;
+  /** True while the browser is being sent to the sign-in provider. */
+  signingIn: boolean;
   signOut: () => Promise<void>;
 }
 

@@ -6,15 +6,26 @@ A web app for filling in a department's internship documents and keeping a daily
 
 **Live site:** https://psrisuphan.github.io/coopl/
 
-![Home page of coopl](docs/images/home.png)
+![Welcome page of coopl](docs/images/welcome.png)
 
 ## Features
 
-- **Internship documents:** fill in forms CPE-PT-01 and CPE-PT-03 to 09 with a live preview, then download a PDF. No account is needed, and what you type into a form never leaves your device.
-- **Calendar** — Open today’s entry from the homepage during your internship. The weekly view includes 14 extra days for possible extensions. Entries on those days stay outside official totals and the default PT-02 range until you extend the end date.
-- **Daily log (CPE-PT-02):** turn saved calendar entries into a filled PDF for a selected date range. You can add work hours, problems and solutions, and supervisor details without changing your notes. CSV, Excel and monthly reports are also available. Requires signing in with Google.
-- **Getting started** — Enter your internship dates and accept the privacy notice. You can log work immediately. Monday through Friday is the default, excluding Thai public holidays.
-- **Profile** — Change your usual workdays at any time or add optional student, company and supervisor details for document autofill. The calendar ring tracks elapsed time. The workdays remaining count excludes today and uses the same schedule across the entire internship.
+- **Home dashboard:** signed-in students see the internship progress ring, current week, scheduled workdays and recorded days, plus the next action for today. Missing workdays link straight to their editors, upcoming document deadlines appear near the top, and a dismissible prompt offers to add company details for autofill.
+- **Daily log (CPE-PT-02):** monthly and weekly calendars show recorded, missing, leave, holiday and reserve days. The weekly view includes 14 reserve days for possible extensions. Open any day to record notes, hours, problems and solutions, reuse the previous work note or copy one note to several empty workdays. Build a filled CPE-PT-02 PDF for a selected date range, along with CSV, Excel and monthly reports. Sign in with Google to use the log.
+- **Internship documents:** fill in forms CPE-PT-01 and CPE-PT-03 to 09 with a live preview, then download a PDF. PT-04 and PT-06 fill company address parts from the profile, PT-05 work plan rows can be reordered by dragging, and a collapsible checklist highlights missing details before download. No account is needed, and what you type into a form never leaves your device unless you enable account sync.
+- **Document tracker:** track submission status and optional deadlines for all nine forms, grouped by internship stage. Signed-in students sync tracker changes with their account, and upcoming or overdue deadlines appear on the home page.
+- **Drafts:** edits autosave in the current tab. You can keep a draft on this device, or opt in per form to sync it with your account. Cloud drafts use revisions so a stale device reloads or asks before replacing newer work, and failed saves can be retried.
+- **Getting started:** first sign-in asks only for internship dates and the privacy notice, so you can start logging immediately. Optional profile sections cover student, company, supervisor, advisor and working details. Monday through Friday is the default schedule, excluding Thai public holidays, and can be changed at any time.
+
+## Screens
+
+| Home dashboard | Daily log calendar |
+| --- | --- |
+| ![Home dashboard with progress, missing-day reminder and document deadlines](docs/images/home.png) | ![Daily log calendar with status counts and recorded entries](docs/images/calendar.png) |
+
+| Document tracker | Document editor |
+| --- | --- |
+| ![Document tracker grouped by internship stage with statuses and deadlines](docs/images/documents.png) | ![CPE-PT-04 editor with live preview and review checklist](docs/images/editor.png) |
 
 ## Tech stack
 

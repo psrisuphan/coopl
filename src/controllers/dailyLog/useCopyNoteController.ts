@@ -4,11 +4,13 @@ import type { LogOwner } from "@/models/dailyLog/LogOwner";
 import { copyTargets } from "@/rules/dailyLog/copyNote";
 import { clampToPeriod } from "@/rules/dailyLog/internship";
 import { addMonths, type Day, monthOf, monthWeeks } from "@/shared/lib/days";
-import { formatThaiMonth } from "@/shared/lib/thaiDate";
+import { useLanguage } from "@/shared/i18n/languageContext";
+import { formatMonth } from "@/shared/lib/localDate";
 
 export function useCopyNoteController(
   day: Day, note: string, owner: LogOwner, log: DailyLog, onDone: (message: string) => void,
 ) {
+  const { language, t } = useLanguage();
   const { period } = owner;
   const [month, setMonth] = useState(() => monthOf(clampToPeriod(day, period)));
   const [chosen, setChosen] = useState<Day[]>([]);
@@ -23,7 +25,7 @@ export function useCopyNoteController(
   return {
     busy, changed,
     failed: phase === "failed",
-    monthLabel: formatThaiMonth(month),
+    monthLabel: formatMonth(month, language),
     previous: month > monthOf(period.start) ? () => setMonth(addMonths(month, -1)) : undefined,
     next: month < monthOf(period.end) ? () => setMonth(addMonths(month, 1)) : undefined,
     cells: monthWeeks(month).flat().map((date) => monthOf(date) === month ? {
@@ -42,7 +44,9 @@ export function useCopyNoteController(
       try {
         const count = await log.copyNote(targets, note);
         const skipped = targets.length - count;
-        onDone(`คัดลอกแล้ว ${count} วัน` + (skipped ? ` · ข้ามวันที่มีบันทึกแล้ว ${skipped} วัน` : ""));
+        onDone(
+          t("log.copy.done", { count }) + (skipped ? t("log.copy.skipped", { count: skipped }) : ""),
+        );
       } catch (error) {
         console.error(error);
         setPhase("failed");

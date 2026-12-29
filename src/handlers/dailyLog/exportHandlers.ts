@@ -1,6 +1,7 @@
 import type { Entry } from "@/models/dailyLog/Entry";
 import { exportFileName } from "@/rules/dailyLog/exportTable";
 import { createCsv, createExcel } from "@/services/dailyLog/exportService";
+import type { Language } from "@/shared/i18n/Language";
 import type { Day } from "@/shared/lib/days";
 import { downloadFile } from "@/shared/lib/downloadFile";
 
@@ -9,10 +10,11 @@ interface Dependencies {
   start: Day;
   end: Day;
   setHasFailed: (hasFailed: boolean) => void;
+  language?: Language;
 }
 
 /** What the download buttons do. */
-export function createExportHandlers({ entries, start, end, setHasFailed }: Dependencies) {
+export function createExportHandlers({ entries, start, end, setHasFailed, language = "th" }: Dependencies) {
   async function download(create: () => Blob | Promise<Blob>, extension: string) {
     setHasFailed(false);
     try {
@@ -24,7 +26,7 @@ export function createExportHandlers({ entries, start, end, setHasFailed }: Depe
   }
 
   return {
-    downloadCsv: () => download(() => createCsv(entries), "csv"),
-    downloadExcel: () => download(() => createExcel(entries), "xlsx"),
+    downloadCsv: () => download(() => createCsv(entries, language), "csv"),
+    downloadExcel: () => download(() => createExcel(entries, language), "xlsx"),
   };
 }

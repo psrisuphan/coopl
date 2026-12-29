@@ -2,14 +2,12 @@ import type { CalendarDay } from "@/models/dailyLog/CalendarDay";
 import type { CalendarWeek } from "@/models/dailyLog/CalendarWeek";
 import type { EntryMap } from "@/models/dailyLog/Entry";
 import type { InternshipPeriod } from "@/models/dailyLog/InternshipPeriod";
-import { type Day, today, weekdayOf } from "@/shared/lib/days";
-import {
-  formatShortThaiDate,
-  formatThaiDateWithWeekday,
-  SHORT_WEEKDAY_NAMES,
-} from "@/shared/lib/thaiDate";
+import type { Language } from "@/shared/i18n/Language";
+import { translate } from "@/shared/i18n/translate";
+import { type Day, today } from "@/shared/lib/days";
+import { formatDateWithWeekday, formatShortDate, shortWeekdayName } from "@/shared/lib/localDate";
 import { dayKind } from "./calendar";
-import { STATUS_LABELS } from "./entries";
+import { statusLabel } from "./entries";
 import { isDuringInternship } from "./internship";
 import { holidayName, isScheduledWeekday, summarizeRecording } from "./workdays";
 
@@ -20,19 +18,24 @@ function describeDay(
   now: Day,
   reserve?: InternshipPeriod,
   workingDays?: string,
+  language: Language = "th",
 ): CalendarDay {
+  const t = (key: Parameters<typeof translate>[1]) => translate(language, key);
   const entry = entries.get(day);
-  const statusLabel = entry && STATUS_LABELS[entry.status];
-  const text = entry ? entry.note || statusLabel : holidayName(day);
+  const statusText = entry && statusLabel(entry.status, language);
+  const holiday = holidayName(day, language);
+  const text = entry ? entry.note || statusText : holiday;
   const dayOfMonth = Number(day.slice(-2));
   const isReserve = !!reserve && isDuringInternship(day, reserve);
   const isOutside = !isReserve && !isDuringInternship(day, range);
   const isDayOff = !isScheduledWeekday(day, workingDays);
   const facts = [
-    formatThaiDateWithWeekday(day),
-    isReserve ? "ช่วงสำรอง" : reserve && isOutside ? "นอกช่วงฝึกงาน" : undefined,
-    isDayOff ? "วันหยุดตามตาราง" : undefined,
-    statusLabel ?? (isDayOff || holidayName(day) ? undefined : "ยังไม่ได้บันทึก"),
+    formatDateWithWeekday(day, language),
+    isReserve
+      ? t("log.calendar.reserve")
+      : reserve && isOutside ? t("log.calendar.outside") : undefined,
+    isDayOff ? t("log.calendar.dayOff") : undefined,
+    statusText ?? (isDayOff || holiday ? undefined : t("log.calendar.unrecorded")),
     text,
   ];
 
@@ -40,8 +43,8 @@ function describeDay(
     day,
     isDayOff,
     kind: dayKind(day, entries, workingDays),
-    label: dayOfMonth === 1 ? formatShortThaiDate(day) : String(dayOfMonth),
-    weekday: SHORT_WEEKDAY_NAMES[weekdayOf(day)] ?? "",
+    label: dayOfMonth === 1 ? formatShortDate(day, language) : String(dayOfMonth),
+    weekday: shortWeekdayName(day, language),
     text,
     isRecorded: entry !== undefined,
     isToday: day === now,
@@ -49,7 +52,7 @@ function describeDay(
     isOutside,
     isReserve,
     reserveBoundary: day === reserve?.start
-      ? `${formatShortThaiDate(reserve.start)} – ${formatShortThaiDate(reserve.end)}`
+      ? `${formatShortDate(reserve.start, language)} – ${formatShortDate(reserve.end, language)}`
       : undefined,
     description: [...new Set(facts)].filter(Boolean).join(" · "),
   };
@@ -62,6 +65,7 @@ export function describeWeek(
   range: InternshipPeriod,
   reserve?: InternshipPeriod,
   workingDays?: string,
+  language: Language = "th",
 ): CalendarWeek {
   const now = today();
   const counted = week.filter((day) => isDuringInternship(day, range));
@@ -69,11 +73,13 @@ export function describeWeek(
   const isReserveOnly = !!reserve && counted.length === 0;
   const [firstDay = "", lastDay = ""] = [week[0], week.at(-1)];
   return {
-    days: week.map((day) => describeDay(day, entries, range, now, reserve, workingDays)),
-    title: `${formatShortThaiDate(firstDay)} – ${formatShortThaiDate(lastDay)}`,
+    days: week.map((day) => describeDay(day, entries, range, now, reserve, workingDays, language)),
+    title: `${formatShortDate(firstDay, language)} – ${formatShortDate(lastDay, language)}`,
     summary: isReserveOnly
-      ? "ช่วงสำรอง"
-      : total ? `บันทึกแล้ว ${recorded}/${total} วัน` : "ไม่มีวันทำงานในสัปดาห์นี้",
+      ? translate(language, "log.calendar.reserve")
+      : total
+        ? translate(language, "log.calendar.recordedSummary", { recorded, total })
+        : translate(language, "log.calendar.noWorkdays"),
     isReserveOnly,
     isCurrent: week.includes(now),
   };

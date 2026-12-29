@@ -7,28 +7,30 @@ import { SelectField } from "@/shared/components/Field/SelectField";
 import { PageBody } from "@/shared/components/PageBody/PageBody";
 import { Panel } from "@/shared/components/Panel/Panel";
 import { Tabs } from "@/shared/components/Tabs/Tabs";
+import { useLanguage } from "@/shared/i18n/languageContext";
 import { ExportHero } from "../export/ExportHero";
-import { EXPORT_TABS } from "../export/exportTabs";
+import { exportTabs } from "../export/exportTabs";
 import { MonthlyReport } from "./MonthlyReport";
 import styles from "./ReportPage.module.css";
 
 export function ReportPage({ owner, log }: { owner: LogOwner; log: DailyLog }) {
   const report = useReportController(owner, log.entries);
+  const { t } = useLanguage();
 
   return (
     <>
       <ExportHero />
       <PageBody>
-        <Tabs label="รูปแบบการส่งออก" tabs={EXPORT_TABS} />
+        <Tabs label={t("log.export.tabsLabel")} tabs={exportTabs(t)} />
         <div data-no-print className={styles.controls}>
           <SelectField
-            label="เลือกเดือน"
+            label={t("log.report.chooseMonth")}
             value={report.month}
             options={report.monthOptions}
             onChange={report.setMonth}
           />
           <Button icon="print" disabled={report.rows.length === 0} onClick={report.print}>
-            พิมพ์ / บันทึกเป็น PDF
+            {t("log.report.print")}
           </Button>
         </div>
         <Panel>
@@ -37,8 +39,8 @@ export function ReportPage({ owner, log }: { owner: LogOwner; log: DailyLog }) {
           ) : (
             <EmptyState
               icon="calendar_month"
-              title={`ไม่มีบันทึกเดือน${report.monthTitle}`}
-              message="ลองเลือกเดือนอื่นหรือเพิ่มบันทึกในปฏิทิน"
+              title={t("log.report.noEntries", { month: report.monthTitle })}
+              message={t("log.report.noEntriesHint")}
             />
           )}
         </Panel>

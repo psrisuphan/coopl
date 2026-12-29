@@ -1,5 +1,5 @@
 import { useAccount } from "@/controllers/account/accountContext";
-import { EXPORT_TABS } from "@/features/dailyLog/export/exportTabs";
+import { exportTabs } from "@/features/dailyLog/export/exportTabs";
 import { LogForm } from "@/features/documents/log/LogForm";
 import type { Profile } from "@/models/account/Profile";
 import type { DailyLog } from "@/models/dailyLog/DailyLog";
@@ -8,10 +8,12 @@ import { dailyHours, describeEntry } from "@/rules/dailyLog/entries";
 import { PageBody } from "@/shared/components/PageBody/PageBody";
 import { PageTitle } from "@/shared/components/PageTitle/PageTitle";
 import { Tabs } from "@/shared/components/Tabs/Tabs";
+import { useLanguage } from "@/shared/i18n/languageContext";
 
 /** Translate the signed-in log into printable records without exposing account credentials. */
 export function LogFormRoute({ log, profile }: { log: DailyLog; profile: Profile }) {
   const account = useAccount();
+  const { t } = useLanguage();
   if (account.status !== "signed-in") return null;
   const records = [...log.entries.values()].map((entry) => ({
     day: entry.day,
@@ -23,8 +25,8 @@ export function LogFormRoute({ log, profile }: { log: DailyLog; profile: Profile
   }));
   return (
     <PageBody>
-      <PageTitle>CPE-PT-02 · ตารางบันทึกการปฏิบัติงาน</PageTitle>
-      <Tabs label="รูปแบบการส่งออก" tabs={EXPORT_TABS} />
+      <PageTitle>{t("log.form.title")}</PageTitle>
+      <Tabs label={t("log.export.tabsLabel")} tabs={exportTabs(t)} />
       <LogForm
         key={account.userId}
         userId={account.userId}

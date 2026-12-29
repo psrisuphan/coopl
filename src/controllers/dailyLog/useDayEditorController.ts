@@ -5,7 +5,8 @@ import { canCopyNote } from "@/rules/dailyLog/copyNote";
 import { DEFAULT_STATUS, previousWorkEntry } from "@/rules/dailyLog/entries";
 import { holidayName, isScheduledWeekday } from "@/rules/dailyLog/workdays";
 import type { Day } from "@/shared/lib/days";
-import { formatShortThaiDate, formatThaiDateWithWeekday } from "@/shared/lib/thaiDate";
+import { useLanguage } from "@/shared/i18n/languageContext";
+import { formatDateWithWeekday, formatShortDate } from "@/shared/lib/localDate";
 
 /** State and actions of the window for recording one day. */
 export function useDayEditorController(
@@ -14,6 +15,7 @@ export function useDayEditorController(
   log: DailyLog,
   onDone: (message: string) => void,
 ) {
+  const { language } = useLanguage();
   const [copying, setCopying] = useState(false);
   const existing = log.entries.get(day);
   const [status, setStatus] = useState(existing?.status ?? DEFAULT_STATUS);
@@ -29,11 +31,12 @@ export function useDayEditorController(
     entry,
     setPhase,
     onDone,
+    language,
   });
 
   return {
-    title: formatThaiDateWithWeekday(day),
-    holiday: holidayName(day),
+    title: formatDateWithWeekday(day, language),
+    holiday: holidayName(day, language),
     isDayOff: !isScheduledWeekday(day, workingDays),
     status,
     setStatus,
@@ -46,7 +49,7 @@ export function useDayEditorController(
       setEndTime("");
     },
     reuse: previous && phase !== "working" && phase !== "confirming-delete"
-      ? { date: formatShortThaiDate(previous.day), apply: () => setNote(previous.note) }
+      ? { date: formatShortDate(previous.day, language), apply: () => setNote(previous.note) }
       : undefined,
     copying,
     back: () => setCopying(false),

@@ -7,10 +7,11 @@ import { FieldRow } from "@/shared/components/Field/FieldRow";
 import { TextField } from "@/shared/components/Field/TextField";
 import { Notice } from "@/shared/components/Notice/Notice";
 import { SegmentedControl } from "@/shared/components/SegmentedControl/SegmentedControl";
+import { useLanguage } from "@/shared/i18n/languageContext";
 import type { Day } from "@/shared/lib/days";
 import { CopyNoteDialog } from "./CopyNoteDialog";
 import styles from "./DayEditor.module.css";
-import { STATUS_OPTIONS } from "./statusOptions";
+import { statusOptions } from "./statusOptions";
 
 interface DayEditorProps {
   day: Day;
@@ -25,6 +26,7 @@ interface DayEditorProps {
 export function DayEditor({ day, owner, log, onClose, onDone }: DayEditorProps) {
   const { workingDays, workingHours } = owner;
   const editor = useDayEditorController(day, workingDays, log, onDone);
+  const { language, t } = useLanguage();
 
   if (editor.copying) {
     return (
@@ -41,54 +43,56 @@ export function DayEditor({ day, owner, log, onClose, onDone }: DayEditorProps) 
         {(editor.holiday || editor.isDayOff) && (
           <p className={styles.hints}>
             {editor.holiday && <span data-status="holiday">{editor.holiday}</span>}
-            {editor.isDayOff && <span>วันหยุดตามตาราง</span>}
+            {editor.isDayOff && <span>{t("log.calendar.dayOff")}</span>}
           </p>
         )}
         <SegmentedControl
-          label="สถานะ"
+          label={t("log.editor.status")}
           isLabelVisible
           value={editor.status}
-          options={STATUS_OPTIONS}
+          options={statusOptions(language)}
           onChange={editor.setStatus}
         />
         <TextField
           type="multiline"
-          label="โน้ต"
-          placeholder="ทำงานอะไรบ้าง…"
+          label={t("log.editor.note")}
+          placeholder={t("log.editor.notePlaceholder")}
           value={editor.note}
           onChange={editor.setNote}
         />
         {editor.startCopy && (
           <button type="button" className={styles.reuse} onClick={editor.startCopy}>
-            คัดลอกโน้ตไปวันอื่น
+            {t("log.editor.copyToOther")}
           </button>
         )}
         {editor.reuse && (
           <button type="button" className={styles.reuse} onClick={editor.reuse.apply}>
-            ใช้ข้อความจากวันทำงานล่าสุด ({editor.reuse.date})
+            {t("log.editor.useLatest", { date: editor.reuse.date })}
           </button>
         )}
         <details className={styles.details}>
-          <summary>รายละเอียดเพิ่มเติม</summary>
+          <summary>{t("log.editor.moreDetails")}</summary>
           {editor.status === "working" && (
             <>
               <FieldRow>
-                <TextField type="time" label="เวลาเข้างาน" value={editor.startTime} onChange={editor.setStartTime} />
-                <TextField type="time" label="เวลาออกงาน" value={editor.endTime} onChange={editor.setEndTime} />
+                <TextField type="time" label={t("log.editor.startTime")} value={editor.startTime} onChange={editor.setStartTime} />
+                <TextField type="time" label={t("log.editor.endTime")} value={editor.endTime} onChange={editor.setEndTime} />
               </FieldRow>
               <div className={styles.hours}>
-                {editor.overnight && <span>ออกงานวันถัดไป</span>}
+                {editor.overnight && <span>{t("log.editor.overnight")}</span>}
                 {editor.startTime || editor.endTime ? (
                   <button type="button" onClick={editor.resetHours}>
-                    {workingHours ? `ใช้เวลาปกติ (${workingHours})` : "ล้างเวลา"}
+                    {workingHours
+                      ? t("log.editor.useNormalHours", { hours: workingHours })
+                      : t("log.editor.clearTimes")}
                   </button>
-                ) : workingHours && <span>เวลาปกติ {workingHours}</span>}
+                ) : workingHours && <span>{t("log.editor.normalHours", { hours: workingHours })}</span>}
               </div>
             </>
           )}
           <TextField
             type="multiline"
-            label="ปัญหาและแนวทางแก้ไข"
+            label={t("log.editor.issues")}
             value={editor.issues}
             onChange={editor.setIssues}
           />
@@ -96,25 +100,25 @@ export function DayEditor({ day, owner, log, onClose, onDone }: DayEditorProps) 
         <div className={styles.footer}>
           {editor.hasFailed && (
             <Notice tone="error">
-              ทำรายการไม่สำเร็จ ลองอีกครั้งได้โดยไม่ต้องพิมพ์ใหม่
+              {t("log.editor.failed")}
             </Notice>
           )}
           {editor.isConfirmingDelete ? (
             <>
-              <Notice tone="warning">ต้องการลบบันทึกนี้ไหม? ลบแล้วจะกู้คืนไม่ได้</Notice>
+              <Notice tone="warning">{t("log.editor.confirmDelete")}</Notice>
               <div className={styles.actions}>
                 <Button variant="danger" icon="delete_forever" onClick={editor.confirmDelete}>
-                  ยืนยันการลบ
+                  {t("log.editor.confirmDeleteButton")}
                 </Button>
                 <Button variant="secondary" onClick={editor.cancelDelete}>
-                  ยกเลิก
+                  {t("log.editor.cancel")}
                 </Button>
               </div>
             </>
           ) : (
             <div className={styles.actions}>
               <Button icon="check" disabled={editor.isWorking} onClick={editor.save}>
-                {editor.isWorking ? "กำลังบันทึก…" : "บันทึก"}
+                {editor.isWorking ? t("log.editor.saving") : t("log.editor.save")}
               </Button>
               {editor.canDelete && (
                 <Button
@@ -123,7 +127,7 @@ export function DayEditor({ day, owner, log, onClose, onDone }: DayEditorProps) 
                   disabled={editor.isWorking}
                   onClick={editor.askToDelete}
                 >
-                  ลบ
+                  {t("log.editor.delete")}
                 </Button>
               )}
             </div>

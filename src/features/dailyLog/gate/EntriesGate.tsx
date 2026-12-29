@@ -5,6 +5,7 @@ import { Button } from "@/shared/components/Button/Button";
 import { Loading } from "@/shared/components/Loading/Loading";
 import { Notice } from "@/shared/components/Notice/Notice";
 import { PageBody } from "@/shared/components/PageBody/PageBody";
+import { useLanguage } from "@/shared/i18n/languageContext";
 
 interface EntriesGateProps {
   ownerId: string;
@@ -14,17 +15,18 @@ interface EntriesGateProps {
 /** Loads the owner's entries, then shows the content that needs them. */
 export function EntriesGate({ ownerId, children }: EntriesGateProps) {
   const state = useEntriesController(ownerId);
+  const { t } = useLanguage();
 
   switch (state.status) {
     case "loading":
-      return <Loading label="กำลังโหลดบันทึก…" />;
+      return <Loading label={t("log.loading")} />;
     case "failed":
       return (
         <PageBody>
           <Notice tone="error">
-            โหลดบันทึกไม่สำเร็จ ลองตรวจสอบการเชื่อมต่ออินเทอร์เน็ต
+            {t("log.loadFailed")}
             <Button variant="quiet" onClick={state.retry}>
-              ลองอีกครั้ง
+              {t("log.retry")}
             </Button>
           </Notice>
         </PageBody>

@@ -3,20 +3,20 @@ import type { CalendarView } from "@/models/dailyLog/CalendarView";
 import { Button } from "@/shared/components/Button/Button";
 import { Popover } from "@/shared/components/Popover/Popover";
 import { SegmentedControl } from "@/shared/components/SegmentedControl/SegmentedControl";
-import type { Option } from "@/shared/models/Option";
+import { useLanguage } from "@/shared/i18n/languageContext";
 import styles from "./CalendarToolbar.module.css";
 import { MonthPicker } from "./MonthPicker";
 import { RecordingMeter } from "./RecordingMeter";
 import { StatusCounts } from "./StatusCounts";
 
-const VIEW_OPTIONS: Option<CalendarView>[] = [
-  { value: "month", label: "เดือน" },
-  { value: "internship", label: "สัปดาห์" },
-];
-
 /** What the calendar shows, how much is recorded, and the main action. */
 export function CalendarToolbar({ calendar }: { calendar: CalendarController }) {
+  const { t } = useLanguage();
   const isMonth = calendar.view === "month";
+  const viewOptions: { value: CalendarView; label: string }[] = [
+    { value: "month", label: t("log.view.month") },
+    { value: "internship", label: t("log.view.internship") },
+  ];
 
   return (
     <div className={styles.toolbar}>
@@ -43,7 +43,7 @@ export function CalendarToolbar({ calendar }: { calendar: CalendarController }) 
         </h2>
       )}
       <Button icon="edit_calendar" onClick={calendar.openToday}>
-        บันทึกวันนี้
+        {t("log.today")}
       </Button>
       {isMonth ? (
         <RecordingMeter summary={calendar.recording} />
@@ -51,9 +51,9 @@ export function CalendarToolbar({ calendar }: { calendar: CalendarController }) 
         <StatusCounts counts={calendar.statusCounts} />
       )}
       <SegmentedControl
-        label="มุมมอง"
+        label={t("log.view.label")}
         value={calendar.view}
-        options={VIEW_OPTIONS}
+        options={viewOptions}
         onChange={calendar.setView}
       />
     </div>

@@ -20,7 +20,8 @@ import {
   monthWeeks,
   today,
 } from "@/shared/lib/days";
-import { formatThaiDateRange, formatThaiMonth } from "@/shared/lib/thaiDate";
+import { useLanguage } from "@/shared/i18n/languageContext";
+import { formatDateRange, formatMonth } from "@/shared/lib/localDate";
 
 /** The whole internship is on one page, so only scroll to today. */
 function scrollToToday() {
@@ -29,6 +30,7 @@ function scrollToToday() {
 
 /** State and actions of the calendar page. */
 export function useCalendarController({ period, workingDays }: LogOwner, { entries }: DailyLog) {
+  const { language, t } = useLanguage();
   const now = today();
   const currentMonth = monthOf(clampToPeriod(now, period));
   const [params, setParams] = useSearchParams();
@@ -73,13 +75,18 @@ export function useCalendarController({ period, workingDays }: LogOwner, { entri
     month,
     setMonth,
     showToday,
-    periodText: `ช่วงฝึกงาน ${formatThaiDateRange(period.start, period.end)}`,
-    title: isMonth ? formatThaiMonth(month) : formatThaiDateRange(period.start, period.end),
-    subtitle: `ช่วงฝึกงาน · ${countWeeks(period)} สัปดาห์`,
-    weeks: weeks.map((week) => describeWeek(week, entries, shownRange, reserve, workingDays)),
+    periodText: t("log.period.label", {
+      range: formatDateRange(period.start, period.end, language),
+    }),
+    title: isMonth
+      ? formatMonth(month, language)
+      : formatDateRange(period.start, period.end, language),
+    subtitle: t("log.period.weeks", { weeks: countWeeks(period) }),
+    weeks: weeks.map((week) =>
+      describeWeek(week, entries, shownRange, reserve, workingDays, language)),
     recording: summarizeRecording(shownDays, entries, workingDays),
-    statusCounts: countStatuses(shownDays, entries),
-    progress: summarizeProgress(period, entries, now, workingDays),
+    statusCounts: countStatuses(shownDays, entries, language),
+    progress: summarizeProgress(period, entries, now, workingDays, language),
     message,
     openDay,
     open(day: Day) {

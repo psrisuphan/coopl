@@ -10,13 +10,15 @@ import {
   toggleWeekday,
 } from "@/rules/account/profileRules";
 import { DEFAULT_WORKING_DAYS } from "@/shared/lib/days";
-import { SHORT_WEEKDAY_NAMES, WEEKDAY_NAMES } from "@/shared/lib/thaiDate";
+import { useLanguage } from "@/shared/i18n/languageContext";
+import { shortWeekdayNames, weekdayNames } from "@/shared/lib/localDate";
 
 /** State and actions of the profile form. */
 export function useProfileFormController(
   { profile, saveProfile }: SignedInAccount,
   onSaved: () => void,
 ) {
+  const { language, t } = useLanguage();
   const [details, setDetails] = useState<ProfileDetails>(profile);
   const [status, setStatus] = useState<SaveStatus>("idle");
   // Agreeing to the privacy notice is part of setting up, not of later edits.
@@ -42,16 +44,15 @@ export function useProfileFormController(
       value: details[key] ?? "",
       onChange: (value: string) => change(key, value),
     }),
-    weekdays: WEEKDAY_NAMES.map((name, index) => ({
+    weekdays: weekdayNames(language).map((name, index) => ({
       name,
-      label: SHORT_WEEKDAY_NAMES[index],
+      label: shortWeekdayNames(language)[index],
       checked: selected.includes(String(index)),
       toggle: () => change("workingDays", toggleWeekday(selected, index)),
     })),
     scheduleError: problem === "invalid-working-days",
     maxLengths: MAX_LENGTHS,
-    periodError:
-      problem === "end-before-start" ? "วันสิ้นสุดอยู่ก่อนวันเริ่มฝึกงาน ลองตรวจสอบวันที่อีกครั้ง" : undefined,
+    periodError: problem === "end-before-start" ? t("account.profile.periodError") : undefined,
     isFirstTime,
     isSaving,
     hasAgreed,
@@ -66,6 +67,8 @@ export function useProfileFormController(
     canSave: !problem && hasAgreed && !isSaving && (isFirstTime || hasChanges(profile, details)),
     save,
     hasFailed: status === "failed",
-    submitLabel: isSaving ? "กำลังบันทึก…" : isFirstTime ? "เริ่มใช้งาน" : "บันทึกข้อมูล",
+    submitLabel: isSaving
+      ? t("account.profile.saving")
+      : isFirstTime ? t("account.profile.startUsing") : t("account.profile.save"),
   };
 }

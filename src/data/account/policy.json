@@ -48,5 +48,57 @@
       ]
     }
   ],
-  "note": "ข้อกำหนดและนโยบายอาจปรับปรุงได้ ฉบับที่แสดงในหน้านี้ถือเป็นฉบับล่าสุด (28 ธันวาคม 2569)"
+  "note": "ข้อกำหนดและนโยบายอาจปรับปรุงได้ ฉบับที่แสดงในหน้านี้ถือเป็นฉบับล่าสุด (28 ธันวาคม 2569)",
+  "en": {
+    "sections": [
+      {
+        "title": "Information we store",
+        "items": [
+          "The name and email from the Google account used to sign in",
+          "Internship start/end dates, title, first name, last name and student ID",
+          "Optional details you choose to enter, such as company name and address, department, position, working days and hours, job supervisor name and position, academic year and semester, and advisor name",
+          "Daily log entries, including date, status, note, start and end times, and optional problems and solutions",
+          "Document statuses and deadlines saved to your account so they are available across devices",
+          "Stored in this site's Supabase database"
+        ]
+      },
+      {
+        "title": "Information in the browser",
+        "items": [
+          "Document drafts live in this tab. If you choose to keep a draft on this device, the text stays until the draft is deleted or site data is cleared. Images are not included in drafts",
+          "The browser keeps a copy of account statuses and deadlines. Guest-mode visitors using the same browser share guest data and drafts"
+        ]
+      },
+      {
+        "title": "Purpose",
+        "items": [
+          "Shown in your profile, used to count workdays, and used to fill matching details in cooperative education documents",
+          "Not used for advertising, not sold, and not shared with third parties"
+        ]
+      },
+      {
+        "title": "Access",
+        "items": [
+          "This information is personal to you and is not shown to other users",
+          "System administrators and the database provider can access the data under their administrative permissions"
+        ]
+      },
+      {
+        "title": "Edit or delete",
+        "items": [
+          "You can edit it at any time from this page",
+          "To delete it, clear the fields in Personal details and save"
+        ]
+      },
+      {
+        "title": "Terms of use",
+        "items": [
+          "Only enter your own information or information you have the right to use, and check its accuracy before using it on documents",
+          "Avoid unnecessary sensitive information such as national ID numbers or bank account numbers",
+          "This site is a record-keeping aid, not an official system of any educational institution or company"
+        ]
+      }
+    ],
+    "note": "The terms and policy may be updated. The version shown on this page is the latest (28 December 2026). The Thai version is authoritative."
+  }
 }

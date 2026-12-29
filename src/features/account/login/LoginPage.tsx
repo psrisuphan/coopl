@@ -4,28 +4,30 @@ import googleLogo from "@/shared/assets/art/google-g.svg";
 import { BackLink } from "@/shared/components/BackLink/BackLink";
 import { Notice } from "@/shared/components/Notice/Notice";
 import { ROUTES } from "@/shared/config/routes";
+import { useLanguage } from "@/shared/i18n/languageContext";
 import { WelcomeLayout } from "../welcome/WelcomeLayout";
 import styles from "./LoginPage.module.css";
 
 export function LoginPage() {
   const account = useAccount();
+  const { t } = useLanguage();
   if (account.status === "signed-in") return <Navigate to={ROUTES.home} replace />;
 
   return (
     <WelcomeLayout
-      title="เข้าสู่ระบบ"
-      back={<BackLink to={ROUTES.home}>กลับหน้าหลัก</BackLink>}
+      title={t("account.login.title")}
+      back={<BackLink to={ROUTES.home}>{t("common.home")}</BackLink>}
     >
-      <p>เข้าสู่ระบบเพื่อบันทึกงานรายวันและกรอกชื่อกับรหัสนิสิตจากโปรไฟล์โดยอัตโนมัติ</p>
+      <p>{t("account.login.note")}</p>
       {account.status === "signed-out" && account.signInFailed && (
-        <Notice tone="error">เข้าสู่ระบบไม่สำเร็จ กรุณาลองอีกครั้ง</Notice>
+        <Notice tone="error">{t("account.login.failed")}</Notice>
       )}
       {account.status === "unavailable" ? (
-        <Notice tone="warning">ขณะนี้ยังเข้าสู่ระบบไม่ได้</Notice>
+        <Notice tone="warning">{t("account.login.unavailable")}</Notice>
       ) : (
         <button type="button" className={styles.google} onClick={account.signIn}>
           <img src={googleLogo} alt="" />
-          เข้าสู่ระบบด้วย Google
+          {t("account.login.google")}
         </button>
       )}
     </WelcomeLayout>

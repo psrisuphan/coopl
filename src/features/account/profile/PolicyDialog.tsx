@@ -1,6 +1,7 @@
 import policy from "@/data/account/policy.json";
 import { Button } from "@/shared/components/Button/Button";
 import { Dialog } from "@/shared/components/Dialog/Dialog";
+import { useLanguage } from "@/shared/i18n/languageContext";
 import styles from "./PolicyDialog.module.css";
 
 interface PolicyDialogProps {
@@ -10,10 +11,12 @@ interface PolicyDialogProps {
 }
 
 export function PolicyDialog({ onClose, onAccept }: PolicyDialogProps) {
+  const { language, t } = useLanguage();
+  const content = language === "en" ? policy.en : policy;
   return (
-    <Dialog title="นโยบายการเก็บข้อมูลและข้อกำหนดการใช้งาน" onClose={onClose}>
+    <Dialog title={t("account.policy.title")} onClose={onClose}>
       <div className={styles.policy}>
-        {policy.sections.map(({ title, items }) => (
+        {content.sections.map(({ title, items }) => (
           <section key={title}>
             <h3>{title}</h3>
             <ul>
@@ -23,15 +26,15 @@ export function PolicyDialog({ onClose, onAccept }: PolicyDialogProps) {
             </ul>
           </section>
         ))}
-        <p>{policy.note}</p>
+        <p>{content.note}</p>
       </div>
       <div className={styles.actions}>
         <Button variant="secondary" onClick={onClose}>
-          ปิด
+          {t("common.close")}
         </Button>
         {onAccept && (
           <Button icon="check" onClick={onAccept}>
-            ยอมรับ
+            {t("account.policy.accept")}
           </Button>
         )}
       </div>

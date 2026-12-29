@@ -25,6 +25,14 @@
   padding: 2.1rem clamp(1.1rem, 4.5vw, 4.2rem);
 }
 
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .art {
   display: grid;
   place-items: center;
@@ -48,7 +56,15 @@
     padding-block: 1.4rem;
   }
 
-  .art {
+  .top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.art {
     grid-row: 1;
     padding: 0.5rem;
   }

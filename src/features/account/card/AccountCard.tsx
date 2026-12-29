@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { useAccountCardController } from "@/controllers/account/useAccountCardController";
 import { Icon } from "@/shared/components/Icon/Icon";
 import { ROUTES } from "@/shared/config/routes";
+import { useLanguage } from "@/shared/i18n/languageContext";
 import { ProfileDialog } from "../profile/ProfileDialog";
 import styles from "./AccountCard.module.css";
 
@@ -9,32 +10,33 @@ import styles from "./AccountCard.module.css";
 export function AccountCard() {
   const { account, accountName, isEditing, openProfile, closeProfile } =
     useAccountCardController();
+  const { t } = useLanguage();
 
   switch (account.status) {
     case "unavailable":
       return null;
     case "loading":
-      return <p className={styles.card}>กำลังโหลดข้อมูลบัญชี…</p>;
+      return <p className={styles.card}>{t("common.loadingAccount")}</p>;
     case "signed-out":
       return (
         <div className={styles.card}>
-          {account.signInFailed && <p role="alert">เข้าสู่ระบบไม่สำเร็จ</p>}
+          {account.signInFailed && <p role="alert">{t("account.signInFailed")}</p>}
           <Link to={ROUTES.login} className={styles.action}>
             <Icon name="login" />
-            เข้าสู่ระบบ
+            {t("account.signIn")}
           </Link>
         </div>
       );
     case "failed":
       return (
         <div className={styles.card}>
-          <p role="alert">โหลดข้อมูลบัญชีไม่สำเร็จ</p>
+          <p role="alert">{t("account.loadFailed")}</p>
           <button type="button" className={styles.action} onClick={account.retry}>
-            ลองอีกครั้ง
+            {t("common.retry")}
           </button>
           <button type="button" className={styles.signOut} onClick={account.signOut}>
             <Icon name="logout" />
-            ออกจากระบบ
+            {t("account.signOut")}
           </button>
         </div>
       );
@@ -45,7 +47,7 @@ export function AccountCard() {
             <button
               type="button"
               className={styles.profile}
-              title="แก้ไขโปรไฟล์"
+              title={t("account.editProfile")}
               onClick={openProfile}
             >
               <Icon name="account_circle" />
@@ -57,7 +59,7 @@ export function AccountCard() {
             </button>
             <button type="button" className={styles.signOut} onClick={account.signOut}>
               <Icon name="logout" />
-              ออกจากระบบ
+              {t("account.signOut")}
             </button>
           </div>
           {isEditing && <ProfileDialog key={account.profile.id} account={account} onClose={closeProfile} />}

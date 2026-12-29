@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { PageTitle } from "@/shared/components/PageTitle/PageTitle";
 import { PlannerArt } from "@/shared/components/PlannerArt/PlannerArt";
+import { LanguageToggle } from "@/shared/components/LanguageToggle/LanguageToggle";
 import styles from "./WelcomeLayout.module.css";
 
 interface WelcomeLayoutProps {
@@ -17,7 +18,10 @@ export function WelcomeLayout({ title, back, children }: WelcomeLayoutProps) {
       <PageTitle>{title}</PageTitle>
       <div className={styles.sheet}>
         <section className={styles.content}>
-          <div>{back}</div>
+          <div className={styles.top}>
+            <div>{back}</div>
+            <LanguageToggle />
+          </div>
           <h1>{title}</h1>
           {children}
         </section>

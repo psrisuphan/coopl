@@ -6,6 +6,7 @@ import { Button } from "@/shared/components/Button/Button";
 import { Loading } from "@/shared/components/Loading/Loading";
 import { Notice } from "@/shared/components/Notice/Notice";
 import { PageBody } from "@/shared/components/PageBody/PageBody";
+import { useLanguage } from "@/shared/i18n/languageContext";
 import { ROUTES } from "@/shared/config/routes";
 
 interface AccountGateProps {
@@ -15,19 +16,20 @@ interface AccountGateProps {
 /** Shows its content only to someone who is signed in. */
 export function AccountGate({ children }: AccountGateProps) {
   const account = useAccount();
+  const { t } = useLanguage();
 
   switch (account.status) {
     case "signed-in":
       return children(account);
     case "loading":
-      return <Loading label="กำลังโหลดข้อมูลบัญชี…" />;
+      return <Loading label={t("common.loadingAccount")} />;
     case "failed":
       return (
         <PageBody>
           <Notice tone="error">
-            โหลดข้อมูลบัญชีไม่สำเร็จ แต่ยังกรอกแบบฟอร์มได้ตามปกติ
+            {t("account.gateLoadFailed")}
             <Button variant="quiet" onClick={account.retry}>
-              ลองอีกครั้ง
+              {t("common.retry")}
             </Button>
           </Notice>
         </PageBody>

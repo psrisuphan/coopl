@@ -1,6 +1,7 @@
 import { useProfileFormController } from "@/controllers/account/useProfileFormController";
 import type { SignedInAccount } from "@/models/account/Account";
 import { Dialog } from "@/shared/components/Dialog/Dialog";
+import { useLanguage } from "@/shared/i18n/languageContext";
 import { ProfileForm } from "./ProfileForm";
 
 interface ProfileDialogProps {
@@ -11,8 +12,9 @@ interface ProfileDialogProps {
 
 export function ProfileDialog({ account, focusCompany, onClose }: ProfileDialogProps) {
   const form = useProfileFormController(account, onClose);
+  const { t } = useLanguage();
   return (
-    <Dialog title="แก้ไขโปรไฟล์" onClose={onClose} busy={form.isSaving}>
+    <Dialog title={t("account.profile.title")} onClose={onClose} busy={form.isSaving}>
       <ProfileForm focusCompany={focusCompany} form={form} />
     </Dialog>
   );

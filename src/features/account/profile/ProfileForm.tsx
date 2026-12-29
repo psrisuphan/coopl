@@ -4,6 +4,7 @@ import { Button } from "@/shared/components/Button/Button";
 import { FieldRow } from "@/shared/components/Field/FieldRow";
 import { TextField } from "@/shared/components/Field/TextField";
 import { Notice } from "@/shared/components/Notice/Notice";
+import { useLanguage } from "@/shared/i18n/languageContext";
 import { PolicyDialog } from "./PolicyDialog";
 import styles from "./ProfileForm.module.css";
 
@@ -19,16 +20,17 @@ interface ProfileFormProps {
 
 export function ProfileForm({ form, focusCompany }: ProfileFormProps) {
   const { field, maxLengths } = form;
+  const { t } = useLanguage();
 
   return (
     <fieldset className={styles.form} disabled={form.isSaving} aria-busy={form.isSaving}>
       <section className={styles.period}>
-        <h3>ช่วงฝึกงาน *</h3>
+        <h3>{t("account.profile.period")}</h3>
         <FieldRow>
-          <TextField type="date" label="วันที่เริ่ม" {...field("internshipStart")} />
+          <TextField type="date" label={t("account.profile.start")} {...field("internshipStart")} />
           <TextField
             type="date"
-            label="วันที่สิ้นสุด"
+            label={t("account.profile.end")}
             error={form.periodError}
             {...field("internshipEnd")}
           />
@@ -38,21 +40,21 @@ export function ProfileForm({ form, focusCompany }: ProfileFormProps) {
       {!form.isFirstTime && (
         <>
           <section className={styles.details}>
-            <h3>ข้อมูลส่วนตัว (ไม่บังคับ)</h3>
+            <h3>{t("account.profile.personal")}</h3>
             <FieldRow>
               <TextField
-                label="คำนำหน้าชื่อ"
-                placeholder="เช่น นาย นางสาว"
+                label={t("account.profile.prefix")}
+                placeholder={t("account.profile.prefixPlaceholder")}
                 maxLength={maxLengths.prefix}
                 {...field("prefix")}
               />
-              <TextField label="ชื่อ" maxLength={maxLengths.firstName} {...field("firstName")} />
+              <TextField label={t("account.profile.firstName")} maxLength={maxLengths.firstName} {...field("firstName")} />
             </FieldRow>
             <FieldRow>
-              <TextField label="นามสกุล" maxLength={maxLengths.lastName} {...field("lastName")} />
+              <TextField label={t("account.profile.lastName")} maxLength={maxLengths.lastName} {...field("lastName")} />
               <TextField
-                label="รหัสนิสิต"
-                placeholder="เช่น 6512345678"
+                label={t("account.profile.studentId")}
+                placeholder={t("account.profile.studentIdPlaceholder")}
                 maxLength={maxLengths.studentId}
                 {...field("studentId")}
               />
@@ -60,8 +62,8 @@ export function ProfileForm({ form, focusCompany }: ProfileFormProps) {
           </section>
 
           <section className={styles.details}>
-            <h3>วันทำงาน</h3>
-            <div className={styles.weekdays} role="group" aria-label="วันทำงาน">
+            <h3>{t("account.profile.workdays")}</h3>
+            <div className={styles.weekdays} role="group" aria-label={t("account.profile.workdays")}>
               {form.weekdays.map(({ name, label, checked, toggle }) => (
                 <label key={name}>
                   <input type="checkbox" aria-label={name} checked={checked} onChange={toggle} />
@@ -69,51 +71,51 @@ export function ProfileForm({ form, focusCompany }: ProfileFormProps) {
                 </label>
               ))}
             </div>
-            {form.scheduleError && <p role="alert" className={styles.error}>เลือกวันทำงานอย่างน้อย 1 วัน</p>}
+            {form.scheduleError && <p role="alert" className={styles.error}>{t("account.profile.workdaysError")}</p>}
           </section>
 
           <section className={styles.details} data-initial-focus={focusCompany || undefined}>
-            <h3>สถานประกอบการ (ไม่บังคับ)</h3>
-            <TextField label="ชื่อสถานประกอบการ (ไทย)" maxLength={200} {...field("companyTh")} />
-            <TextField label="ชื่อสถานประกอบการ (อังกฤษ)" maxLength={200} {...field("companyEn")} />
-            <TextField label="ที่อยู่สถานประกอบการ" maxLength={500} {...field("companyAddress")} />
+            <h3>{t("account.profile.company")}</h3>
+            <TextField label={t("account.profile.companyTh")} maxLength={200} {...field("companyTh")} />
+            <TextField label={t("account.profile.companyEn")} maxLength={200} {...field("companyEn")} />
+            <TextField label={t("account.profile.companyAddress")} maxLength={500} {...field("companyAddress")} />
             <details className={styles.address}>
-              <summary>รายละเอียดที่อยู่สำหรับ PT-04 และ PT-06</summary>
+              <summary>{t("account.profile.addressDetails")}</summary>
               <div className={styles.details}>
                 <FieldRow>
-                  <TextField label="เลขที่" maxLength={100} {...field("companyAddressNo")} />
-                  <TextField label="ถนน" maxLength={100} {...field("companyRoad")} />
+                  <TextField label={t("account.profile.addressNo")} maxLength={100} {...field("companyAddressNo")} />
+                  <TextField label={t("account.profile.road")} maxLength={100} {...field("companyRoad")} />
                 </FieldRow>
                 <FieldRow>
-                  <TextField label="ซอย" maxLength={100} {...field("companySoi")} />
-                  <TextField label="ตำบล/แขวง" maxLength={100} {...field("companySubdistrict")} />
+                  <TextField label={t("account.profile.soi")} maxLength={100} {...field("companySoi")} />
+                  <TextField label={t("account.profile.subdistrict")} maxLength={100} {...field("companySubdistrict")} />
                 </FieldRow>
                 <FieldRow>
-                  <TextField label="อำเภอ/เขต" maxLength={100} {...field("companyDistrict")} />
-                  <TextField label="จังหวัด" maxLength={100} {...field("companyProvince")} />
+                  <TextField label={t("account.profile.district")} maxLength={100} {...field("companyDistrict")} />
+                  <TextField label={t("account.profile.province")} maxLength={100} {...field("companyProvince")} />
                 </FieldRow>
               </div>
             </details>
             <FieldRow>
-              <TextField label="รหัสไปรษณีย์" maxLength={10} {...field("companyPostcode")} />
-              <TextField label="เวลาเข้า–ออกงานปกติ" placeholder="08:30-17:30" maxLength={30} {...field("workingHours")} />
+              <TextField label={t("account.profile.postcode")} maxLength={10} {...field("companyPostcode")} />
+              <TextField label={t("account.profile.workingHours")} placeholder="08:30-17:30" maxLength={30} {...field("workingHours")} />
             </FieldRow>
             <FieldRow>
-              <TextField label="แผนกที่ฝึกงาน" maxLength={100} {...field("department")} />
-              <TextField label="ตำแหน่งของนิสิต" maxLength={100} {...field("jobPosition")} />
+              <TextField label={t("account.profile.department")} maxLength={100} {...field("department")} />
+              <TextField label={t("account.profile.jobPosition")} maxLength={100} {...field("jobPosition")} />
             </FieldRow>
             <FieldRow>
-              <TextField label="ชื่อพนักงานที่ปรึกษา" maxLength={150} {...field("supervisorName")} />
-              <TextField label="ตำแหน่งพนักงานที่ปรึกษา" maxLength={100} {...field("supervisorPosition")} />
+              <TextField label={t("account.profile.supervisorName")} maxLength={150} {...field("supervisorName")} />
+              <TextField label={t("account.profile.supervisorPosition")} maxLength={100} {...field("supervisorPosition")} />
             </FieldRow>
           </section>
           <section className={styles.details}>
-            <h3>ข้อมูลการศึกษา (ไม่บังคับ)</h3>
+            <h3>{t("account.profile.education")}</h3>
             <FieldRow>
-              <TextField label="ปีการศึกษา (พ.ศ.)" placeholder="2569" maxLength={4} {...field("academicYear")} />
-              <TextField label="ภาคการศึกษา" maxLength={20} {...field("semester")} />
+              <TextField label={t("account.profile.academicYear")} placeholder={t("account.profile.academicYearPlaceholder")} maxLength={4} {...field("academicYear")} />
+              <TextField label={t("account.profile.semester")} maxLength={20} {...field("semester")} />
             </FieldRow>
-            <TextField label="ชื่ออาจารย์ที่ปรึกษาสหกิจศึกษา" maxLength={150} {...field("advisorName")} />
+            <TextField label={t("account.profile.advisorName")} maxLength={150} {...field("advisorName")} />
           </section>
         </>
       )}
@@ -126,16 +128,16 @@ export function ProfileForm({ form, focusCompany }: ProfileFormProps) {
               checked={form.hasAgreed}
               onChange={(event) => form.setHasAgreed(event.target.checked)}
             />
-            ฉันยอมรับ
+            {t("account.profile.agree")}
           </label>
         )}
         <button type="button" onClick={form.openPolicy}>
-          นโยบายการเก็บข้อมูลและข้อกำหนดการใช้งาน
+          {t("account.policy.title")}
         </button>
       </div>
 
       <div className={form.isFirstTime ? styles.details : styles.actions}>
-        {form.hasFailed && <Notice tone="error">บันทึกข้อมูลไม่สำเร็จ กรุณาลองอีกครั้ง</Notice>}
+        {form.hasFailed && <Notice tone="error">{t("account.profile.failed")}</Notice>}
         <Button icon="check" disabled={!form.canSave} onClick={form.save}>
           {form.submitLabel}
         </Button>

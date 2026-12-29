@@ -46,6 +46,20 @@ it("shows the default workweek in settings without a confirmation step or schedu
   expect(renderToStaticMarkup(createElement(InternshipPrompt, { account: returning }))).toBe("");
 });
 
+it("shows one profile section at a time with a section menu", () => {
+  const returning = {
+    ...account,
+    profile: { ...account.profile, internshipStart: "2027-01-04", internshipEnd: "2027-01-17" },
+  };
+  const html = renderToStaticMarkup(createElement(ProfileDialog, { account: returning, onClose: vi.fn() }));
+  for (const tab of ["ช่วงฝึกงาน", "ข้อมูลส่วนตัว", "สถานประกอบการ", "การศึกษา"]) {
+    expect(html).toContain(`>${tab}<`);
+  }
+  expect(html).toContain('aria-label="หัวข้อโปรไฟล์"');
+  expect(html).toContain('aria-current="true"');
+  expect(html).not.toContain("ที่อยู่สถานประกอบการ");
+});
+
 it("shows the structured company address directly without the duplicate free-text field", () => {
   const returning = {
     ...account,
@@ -57,7 +71,9 @@ it("shows the structured company address directly without the duplicate free-tex
       companyDistrict: "วัฒนา", companyProvince: "กรุงเทพฯ", companyPostcode: "10110",
     },
   };
-  const html = renderToStaticMarkup(createElement(ProfileDialog, { account: returning, onClose: vi.fn() }));
+  const html = renderToStaticMarkup(createElement(ProfileDialog, {
+    account: returning, focusCompany: true, onClose: vi.fn(),
+  }));
   expect(html.match(/ที่อยู่สถานประกอบการ/g)).toHaveLength(1);
   expect(html).not.toContain("legacy free text");
   expect(html).not.toContain("<details");

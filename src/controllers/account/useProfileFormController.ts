@@ -3,6 +3,7 @@ import { createProfileFormHandlers, type SaveStatus } from "@/handlers/account/p
 import type { SignedInAccount } from "@/models/account/Account";
 import type { ProfileDetails } from "@/models/account/Profile";
 import {
+  displayName,
   findProfileProblem,
   hasChanges,
   isProfileComplete,
@@ -13,14 +14,18 @@ import { DEFAULT_WORKING_DAYS } from "@/shared/lib/days";
 import { useLanguage } from "@/shared/i18n/languageContext";
 import { shortWeekdayNames, weekdayNames } from "@/shared/lib/localDate";
 
+export type ProfileSection = "internship" | "personal" | "company" | "education";
+
 /** State and actions of the profile form. */
 export function useProfileFormController(
   { profile, saveProfile }: SignedInAccount,
   onSaved: () => void,
+  initialSection: ProfileSection = "internship",
 ) {
   const { language, t } = useLanguage();
   const [details, setDetails] = useState<ProfileDetails>(profile);
   const [status, setStatus] = useState<SaveStatus>("idle");
+  const [section, setSection] = useState<ProfileSection>(initialSection);
   // Agreeing to the privacy notice is part of setting up, not of later edits.
   const isFirstTime = !isProfileComplete(profile);
   const [hasAgreed, setHasAgreed] = useState(!isFirstTime);
@@ -29,6 +34,7 @@ export function useProfileFormController(
   const selected = details.workingDays ?? DEFAULT_WORKING_DAYS;
   const problem = findProfileProblem(details);
   const isSaving = status === "saving";
+  const hasUnsavedChanges = !isFirstTime && hasChanges(profile, details);
   const { change, save } = createProfileFormHandlers({
     details,
     isSaving,
@@ -51,10 +57,16 @@ export function useProfileFormController(
       toggle: () => change("workingDays", toggleWeekday(selected, index)),
     })),
     scheduleError: problem === "invalid-working-days",
+    hasScheduleError: problem === "end-before-start" || problem === "invalid-working-days",
     maxLengths: MAX_LENGTHS,
     periodError: problem === "end-before-start" ? t("account.profile.periodError") : undefined,
     isFirstTime,
     isSaving,
+    section,
+    setSection,
+    profileName: displayName(profile),
+    profileEmail: profile.email,
+    hasUnsavedChanges,
     hasAgreed,
     setHasAgreed,
     isReadingPolicy,
@@ -64,7 +76,7 @@ export function useProfileFormController(
       setHasAgreed(true);
       setIsReadingPolicy(false);
     },
-    canSave: !problem && hasAgreed && !isSaving && (isFirstTime || hasChanges(profile, details)),
+    canSave: !problem && hasAgreed && !isSaving && (isFirstTime || hasUnsavedChanges),
     save,
     hasFailed: status === "failed",
     submitLabel: isSaving

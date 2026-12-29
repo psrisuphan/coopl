@@ -33,6 +33,18 @@ it("shows setup and weekday names in English", () => {
   expect(html).toContain("Privacy notice and terms of use");
 });
 
+it("shows the profile section menu in English", () => {
+  const html = renderToStaticMarkup(inLanguage("en", createElement(ProfileDialog, {
+    account, onClose: vi.fn(),
+  })));
+  for (const tab of ["Internship", "Personal", "Company", "Education"]) {
+    expect(html).toContain(`>${tab}<`);
+  }
+  expect(html).toContain('aria-label="Profile sections"');
+  expect(html).toContain("Internship period *");
+  expect(html).not.toContain("Company address");
+});
+
 it("shows structured company address fields in English without the duplicate free-text field", () => {
   const returning = {
     ...account,
@@ -42,7 +54,9 @@ it("shows structured company address fields in English without the duplicate fre
       companyAddress: "legacy free text",
     },
   };
-  const html = renderToStaticMarkup(inLanguage("en", createElement(ProfileDialog, { account: returning, onClose: vi.fn() })));
+  const html = renderToStaticMarkup(inLanguage("en", createElement(ProfileDialog, {
+    account: returning, focusCompany: true, onClose: vi.fn(),
+  })));
   expect(html.match(/Company address/g)).toHaveLength(1);
   expect(html).toContain("House number");
   expect(html).toContain("Road");

@@ -9,10 +9,12 @@ interface DialogProps {
   onClose: () => void;
   children: ReactNode;
   busy?: boolean;
+  /** Uses the wider, fixed-height layout for sectioned editors. */
+  wide?: boolean;
 }
 
 /** A window over the page. Escape and the close button dismiss it. */
-export function Dialog({ title, onClose, children, busy = false }: DialogProps) {
+export function Dialog({ title, onClose, children, busy = false, wide = false }: DialogProps) {
   const dialogRef = useDialog();
   const titleId = useId();
   const { t } = useLanguage();
@@ -20,7 +22,7 @@ export function Dialog({ title, onClose, children, busy = false }: DialogProps) 
   return (
     <dialog
       ref={dialogRef}
-      className={styles.dialog}
+      className={`${styles.dialog} ${wide ? styles.wide : ""}`}
       aria-labelledby={titleId}
       onClose={onClose}
       onCancel={(event) => { if (busy) event.preventDefault(); }}

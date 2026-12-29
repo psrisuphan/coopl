@@ -7,8 +7,16 @@
   margin-top: 1.4rem;
 }
 
+/* Desktop has the same switches in the sidebar; show the hero copy only when it moves into the drawer. */
 .action > .toggles {
-  flex: 1 1 auto;
-  width: auto;
-  min-width: 0;
+  display: none;
+}
+
+@media (max-width: 56rem), (max-height: 32rem) and (pointer: coarse) {
+  .action > .toggles {
+    display: flex;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
 }

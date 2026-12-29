@@ -1,0 +1,18 @@
+.skeleton {
+  display: block;
+  border-radius: var(--radius-control);
+  background: linear-gradient(90deg, var(--color-line) 30%, var(--color-surface) 50%, var(--color-line) 70%)
+    0 0 / 250% 100%;
+  opacity: 0.6;
+  animation: shimmer 1.3s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 125% 0;
+  }
+
+  to {
+    background-position: -25% 0;
+  }
+}

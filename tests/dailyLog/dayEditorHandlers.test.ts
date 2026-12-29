@@ -6,7 +6,7 @@ import type { Entry } from "@/models/dailyLog/Entry";
 const entry: Entry = { day: "2026-12-25", status: "working", note: "เขียนรายงาน" };
 
 function setUp(save: DailyLog["save"]) {
-  const log: DailyLog = { entries: new Map(), save, copyNote: vi.fn(), remove: vi.fn(async () => {}) };
+  const log: DailyLog = { entries: new Map(), save, copyNote: vi.fn(), importEntries: vi.fn(), remove: vi.fn(async () => {}) };
   const setPhase = vi.fn();
   const onDone = vi.fn();
   return { log, setPhase, onDone, handlers: createDayEditorHandlers({ log, entry, setPhase, onDone }) };

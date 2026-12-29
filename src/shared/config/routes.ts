@@ -12,5 +12,4 @@ export const ROUTES = {
   logDay: (day: string) => `${DAILY_LOG}?day=${encodeURIComponent(day)}`,
   logExport: "/daily-log/export",
   logForm: "/daily-log/export/pt02",
-  logReport: "/daily-log/export/report",
 };

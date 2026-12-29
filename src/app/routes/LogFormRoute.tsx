@@ -26,7 +26,7 @@ export function LogFormRoute({ log, profile }: { log: DailyLog; profile: Profile
   return (
     <PageBody>
       <PageTitle>{t("log.form.title")}</PageTitle>
-      <Tabs label={t("log.export.tabsLabel")} tabs={exportTabs(t)} />
+      <Tabs label={t("log.export.tabsLabel")} tabs={exportTabs()} />
       <LogForm
         key={account.userId}
         userId={account.userId}

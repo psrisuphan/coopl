@@ -24,6 +24,13 @@ function toEntry({ day, status, note, start_time, end_time, issues }: Row): Entr
 /** The most rows the server returns at once. */
 const PAGE_SIZE = 1000;
 
+function toRow(ownerId: string, { day, status, note, startTime, endTime, issues }: Entry) {
+  return {
+    user_id: ownerId, entry_date: day, status, note,
+    start_time: startTime ?? null, end_time: endTime ?? null, issues: issues ?? null,
+  };
+}
+
 export const supabaseEntryRepository: EntryRepository = {
   async list(ownerId) {
     const entries: Entry[] = [];
@@ -41,17 +48,33 @@ export const supabaseEntryRepository: EntryRepository = {
     }
   },
 
-  async save(ownerId, { day, status, note, startTime, endTime, issues }) {
+  async save(ownerId, entry) {
     const { error } = await requireSupabase()
       .from(TABLE)
-      .upsert(
-        {
-          user_id: ownerId, entry_date: day, status, note,
-          start_time: startTime ?? null, end_time: endTime ?? null, issues: issues ?? null,
-        },
-        { onConflict: "user_id,entry_date" },
-      );
+      .upsert(toRow(ownerId, entry), { onConflict: "user_id,entry_date" });
     if (error) throw error;
+  },
+
+  async saveMany(ownerId, entries) {
+    if (!entries.length) return;
+    const { error } = await requireSupabase()
+      .from(TABLE)
+      .upsert(entries.map((entry) => toRow(ownerId, entry)), { onConflict: "user_id,entry_date" });
+    if (error) throw error;
+  },
+
+  async insertEntries(ownerId, entries) {
+    if (!entries.length) return [];
+    const { data, error } = await requireSupabase()
+      .from(TABLE)
+      .upsert(entries.map((entry) => toRow(ownerId, entry)), {
+        onConflict: "user_id,entry_date",
+        ignoreDuplicates: true,
+      })
+      .select(COLUMNS)
+      .overrideTypes<Row[], { merge: false }>();
+    if (error) throw error;
+    return data.map(toEntry);
   },
 
   async insertMissing(ownerId, days, note) {

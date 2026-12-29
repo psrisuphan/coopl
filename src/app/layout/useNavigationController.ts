@@ -17,7 +17,11 @@ export function useNavigationController() {
   return {
     ...area,
     title: t(area.title),
-    links: area.links.map((link) => ({ ...link, label: t(link.label) })),
+    links: area.links.map((link) => ({
+      ...link,
+      label: t(link.label),
+      hint: link.hint ? t(link.hint) : undefined,
+    })),
     drawer,
     openMenu: () => drawer.current?.showModal(),
     closeMenu: () => drawer.current?.close(),

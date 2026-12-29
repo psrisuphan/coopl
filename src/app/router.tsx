@@ -3,7 +3,6 @@ import { LoginPage } from "@/features/account/login/LoginPage";
 import { SetupPage } from "@/features/account/setup/SetupPage";
 import { CalendarPage } from "@/features/dailyLog/calendar/CalendarPage";
 import { ExportPage } from "@/features/dailyLog/export/ExportPage";
-import { ReportPage } from "@/features/dailyLog/report/ReportPage";
 import { DownloadsPage } from "@/features/documents/downloads/DownloadsPage";
 import { DocumentHubRoute } from "./routes/DocumentHubRoute";
 import { ROUTES } from "@/shared/config/routes";
@@ -30,7 +29,6 @@ export function createRouter() {
         { path: ROUTES.logExport, element: <DailyLogRoute page={ExportPage} /> },
         { path: ROUTES.document("pt02"), element: <Navigate to={ROUTES.logForm} replace /> },
         { path: ROUTES.logForm, element: <DailyLogRoute page={LogFormRoute} /> },
-        { path: ROUTES.logReport, element: <DailyLogRoute page={ReportPage} /> },
         { path: "*", element: <NotFoundPage /> },
       ],
     },

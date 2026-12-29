@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Entry } from "@/models/dailyLog/Entry";
+import { entriesToCsv } from "@/rules/dailyLog/entryCsv";
 import { toEntryMap } from "@/rules/dailyLog/entries";
-import { toCsv } from "@/rules/dailyLog/exportTable";
 import { measureProgress } from "@/rules/dailyLog/internship";
 import { summarizeRecording } from "@/rules/dailyLog/workdays";
 import { daysBetween } from "@/shared/lib/days";
@@ -20,7 +20,7 @@ describe("the daily log matches the original app", () => {
   });
 
   it("CSV", () => {
-    expect(toCsv([...entries.values()])).toBe(golden.csv);
+    expect(entriesToCsv([...entries.values()])).toBe(golden.csv);
   });
 });
 

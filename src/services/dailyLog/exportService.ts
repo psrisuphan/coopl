@@ -1,13 +1,8 @@
 import type { Entry, EntryStatus } from "@/models/dailyLog/Entry";
 import type { WorkbookColors } from "@/models/dailyLog/WorkbookColors";
 import type { Language } from "@/shared/i18n/Language";
-import { toCsv } from "@/rules/dailyLog/exportTable";
 import { readColorToken } from "@/shared/lib/colorToken";
 import { buildWorkbook } from "./workbook";
-
-export function createCsv(entries: Entry[], language: Language = "th"): Blob {
-  return new Blob([toCsv(entries, language)], { type: "text/csv;charset=utf-8" });
-}
 
 function statusColors(status: EntryStatus) {
   return { soft: readColorToken(`${status}-soft`), text: readColorToken(`${status}-text`) };

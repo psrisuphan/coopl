@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Link, NavLink } from "react-router";
 import mark from "@/shared/assets/art/coopl.svg";
 import markOnDark from "@/shared/assets/art/coopl-light.svg";
@@ -41,11 +42,14 @@ export function Sidebar({ mobile }: { mobile: boolean }) {
         </Link>
       )}
       <nav aria-label={title} className={styles.links}>
-        {links.map(({ label, icon, to, end }) => (
-          <NavLink key={to} to={to} end={end}>
-            <Icon name={icon} />
-            {label}
-          </NavLink>
+        {links.map(({ label, icon, to, end, hint }) => (
+          <Fragment key={to}>
+            <NavLink to={to} end={end} className={hint ? styles.hintLink : undefined}>
+              <Icon name={icon} />
+              {label}
+            </NavLink>
+            {hint && <p className={styles.hint}>{hint}</p>}
+          </Fragment>
         ))}
       </nav>
       <div className={styles.preferences}>

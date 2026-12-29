@@ -8,6 +8,8 @@ interface NavigationLink {
   to: string;
   /** Only this exact address counts as the current page. */
   end?: boolean;
+  /** A small manga-style callout under the link. */
+  hint?: MessageKey;
 }
 
 /** What the sidebar shows inside one part of the site. */
@@ -29,7 +31,7 @@ const DAILY_LOG_AREA: NavigationArea = {
   title: "nav.dailyLog",
   links: [
     { label: "nav.log", icon: "calendar_month", to: ROUTES.dailyLog, end: true },
-    { label: "nav.export", icon: "download", to: ROUTES.logExport },
+    { label: "nav.export", icon: "download", to: ROUTES.logExport, hint: "nav.exportHint" },
   ],
 };
 

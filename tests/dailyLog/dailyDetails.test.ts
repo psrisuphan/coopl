@@ -8,7 +8,7 @@ const shift = { ...day, startTime: "22:00", endTime: "06:00", issues: " ปั�
 
 it("preserves overnight shifts and trims only the outside of notes and issues", async () => {
   const save = vi.fn();
-  const service = createEntryService({ list: vi.fn(), insertMissing: vi.fn(), save, remove: vi.fn() });
+  const service = createEntryService({ list: vi.fn(), insertMissing: vi.fn(), insertEntries: vi.fn(), saveMany: vi.fn(), save, remove: vi.fn() });
   const stored = await service.saveEntry("owner", { ...shift, note: " งาน " });
   expect(stored).toEqual({ ...shift, issues: "ปัญหา\nแก้ไข" });
   expect(save).toHaveBeenCalledWith("owner", stored);
@@ -16,7 +16,7 @@ it("preserves overnight shifts and trims only the outside of notes and issues", 
 });
 
 it("clears overrides and keeps partially recorded times distinct from a default shift", async () => {
-  const service = createEntryService({ list: vi.fn(), insertMissing: vi.fn(), save: vi.fn(), remove: vi.fn() });
+  const service = createEntryService({ list: vi.fn(), insertMissing: vi.fn(), insertEntries: vi.fn(), saveMany: vi.fn(), save: vi.fn(), remove: vi.fn() });
   const cleared = await service.saveEntry("owner", { ...day, startTime: "", endTime: "", issues: " " });
   expect(dailyHours(cleared)).toBeUndefined();
   expect(cleared.issues).toBeUndefined();
@@ -25,7 +25,7 @@ it("clears overrides and keeps partially recorded times distinct from a default 
 });
 
 it.each(["leave", "public_holiday"] as const)("clears stale hours on %s", async (status) => {
-  const service = createEntryService({ list: vi.fn(), insertMissing: vi.fn(), save: vi.fn(), remove: vi.fn() });
+  const service = createEntryService({ list: vi.fn(), insertMissing: vi.fn(), insertEntries: vi.fn(), saveMany: vi.fn(), save: vi.fn(), remove: vi.fn() });
   const entry = await service.saveEntry("owner", { ...shift, status });
   expect(entry.startTime).toBeUndefined();
   expect(entry.endTime).toBeUndefined();

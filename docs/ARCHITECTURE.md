@@ -92,6 +92,7 @@ Declare a rule, constant or style once and reuse it.
 | Forms that can be filled in | `FORM_IDS` in `models/documents/FormId.ts` |
 | Form fields and coordinates | `data/documents/forms/<id>/form.json` |
 | Workdays, holidays and recorded days | `rules/dailyLog/workdays.ts` |
+| Shared daily-log CSV export and import | `rules/dailyLog/entryCsv.ts` |
 | Internship progress | `rules/dailyLog/internship.ts` |
 | Profile validation | `rules/account/profileRules.ts` |
 | Who may read or change data | `migrations/`, never the front end |

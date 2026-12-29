@@ -1,6 +1,7 @@
 import type { Entry } from "@/models/dailyLog/Entry";
+import { entriesToCsv } from "@/rules/dailyLog/entryCsv";
 import { exportFileName } from "@/rules/dailyLog/exportTable";
-import { createCsv, createExcel } from "@/services/dailyLog/exportService";
+import { createExcel } from "@/services/dailyLog/exportService";
 import type { Language } from "@/shared/i18n/Language";
 import type { Day } from "@/shared/lib/days";
 import { downloadFile } from "@/shared/lib/downloadFile";
@@ -26,7 +27,7 @@ export function createExportHandlers({ entries, start, end, setHasFailed, langua
   }
 
   return {
-    downloadCsv: () => download(() => createCsv(entries, language), "csv"),
+    downloadCsv: () => download(() => new Blob([entriesToCsv(entries)], { type: "text/csv;charset=utf-8" }), "csv"),
     downloadExcel: () => download(() => createExcel(entries, language), "xlsx"),
   };
 }

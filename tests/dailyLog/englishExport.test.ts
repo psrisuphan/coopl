@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import type { Entry } from "@/models/dailyLog/Entry";
-import { exportHeaders, toCsv, toExportRow } from "@/rules/dailyLog/exportTable";
+import { entriesToCsv, parseEntryCsv } from "@/rules/dailyLog/entryCsv";
+import { exportHeaders, toExportRow } from "@/rules/dailyLog/exportTable";
 import { buildWorkbook } from "@/services/dailyLog/workbook";
 
 const pair = { soft: "#ffffff", text: "#000000" };
@@ -17,9 +18,12 @@ it("exports CSV and Excel rows in the selected language", () => {
   expect(toExportRow(entry, "en")).toEqual(["2026-11-02", "2 November 2026", "Monday", "Working", "Setup"]);
   expect(toExportRow(entry, "th")).toEqual(["2026-11-02", "2 พฤศจิกายน 2569", "วันจันทร์", "ทำงาน", "Setup"]);
 
-  const csv = toCsv([entry], "en");
-  expect(csv).toContain("Date (ISO),Date,Day,Status,Note");
-  expect(csv).toContain("2026-11-02,2 November 2026,Monday,Working,Setup");
+  const csv = entriesToCsv([entry]);
+  expect(csv).toBe("\uFEFFdate,status,note,startTime,endTime,issues\r\n2026-11-02,working,Setup,,,\r\n");
+  expect(parseEntryCsv(csv)).toEqual({
+    ok: true,
+    data: { entries: [entry], rejected: [], rowCount: 1 },
+  });
 
   const workbook = buildWorkbook([entry], colors, "en");
   const values = (row: typeof workbook.rows[number] | undefined) =>

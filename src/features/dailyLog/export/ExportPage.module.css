@@ -42,3 +42,119 @@
   gap: 0.8rem;
   margin-top: 1rem;
 }
+
+.importTable table {
+  min-width: 56rem;
+  table-layout: fixed;
+}
+
+.importTable th:nth-child(1) {
+  width: 9.5rem;
+}
+
+.importTable th:nth-child(2) {
+  width: 7.5rem;
+}
+
+.importTable th:nth-child(3) {
+  width: 8rem;
+}
+
+.importTable th:nth-child(4) {
+  width: 30%;
+}
+
+.importTable th:nth-child(5) {
+  width: 6rem;
+}
+
+.importTable td {
+  overflow-wrap: anywhere;
+}
+
+.importTable td:nth-child(4),
+.importTable td:last-child {
+  width: auto;
+  white-space: pre-wrap;
+}
+
+.import {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.hint {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.importFile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.fileName {
+  color: var(--color-text-soft);
+  font-size: var(--text-small);
+  overflow-wrap: anywhere;
+}
+
+.importCounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.5rem;
+}
+
+.importCounts li {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-pill);
+  background: var(--glass-button);
+  color: var(--color-text-soft);
+  font-size: var(--text-tiny);
+  font-weight: 600;
+}
+
+.importOption {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  font-size: var(--text-small);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.importOption input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.08rem;
+  accent-color: var(--color-accent);
+}
+
+.rejected {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--color-public_holiday-text);
+  font-size: var(--text-small);
+}
+
+.rejected > p:first-child {
+  font-weight: 600;
+}
+
+.rejected ul {
+  display: grid;
+  gap: 0.15rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.importActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+}

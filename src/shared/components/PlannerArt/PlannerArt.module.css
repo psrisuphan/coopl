@@ -19,6 +19,45 @@
   animation: glint 520ms ease-out;
 }
 
+.cat {
+  cursor: pointer;
+}
+
+.burst {
+  pointer-events: none;
+}
+
+.popNumber {
+  opacity: 0.78;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: numberFloat 2000ms var(--ease-out) var(--pop-delay, 0ms) both;
+}
+
+.popOutline,
+.popFill {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.popOutline {
+  stroke: #202638;
+  stroke-width: 15;
+}
+
+.popFill {
+  stroke-width: 7.5;
+}
+
+@keyframes numberFloat {
+  0% { opacity: 0; transform: translateY(16px) scale(0.35) rotate(-10deg); }
+  16% { opacity: 0.78; transform: translateY(-2px) scale(1.12) rotate(2deg); }
+  28% { transform: translateY(0) scale(1) rotate(0deg); }
+  66% { opacity: 0.78; }
+  100% { opacity: 0; transform: translateY(-26px) scale(1.02) rotate(5deg); }
+}
+
 @keyframes settle {
   from { transform: translateY(0.8rem); opacity: 0; }
 }

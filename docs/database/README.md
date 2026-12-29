@@ -6,6 +6,7 @@ PostgreSQL, hosted by Supabase. The browser connects through the Data API, so pe
 |---|---|
 | [`app_user`](app_user.md) | One row per user, with their profile |
 | [`day_entry`](day_entry.md) | One row per recorded day |
+| [`document_draft`](document_draft.md) | Optional synced draft per account and document |
 | [`document_submission`](document_submission.md) | Status and optional deadline per account and document |
 
 ## Relationships
@@ -13,6 +14,7 @@ PostgreSQL, hosted by Supabase. The browser connects through the Data API, so pe
 ```mermaid
 erDiagram
   AUTH_USERS |o--o| APP_USER : "auth_user_id"
+  AUTH_USERS ||--o{ DOCUMENT_DRAFT : "auth_user_id"
   AUTH_USERS ||--o{ DOCUMENT_SUBMISSION : "auth_user_id"
   APP_USER ||--o{ DAY_ENTRY : "user_id"
 ```
@@ -50,8 +52,9 @@ Supabase may suggest granting access to `anon` when a request is refused. Do not
 | `007_working_days.sql` | Adds an optional recurring work schedule with owner-only access |
 | `008_company_address_and_daily_details.sql` | Adds six PT-04 address fields and optional daily times and issues for PT-02 |
 | `009_document_submissions.sql` | Adds owner-only submission tracking across devices |
+| `010_document_drafts.sql` | Adds owner-only synced document drafts with revisions |
 
-Never edit a migration that production has already run; add a new file. Apply through 009 before deploying the account tracker.
+Never edit a migration that production has already run; add a new file. Apply through 010 before deploying cloud draft sync.
 
 ## Tests
 

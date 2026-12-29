@@ -281,3 +281,37 @@ it(
     expect((await visitor.visibleNotes()).sort()).toEqual(["copy", "secret"]);
   }),
 );
+
+describe("account drafts", () => {
+  it("isolates drafts and rejects stale saves after deletion", asVisitor(async (visitor) => {
+    const owner = await visitor.signUp("draft-owner");
+    const insert = "insert into document_draft (auth_user_id, document_id, draft) values ($1,'pt02',$2)";
+    const draft = { ink: "blue", values: { hours: "09:00" } };
+    await visitor.query(insert, [owner.authId, draft]);
+    await visitor.signUp("draft-reader");
+    expect(await visitor.query("select * from document_draft")).toEqual([]);
+    expect(await visitor.change("update document_draft set draft = null")).toBe(0);
+    expect(await visitor.isRefused(insert, [owner.authId, draft])).toBe(true);
+    await visitor.becomeAnonymous();
+    expect(await visitor.isRefused("select * from document_draft")).toBe(true);
+    await visitor.become(owner);
+    const write = "update document_draft set draft = $1, revision = 2 where revision = 1";
+    expect(await visitor.change(write, [null])).toBe(1);
+    expect(await visitor.change(write, [draft])).toBe(0);
+    expect(await visitor.query("select draft, revision from document_draft"))
+      .toEqual([{ draft: null, revision: 2 }]);
+  }));
+
+  it("rejects malformed drafts, attachments and oversized content", asVisitor(async (visitor) => {
+    const { authId } = await visitor.signUp("bad-draft");
+    for (const draft of [{}, { ink: "red", values: {} }, { ink: "blue", values: { x: [] } },
+      { ink: "black", values: {}, photo: "file" }, { ink: "blue", values: { x: "x".repeat(524288) } }]) {
+      await visitor.query("savepoint malformed");
+      await expect(visitor.query(
+        "insert into document_draft (auth_user_id, document_id, draft) values ($1,'pt01',$2)",
+        [authId, draft],
+      )).rejects.toMatchObject({ code: "23514" });
+      await visitor.query("rollback to savepoint malformed");
+    }
+  }));
+});

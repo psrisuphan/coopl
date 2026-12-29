@@ -61,18 +61,28 @@ it("fills each person block from the document mapping", () => {
     hr_email: mentor.email,
   });
 
-  const pt07 = bundledFormRepository.getForm("pt07");
-  expect(applyContact(pt07.sections[0]!.contact!.fields, mentor, {})).toMatchObject({
-    evaluator_name: mentor.name,
-    evaluator_position: mentor.position,
-    signer_position: mentor.position,
-    evaluator_department: mentor.department,
-  });
+  for (const id of ["pt07", "pt08"] as const) {
+    const form = bundledFormRepository.getForm(id);
+    expect(applyContact(form.sections.at(-1)!.contact!.fields, mentor, {})).toMatchObject({
+      evaluator_name: mentor.name,
+      evaluator_position: mentor.position,
+      signer_position: mentor.position,
+      evaluator_department: mentor.department,
+    });
+  }
 
   const pt09 = bundledFormRepository.getForm("pt09");
   expect(applyContact(pt09.sections[2]!.contact!.fields, mentor, {})).toEqual({
     advisor_name: mentor.name,
   });
+});
+
+it("puts the contact picker on the final section whenever a form has contacts", () => {
+  for (const id of FORM_IDS) {
+    const form = bundledFormRepository.getForm(id);
+    if (!form.sections.some((section) => section.contact)) continue;
+    expect(form.sections.at(-1)?.contact, id).toBeDefined();
+  }
 });
 
 it("clears every field that a contact picker can fill", () => {

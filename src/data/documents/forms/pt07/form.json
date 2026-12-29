@@ -117,17 +117,7 @@
           "labelEn": "Department"
         }
       ],
-      "titleEn": "General information",
-      "contact": {
-        "fields": {
-          "name": "evaluator_name",
-          "position": [
-            "evaluator_position",
-            "signer_position"
-          ],
-          "department": "evaluator_department"
-        }
-      }
+      "titleEn": "General information"
     },
     {
       "title": "ผลสำเร็จของงาน (Work Achievement)",
@@ -788,7 +778,17 @@
           "labelEn": "Date"
         }
       ],
-      "titleEn": "End of document"
+      "titleEn": "End of document",
+      "contact": {
+        "fields": {
+          "name": "evaluator_name",
+          "position": [
+            "evaluator_position",
+            "signer_position"
+          ],
+          "department": "evaluator_department"
+        }
+      }
     }
   ],
   "scoreTotals": {

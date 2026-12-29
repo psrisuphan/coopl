@@ -109,17 +109,7 @@
           "labelEn": "Department"
         }
       ],
-      "titleEn": "General information",
-      "contact": {
-        "fields": {
-          "name": "evaluator_name",
-          "position": [
-            "evaluator_position",
-            "signer_position"
-          ],
-          "department": "evaluator_department"
-        }
-      }
+      "titleEn": "General information"
     },
     {
       "title": "หัวข้อรายงาน (Report title)",
@@ -449,7 +439,17 @@
           "labelEn": "Date"
         }
       ],
-      "titleEn": "End of document"
+      "titleEn": "End of document",
+      "contact": {
+        "fields": {
+          "name": "evaluator_name",
+          "position": [
+            "evaluator_position",
+            "signer_position"
+          ],
+          "department": "evaluator_department"
+        }
+      }
     }
   ],
   "scoreTotals": {

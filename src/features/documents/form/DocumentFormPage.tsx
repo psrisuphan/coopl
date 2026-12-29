@@ -32,12 +32,14 @@ export function DocumentFormPage({ formId, student, ownerId }: DocumentFormPageP
       <PageTitle>{editor.title}</PageTitle>
       <header className={styles.header}>
         <BackLink to={ROUTES.documents}>{t("docs.form.back")}</BackLink>
-        <Button variant="quiet" icon="ink_eraser" onClick={() => editor.clear()}>
-          {t("docs.form.clear")}
-        </Button>
+        {editor.draft.canDelete && (
+          <Button variant="quiet" icon="ink_eraser" onClick={() => void editor.clear()}>
+            {t("docs.form.clear")}
+          </Button>
+        )}
         <h1>{editor.title}</h1>
       </header>
-      <DraftBar {...editor.draft} onDelete={() => editor.clear(false)} />
+      <DraftBar {...editor.draft} onDelete={() => void editor.clear(false)} />
       <div className={styles.columns}>
         <form className={styles.form} onSubmit={(event) => event.preventDefault()}>
           {editor.sections.map(({ title, rows, controls, contact }) => {

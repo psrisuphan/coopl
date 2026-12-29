@@ -76,8 +76,8 @@ export function useLogFormController({ records, defaults, period, ownerId, userI
   return {
     draft: draft.controls,
     contactPicker,
-    reset() {
-      if (!draft.clear()) return;
+    async reset() {
+      if (!await draft.clear()) return;
       setSelected("");
       setPage(0);
     },

@@ -4,6 +4,7 @@ import type { Draft } from "@/models/documents/Draft";
 import type { PdfFormId } from "@/models/documents/FormId";
 import type { FormValues } from "@/models/documents/FormValues";
 import type { InkName } from "@/models/documents/InkName";
+import { useConfirm } from "@/shared/components/ConfirmDialog/confirmContext";
 import { useStorageChange } from "@/shared/hooks/useStorageChange";
 import { useCloudDraft } from "./useCloudDraft";
 import { DEFAULT_INK } from "@/rules/documents/inks";
@@ -14,6 +15,7 @@ type DraftState = "empty" | "restored" | "edited" | "moved" | "cloud" | "pending
 /** The route remounts the editor for every change of form or owner. */
 export function useDraftController(id: PdfFormId, ownerId?: string, userId = ownerId) {
   const { t } = useLanguage();
+  const confirm = useConfirm();
   const { sync, remote } = useCloudDraft(id, userId);
   const [state, setState] = useState(() => {
     const draft = documentFormService.loadDraft(id, ownerId);
@@ -40,6 +42,7 @@ export function useDraftController(id: PdfFormId, ownerId?: string, userId = own
   const active = status === "cloud" || status === "pending";
   const conflict = remote?.phase === "conflict";
   const busy = remote?.phase === "saving";
+  const canDelete = status !== "empty" || Boolean(error);
 
   function openAccountDraft() {
     if (!remote) return;
@@ -102,12 +105,17 @@ export function useDraftController(id: PdfFormId, ownerId?: string, userId = own
     }));
   }
 
-  function clear(next: FormValues = {}) {
+  async function clear(next: FormValues = {}) {
     if (conflict) {
       setError(t("docs.form.draft.errChooseFirst"));
       return false;
     }
-    if (active && !window.confirm(t("docs.form.draft.confirmClear"))) return false;
+    if (!canDelete) return false;
+    const confirmed = await confirm({
+      message: t(active ? "docs.form.draft.confirmClear" : "docs.form.draft.confirmDelete"),
+      confirmLabel: t("docs.form.draft.delete"),
+    });
+    if (!confirmed) return false;
     const removed = discardLocal();
     if (removed && active) sync?.enqueue(null, true);
     setError(removed ? "" : t("docs.form.draft.errClear"));
@@ -148,7 +156,7 @@ export function useDraftController(id: PdfFormId, ownerId?: string, userId = own
         } : undefined,
         deleted: !remote.draft,
       },
-      persistent, restored: status === "restored", error, canDelete: status !== "empty" || Boolean(error),
+      persistent, restored: status === "restored", error, canDelete,
       toggle() {
         if (!persistent && documentFormService.readDeviceDraft(id, ownerId)
           && !window.confirm(t("docs.form.draft.confirmReplaceTab"))) return;

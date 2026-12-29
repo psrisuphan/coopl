@@ -88,8 +88,8 @@ export function useDocumentFormController(id: FormId, student?: Student, ownerId
     addPicture: pictureHandlers.addPicture,
     removePicture: pictureHandlers.removePicture,
     draft: draft.controls,
-    clear(blank = true) {
-      if (!draft.clear(blank ? clearedValues(form) : {})) return;
+    async clear(blank = true) {
+      if (!await draft.clear(blank ? clearedValues(form) : {})) return;
       setTypedFileName(null);
       workPlan.reset();
       pictureHandlers.clearPictures();

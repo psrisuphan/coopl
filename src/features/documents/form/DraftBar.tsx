@@ -42,9 +42,9 @@ export function DraftBar({ persistent, restored, error, canDelete, toggle, onDel
         </div>
       )}
       {canDelete && !conflict && (
-        <Button variant="quiet" icon="delete" onClick={() => {
-          if (cloud?.active || window.confirm(t("docs.form.draft.confirmDelete"))) onDelete();
-        }}>{cloud?.choose ? t("docs.form.draft.deleteLocal") : t("docs.form.draft.delete")}</Button>
+        <Button variant="quiet" icon="delete" onClick={onDelete}>
+          {cloud?.choose ? t("docs.form.draft.deleteLocal") : t("docs.form.draft.delete")}
+        </Button>
       )}
     </div>
   );

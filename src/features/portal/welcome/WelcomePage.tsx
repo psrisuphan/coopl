@@ -36,7 +36,7 @@ export function WelcomePage({ canSignIn, deadlines }: WelcomePageProps) {
       </PageHero>
       <PageBody>
         {deadlines}
-        <SystemCards />
+        <SystemCards signedIn={false} />
       </PageBody>
     </>
   );

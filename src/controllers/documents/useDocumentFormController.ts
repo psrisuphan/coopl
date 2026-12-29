@@ -1,3 +1,4 @@
+import { formReminders } from "@/rules/documents/completeness";
 import { useMemo, useState } from "react";
 import { documentCatalogService, documentFormService } from "@/containers/documents";
 import { createDownloadHandler } from "@/handlers/documents/downloadHandler";
@@ -67,6 +68,7 @@ export function useDocumentFormController(id: FormId, student?: Student, ownerId
     setInk,
 
     previewPages: toPreviewPages(form, documentFormService.getPageImages(id), layout, ink),
+    reminders: formReminders(id, form, values),
     progress: countFilled(editorForm, values, pictures),
     /** Empty when everything fits. */
     missingFields: describeProblems(editorForm, problems),

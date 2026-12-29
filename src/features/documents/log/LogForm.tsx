@@ -1,3 +1,4 @@
+import { DownloadReview } from "../form/DownloadReview";
 import { DraftBar } from "../form/DraftBar";
 import { useLogFormController, type LogFormProps } from "@/controllers/documents/useLogFormController";
 import firstSheet from "@/data/documents/forms/pt02/page-1.png";
@@ -75,6 +76,7 @@ export function LogForm(props: LogFormProps) {
             </div>
             <PagePreview page={{ ...form.preview, image: page === 0 ? firstSheet : nextSheet }} />
             <InkPicker label="สีตัวอักษร" value={form.ink} onChange={form.setInk} />
+            <DownloadReview reminders={form.reminders} />
             {errors.length > 0 && <Notice tone="warning">{errors[0]}</Notice>}
             {status === "failed" && <Notice tone="error">สร้าง PDF ไม่สำเร็จ กรุณาลองอีกครั้ง</Notice>}
             <Button icon="download" disabled={status === "working" || errors.length > 0} onClick={form.download}>

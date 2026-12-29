@@ -1,0 +1,23 @@
+.review {
+  color: var(--color-leave-text);
+  background: var(--color-leave-soft);
+  border-radius: var(--radius-control);
+  font-size: var(--text-small);
+}
+
+.review summary {
+  padding: 0.65rem 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.review ul {
+  margin: 0;
+  max-height: 9rem;
+  overflow: auto;
+  padding: 0 1rem 0 2rem;
+}
+
+.review p {
+  padding: 0.5rem 0.85rem;
+}

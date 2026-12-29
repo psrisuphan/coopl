@@ -1,3 +1,4 @@
+import { logReminders } from "@/rules/documents/completeness";
 import { useMemo, useState } from "react";
 import { createDownloadHandler } from "@/handlers/documents/downloadHandler";
 import type { DownloadStatus } from "@/models/documents/DownloadStatus";
@@ -58,6 +59,7 @@ export function useLogFormController({ records, defaults, period, ownerId }: Log
         .filter((text) => text.page === visiblePage)
         .map((text) => ({ ...text, color: INKS[ink].color })),
     },
+    reminders: logReminders(details, rows, records),
     errors: result.errors,
     dayOptions: rows.map(({ day }) => ({ value: day, label: formatThaiDateWithWeekday(day) })),
     changeStart(value: string) { edit("start", value); setSelected(""); setPage(0); },

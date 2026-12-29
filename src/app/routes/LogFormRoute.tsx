@@ -14,6 +14,7 @@ export function LogFormRoute({ log, profile }: { log: DailyLog; profile: Profile
     day: entry.day,
     working: entry.status === "working",
     description: describeEntry(entry),
+    statusOnly: !entry.note.trim(),
     hours: dailyHours(entry),
     issues: entry.issues,
   }));

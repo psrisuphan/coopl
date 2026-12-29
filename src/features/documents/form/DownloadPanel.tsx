@@ -1,3 +1,4 @@
+import { DownloadReview } from "../form/DownloadReview";
 import type { DocumentEditor } from "@/controllers/documents/useDocumentFormController";
 import { Button } from "@/shared/components/Button/Button";
 import { TextField } from "@/shared/components/Field/TextField";
@@ -13,6 +14,7 @@ export function DownloadPanel({ editor }: { editor: DocumentEditor }) {
       <p className={styles.progress}>
         กรอกแล้ว {progress.filled}/{progress.total} ช่อง
       </p>
+      <DownloadReview reminders={editor.reminders} />
       {missingFields && <Notice tone="warning">ข้อมูลในช่องเหล่านี้จะไม่แสดงใน PDF: {missingFields}</Notice>}
       {editor.hasDownloadFailed && (
         <Notice tone="error">สร้างไฟล์ PDF ไม่สำเร็จ กรุณาลองอีกครั้ง</Notice>

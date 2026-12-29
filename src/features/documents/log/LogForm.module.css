@@ -54,6 +54,8 @@
       --page-height: calc(100vh - 18rem);
       position: sticky;
       top: 1rem;
+      max-height: calc(100dvh - 2.5rem - var(--footer-height));
+      overflow-y: auto;
     }
   }
 }

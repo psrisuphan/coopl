@@ -25,7 +25,7 @@ The daily log: one row per user and day. A day without a row has not been record
 | `leave` | Sick or personal leave | ลา |
 | `public_holiday` | Public holiday | วันหยุดราชการ |
 
-Weekends and public holidays are not stored. The site works them out, and a recorded entry takes precedence.
+Weekends and calendar holidays are not stored as rows. The site works them out from the date and `holidays.json`, and a recorded entry takes precedence. A user can still explicitly save an entry with status `public_holiday`.
 
 ## Constraints
 

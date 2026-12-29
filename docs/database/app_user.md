@@ -61,7 +61,7 @@ The site treats a profile as complete when both internship dates are set.
 | Update | Own row, only the profile columns below | No |
 | Delete | No | No |
 
-Editable columns: `prefix_th`, `first_name_th`, `last_name_th`, `student_id`, `internship_start`, `internship_end` and all optional columns from `company_th` through `company_province`.
+Editable columns: `prefix_th`, `first_name_th`, `last_name_th`, `student_id`, `internship_start`, `internship_end` and all optional columns from `company_th` through `company_province`. The legacy supervisor and advisor columns still have update grants, but the site no longer reads or writes them; see [`profile_contact`](profile_contact.md).
 
 Policies: `app_user_select_own` and `app_user_update_own`, both requiring `auth_user_id = auth.uid()`.
 

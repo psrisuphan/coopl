@@ -38,4 +38,4 @@ A failed sign-in returns to the site with `?error=…&error_description=…`. `t
 | `error` | Site behaviour |
 |---|---|
 | `access_denied` | The user cancelled; nothing is shown |
-| Anything else | Shows "เข้าสู่ระบบไม่สำเร็จ" and logs the description |
+| Anything else | Logs the description and shows the localized sign-in failure message (“เข้าสู่ระบบไม่สำเร็จ กรุณาลองอีกครั้ง” / “Could not sign in. Please try again.” on the login page, or the shorter sidebar message) |

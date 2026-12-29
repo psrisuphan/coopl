@@ -39,3 +39,9 @@ People who sign or give information on the internship documents. Replaces the ol
 | Delete | Own rows | No |
 
 Ownership is checked with row level security against `auth.uid()`. A signed-in user cannot read, change or reassign another user's contacts.
+
+## Used by
+
+- [Get the profile](../api/get-profile.md)
+- [Sync profile contacts](../api/profile-contacts.md)
+- [Update the profile](../api/update-profile.md)

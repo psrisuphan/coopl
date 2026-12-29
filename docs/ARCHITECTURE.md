@@ -1,10 +1,10 @@
 # Architecture
 
-coopl is a static single-page app built with React, TypeScript and Vite. There is no application server: the browser makes PDFs itself and talks to Supabase directly for accounts and the daily log.
+coopl is a static single-page app built with React, TypeScript and Vite. There is no application server: the browser makes PDFs itself and talks to Supabase directly for accounts, the daily log, profile contacts, synced document drafts and the document tracker.
 
 ```text
 Browser
- ├─ Documents ─────────── live preview (SVG) and PDF (pdf-lib)
+ ├─ Documents ─────────── live preview (SVG), PDF (pdf-lib), draft and tracker sync
  └─ Daily log, profile ── Supabase Auth and PostgreSQL
 ```
 
@@ -12,7 +12,7 @@ Maintainability comes first: simple code that a person can read, with one respon
 
 ## Layers
 
-Each layer has its own folder in `src/`, with one subfolder per feature: `account`, `dailyLog` or `documents`. Pages are in `src/features/`. Each file has one job, even when that leaves it only a few lines long.
+Each layer has its own folder in `src/`, with one subfolder per feature: `account`, `dailyLog`, `documents` and, where needed, `portal`. Pages are in `src/features/`. Each file has one job, even when that leaves it only a few lines long.
 
 ```text
 src/
@@ -63,20 +63,22 @@ For example, saving a day passes through:
 | `src/features/` | Pages of `account`, `dailyLog`, `documents` and `portal` |
 | `src/shared/components/` | Reusable parts of the interface, one folder each |
 | `src/shared/hooks/`, `lib/`, `models/` | Code used by several features |
+| `src/shared/i18n/` | Thai and English interface messages and language state |
+| `src/shared/theme/` | Light, dark and system theme state |
 | `src/shared/styles/` | Design tokens and base styles |
 | `migrations/` | Database structure and access rules |
 | `scripts/` | Tools that regenerate data files |
 | `tests/` | Tests, and golden files with expected results |
 
-Features do not import each other, in any layer. When one needs data from another, `src/app/routes/` passes it on. For example, `DocumentRoute` gives the student's name from the profile to the document form.
+Features do not import each other, in any layer. When one needs data from another, `src/app/routes/` passes it on. For example, `DocumentRoute` gives the student profile details, including contacts, to the document form.
 
 Routes use the hash part of the address (`/#/documents/pt01`), because GitHub Pages cannot rewrite URLs.
 
 ## Interface
 
-The look follows the original Streamlit app: a dark sidebar that changes with the part of the site, illustrated page headings, frosted panels and Material Symbols icons.
+The interface can be switched between Thai and English and between light, dark and system themes from the preference toggles in the sidebar and on the welcome page. The look follows the original Streamlit app: a light sidebar that changes with the part of the site, illustrated page headings, rounded panels and Material Symbols icons.
 
-Colours come from the nearest `data-tone`: blue by default, green for documents and sky blue for signing in. Components use `--color-accent` and never name a colour.
+Colours come from the nearest `data-tone`: blue by default and green for documents. Components use design tokens such as `--color-accent` and never name a colour.
 
 ## Where each rule lives
 
@@ -93,14 +95,21 @@ Declare a rule, constant or style once and reuse it.
 | Form fields and coordinates | `data/documents/forms/<id>/form.json` |
 | Workdays, holidays and recorded days | `rules/dailyLog/workdays.ts` |
 | Shared daily-log CSV export and import | `rules/dailyLog/entryCsv.ts` |
-| Internship progress | `rules/dailyLog/internship.ts` |
-| Profile validation | `rules/account/profileRules.ts` |
+| Internship progress and its wording | `rules/dailyLog/internship.ts`, `rules/dailyLog/progressSummary.ts` |
+| Profile validation and name/address formatting | `rules/account/profileRules.ts` |
+| Profile contact limits and cleaning | `shared/models/ProfileContact.ts`, `shared/lib/contacts.ts` |
+| Form reminders and download checklists | `rules/documents/completeness.ts` |
+| Submission statuses, deadlines and hints | `rules/documents/submissions.ts` |
+| Contact pickers and prefilling sections from contacts | `rules/documents/contactFill.ts` |
+| Form titles, stage names and field labels | `rules/documents/localize.ts` |
+| Interface messages in Thai and English | `shared/i18n/messages/th.ts`, `shared/i18n/messages/en.ts` |
+| Theme preference | `shared/theme/Theme.ts`, `shared/theme/storage.ts` |
 | Who may read or change data | `migrations/`, never the front end |
 | Keyboard shortcuts | `controllers/dailyLog/useCalendarController.ts` |
 | Page addresses | `shared/config/routes.ts` |
 | Links in the sidebar | `app/layout/navigation.ts` |
 | Privacy policy text | `data/account/policy.json` |
-| Calendar days and Thai dates | `shared/lib/days.ts`, `shared/lib/thaiDate.ts` |
+| Calendar days and date formatting | `shared/lib/days.ts`, `shared/lib/localDate.ts` (`thaiDate.ts`, `englishDate.ts`) |
 | Colours, spacing and font sizes of the site | `shared/styles/tokens.css` |
 
 Days are `YYYY-MM-DD` text rather than `Date` objects, so a time zone can never shift them. "Today" always means today in Thailand.
@@ -119,6 +128,7 @@ There is no code for individual forms. What makes a form different is described 
 | `options[].markSlot` | Puts an X beside the chosen option | `formLayout.ts` |
 | `inkKey`, `imageArea` | Colours one field; fits a picture in a frame | `formLayout.ts` |
 | `studentKey` | Fills in a value from the profile | `formLayout.ts` |
+| `contact` (on a section) | Maps a profile contact’s details to that section’s fields and adds a contact picker | `contactFill.ts` |
 | `workPlan` | Marks a range of weeks (PT-05) | `workPlan.ts` |
 | `scoreTotals` | Adds up scores (PT-07 and PT-08) | `scoreTotals.ts` |
 

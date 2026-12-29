@@ -63,8 +63,8 @@ For a new repository, also set **Settings → Pages → Source** to **GitHub Act
 | Problem | Likely cause |
 |---|---|
 | Google shows `redirect_uri_mismatch` | The callback URI is missing in Google Cloud, or the change has not taken effect yet |
-| The site shows "เข้าสู่ระบบไม่สำเร็จ" | See `Sign-in failed` in the browser console; often a wrong client secret |
-| The site shows "โหลดบัญชีไม่สำเร็จ" | Migrations are missing, or the Supabase project is paused |
+| The site shows “เข้าสู่ระบบไม่สำเร็จ” / “Could not sign in” | See `Sign-in failed` in the browser console; often a wrong client secret |
+| The site shows “โหลดข้อมูลบัญชีไม่สำเร็จ” / “Could not load the account” | Migrations are missing, or the Supabase project is paused |
 | There is no sign-in button | The two values from step 4 are empty |
 
 Supabase pauses free projects after about a week with little activity. Resume the project from the dashboard. Documents keep working in the meantime.

@@ -4,6 +4,7 @@ import { PageBody } from "@/shared/components/PageBody/PageBody";
 import { PageHero } from "@/shared/components/PageHero/PageHero";
 import { PlannerArt } from "@/shared/components/PlannerArt/PlannerArt";
 import type { Day } from "@/shared/lib/days";
+import { useLanguage } from "@/shared/i18n/languageContext";
 import { MissingDays } from "./MissingDays";
 import { SystemCards } from "../cards/SystemCards";
 import styles from "./HomePage.module.css";
@@ -25,10 +26,11 @@ interface HomePageProps {
 export function HomePage({
   deadlines, profilePrompt, missingDays, userName, periodText, today, nextStep, nextStepTo, progress,
 }: HomePageProps) {
+  const { t } = useLanguage();
   return (
     <>
       <PageHero
-        title={`สวัสดี ${userName}`}
+        title={t("home.greeting", { name: userName })}
         note={{ icon: "work", text: periodText }}
         tone="blue"
         art={<div className={styles.art}><PlannerArt size="small" /></div>}

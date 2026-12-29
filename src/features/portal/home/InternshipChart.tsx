@@ -1,12 +1,14 @@
+import { useLanguage } from "@/shared/i18n/languageContext";
 import styles from "./HomePage.module.css";
 
 function ElapsedRing({ percent }: { percent: number }) {
+  const { t } = useLanguage();
   return (
     <svg
       className={styles.ring}
       viewBox="0 0 144 144"
       role="progressbar"
-      aria-label="ช่วงฝึกงานที่ผ่านมา"
+      aria-label={t("home.ring.aria")}
       aria-valuenow={percent}
       aria-valuemin={0}
       aria-valuemax={100}
@@ -26,7 +28,7 @@ function ElapsedRing({ percent }: { percent: number }) {
         </g>
       </g>
       <g textAnchor="middle" fill="currentColor">
-        <text x="72" y="61" fontSize="15" fontWeight="500">ผ่านไป</text>
+        <text x="72" y="61" fontSize="15" fontWeight="500">{t("home.ring.elapsed")}</text>
         <text x="72" y="92" fontSize="30" fontWeight="750">{percent}<tspan fontSize="20">%</tspan></text>
       </g>
     </svg>
@@ -76,29 +78,30 @@ export interface ChartProgress {
 
 export function InternshipChart({ progress }: { progress: ChartProgress }) {
   const { week, totalWeeks, elapsedWorkdays, totalWorkdays, recordedDays } = progress;
+  const { t } = useLanguage();
   return (
     <div className={styles.chart}>
       <ElapsedRing percent={progress.elapsedPercent} />
       <dl className={styles.stats}>
         <div>
-          <dt><Sketch kind="week" />{week !== undefined ? "สัปดาห์ที่" : "จำนวนสัปดาห์"}</dt>
+          <dt><Sketch kind="week" />{week !== undefined ? t("home.stats.week") : t("home.stats.totalWeeks")}</dt>
           <dd>{week !== undefined ? <>{week}<span> / {totalWeeks}</span></> : totalWeeks}</dd>
         </div>
         <div>
-          <dt><Sketch kind="work" />วันทำงาน</dt>
-          <dd title={progress.workdayPercent === null ? undefined : `ผ่านไป ${progress.workdayPercent}% ของวันทำงาน`}>
+          <dt><Sketch kind="work" />{t("home.stats.workdays")}</dt>
+          <dd title={progress.workdayPercent === null ? undefined : t("home.stats.workdaysTitle", { percent: progress.workdayPercent })}>
             {totalWorkdays ? <>{elapsedWorkdays}<span> / {totalWorkdays}</span></> : "—"}
           </dd>
         </div>
         <div>
-          <dt><Sketch kind="log" />บันทึกแล้ว</dt>
-          <dd>{recordedDays === undefined ? "—" : <>{recordedDays}<span> วัน</span></>}</dd>
+          <dt><Sketch kind="log" />{t("home.stats.recorded")}</dt>
+          <dd>{recordedDays === undefined ? "—" : <>{recordedDays}<span> {t("home.stats.daysUnit")}</span></>}</dd>
         </div>
       </dl>
       <p className={styles.remaining}>
         {totalWorkdays
-          ? <>เหลือวันทำงานอีก <strong>{progress.remainingWorkdays}</strong> วัน</>
-          : "ไม่มีวันทำงานตามตารางในช่วงฝึกงาน"}
+          ? <>{t("home.remainingPrefix")}<strong>{progress.remainingWorkdays}</strong>{t("home.remainingSuffix")}</>
+          : t("home.noWorkdays")}
       </p>
     </div>
   );

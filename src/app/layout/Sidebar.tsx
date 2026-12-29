@@ -2,14 +2,17 @@ import { Link, NavLink } from "react-router";
 import mark from "@/shared/assets/art/coopl.svg";
 import { AccountCard } from "@/features/account/card/AccountCard";
 import { Icon } from "@/shared/components/Icon/Icon";
+import { LanguageToggle } from "@/shared/components/LanguageToggle/LanguageToggle";
 import { ROUTES } from "@/shared/config/routes";
+import { useLanguage } from "@/shared/i18n/languageContext";
 import styles from "./Sidebar.module.css";
 import { useNavigationController } from "./useNavigationController";
 
 export function Sidebar({ mobile }: { mobile: boolean }) {
   const { title, links, isHub, drawer, openMenu, closeMenu } = useNavigationController();
+  const { t } = useLanguage();
   const brand = (
-    <Link className={styles.brand} to={ROUTES.home} aria-label="Coopl หน้าหลัก">
+    <Link className={styles.brand} to={ROUTES.home} aria-label={t("app.homeAria")}>
       <img src={mark} alt="" />
       coopl
     </Link>
@@ -22,7 +25,7 @@ export function Sidebar({ mobile }: { mobile: boolean }) {
           <button
             type="button"
             className={styles.icon}
-            aria-label="ปิดเมนู"
+            aria-label={t("app.closeMenu")}
             onClick={closeMenu}
           >
             <Icon name="close" />
@@ -32,7 +35,7 @@ export function Sidebar({ mobile }: { mobile: boolean }) {
       {!isHub && (
         <Link to={ROUTES.home} className={styles.back}>
           <Icon name="arrow_back" />
-          กลับหน้าหลัก
+          {t("common.home")}
         </Link>
       )}
       <nav aria-label={title} className={styles.links}>
@@ -43,7 +46,10 @@ export function Sidebar({ mobile }: { mobile: boolean }) {
           </NavLink>
         ))}
       </nav>
-      <AccountCard />
+      <div className={styles.preferences}>
+        <LanguageToggle />
+        <AccountCard />
+      </div>
     </div>
   );
 
@@ -54,7 +60,7 @@ export function Sidebar({ mobile }: { mobile: boolean }) {
       <button
         type="button"
         className={styles.icon}
-        aria-label="เปิดเมนู"
+        aria-label={t("app.openMenu")}
         aria-haspopup="dialog"
         onClick={openMenu}
       >
@@ -62,14 +68,14 @@ export function Sidebar({ mobile }: { mobile: boolean }) {
       </button>
       {isHub ? brand : <strong>{title}</strong>}
       {!isHub && (
-        <Link to={ROUTES.home} className={styles.icon} aria-label="กลับหน้าหลัก">
+        <Link to={ROUTES.home} className={styles.icon} aria-label={t("common.home")}>
           <Icon name="home" />
         </Link>
       )}
       <dialog
         ref={drawer}
         className={styles.drawer}
-        aria-label="เมนู"
+        aria-label={t("app.menu")}
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}

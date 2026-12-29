@@ -1,8 +1,9 @@
+import type { MessageKey } from "@/shared/i18n/messages/th";
 import { ROUTES } from "@/shared/config/routes";
 import type { IconName } from "@/shared/models/IconName";
 
 interface NavigationLink {
-  label: string;
+  label: MessageKey;
   icon: IconName;
   to: string;
   /** Only this exact address counts as the current page. */
@@ -11,32 +12,32 @@ interface NavigationLink {
 
 /** What the sidebar shows inside one part of the site. */
 interface NavigationArea {
-  title: string;
+  title: MessageKey;
   links: NavigationLink[];
 }
 
 const HOME_AREA: NavigationArea = {
-  title: "Coopl",
+  title: "nav.coopl",
   links: [
-    { label: "หน้าหลัก", icon: "home", to: ROUTES.home },
-    { label: "บันทึกงานรายวัน", icon: "calendar_month", to: ROUTES.dailyLog },
-    { label: "เอกสารฝึกงาน", icon: "edit_document", to: ROUTES.documents },
+    { label: "nav.home", icon: "home", to: ROUTES.home },
+    { label: "nav.dailyLog", icon: "calendar_month", to: ROUTES.dailyLog },
+    { label: "nav.documents", icon: "edit_document", to: ROUTES.documents },
   ],
 };
 
 const DAILY_LOG_AREA: NavigationArea = {
-  title: "บันทึกงานรายวัน",
+  title: "nav.dailyLog",
   links: [
-    { label: "บันทึก", icon: "calendar_month", to: ROUTES.dailyLog, end: true },
-    { label: "ส่งออก", icon: "download", to: ROUTES.logExport },
+    { label: "nav.log", icon: "calendar_month", to: ROUTES.dailyLog, end: true },
+    { label: "nav.export", icon: "download", to: ROUTES.logExport },
   ],
 };
 
 const DOCUMENTS_AREA: NavigationArea = {
-  title: "เอกสารฝึกงาน",
+  title: "nav.documents",
   links: [
-    { label: "แบบฟอร์มทั้งหมด", icon: "edit_document", to: ROUTES.documents },
-    { label: "แบบฟอร์มเปล่า", icon: "download", to: ROUTES.downloads },
+    { label: "nav.allForms", icon: "edit_document", to: ROUTES.documents },
+    { label: "nav.blankForms", icon: "download", to: ROUTES.downloads },
   ],
 };
 

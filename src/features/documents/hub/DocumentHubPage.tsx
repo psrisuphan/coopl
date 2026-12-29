@@ -10,7 +10,7 @@ import { documentArt } from "../shared/documentArt";
 import styles from "./DocumentHubPage.module.css";
 
 export function DocumentHubPage({ ownerId }: { ownerId?: string }) {
-  const { groups, options, submitted, count } = useDocumentHubController(ownerId);
+  const { groups, options, submitted, count, syncFailed, refreshAccount, saving } = useDocumentHubController(ownerId);
 
   return (
     <>
@@ -19,7 +19,11 @@ export function DocumentHubPage({ ownerId }: { ownerId?: string }) {
         <div className={styles.summary}>
           <strong aria-live="polite">ส่งแล้ว {submitted} / {count}</strong>
           <progress aria-label="ส่งแล้ว" value={submitted} max={count} />
-          <small>ติดตามเฉพาะเครื่องนี้</small>
+          {syncFailed ? (
+            <button className={styles.retry} onClick={refreshAccount}>ซิงก์ไม่ได้ · ลองอีกครั้ง</button>
+          ) : (
+            <small role="status">{saving ? "กำลังบันทึก…" : ownerId ? "ซิงก์กับบัญชี" : "ติดตามเฉพาะเครื่องนี้"}</small>
+          )}
         </div>
         {groups.map(({ stage, rows }) => (
           <section key={stage} className={styles.group}>
@@ -39,7 +43,9 @@ export function DocumentHubPage({ ownerId }: { ownerId?: string }) {
                   <SelectField label="สถานะ" value={row.status} options={options} onChange={row.changeStatus} />
                   <TextField type="date" label="กำหนดส่ง" value={row.deadline} onChange={row.changeDeadline} />
                   {row.hint && <strong data-overdue={row.overdue}>{row.hint}</strong>}
-                  {row.failed && <span role="alert">บันทึกในเครื่องไม่ได้</span>}
+                  {row.failed && <span role="alert">
+                    บันทึกไม่ได้ <button className={styles.retry} onClick={row.retry}>ลองอีกครั้ง</button>
+                  </span>}
                 </div>
               </article>
             ))}

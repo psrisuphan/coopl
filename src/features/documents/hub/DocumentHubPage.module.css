@@ -117,3 +117,13 @@
     background-position: right 0.25rem center;
   }
 }
+
+.retry {
+  color: var(--color-danger);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  font-size: var(--text-small);
+  cursor: pointer;
+  padding: 0.4rem 0;
+}

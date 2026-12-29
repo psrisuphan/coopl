@@ -10,6 +10,7 @@ import styles from "./HomePage.module.css";
 import { InternshipChart, type ChartProgress } from "./InternshipChart";
 
 interface HomePageProps {
+  deadlines: ReactNode;
   profilePrompt?: ReactNode;
   missingDays: Day[];
   userName: string;
@@ -22,7 +23,7 @@ interface HomePageProps {
 
 /** The first page for someone who is signed in. */
 export function HomePage({
-  profilePrompt, missingDays, userName, periodText, today, nextStep, nextStepTo, progress,
+  deadlines, profilePrompt, missingDays, userName, periodText, today, nextStep, nextStepTo, progress,
 }: HomePageProps) {
   return (
     <>
@@ -44,6 +45,7 @@ export function HomePage({
       </PageHero>
       <PageBody>
         {missingDays.length > 0 && <MissingDays days={missingDays} />}
+        {deadlines}
         {profilePrompt}
         <SystemCards />
       </PageBody>

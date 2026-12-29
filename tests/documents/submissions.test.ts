@@ -1,7 +1,7 @@
 import { expect, it, vi } from "vitest";
 import { documentCatalogService } from "@/containers/documents";
 import { submissionRepository as store } from "@/repositories/documents/submissionRepository";
-import { deadlineHint, STAGES, submission } from "@/rules/documents/submissions";
+import { deadlineHint, STAGES, submission, upcomingDeadlines } from "@/rules/documents/submissions";
 import { today } from "@/shared/lib/days";
 
 it("lists all nine documents exactly once across the internship stages", () => {
@@ -62,4 +62,19 @@ it("preserves another tab's status or deadline even before its storage event arr
   } finally {
     vi.unstubAllGlobals();
   }
+});
+
+it("orders home reminders by deadline and code across New Year without reordering the catalog", () => {
+  const now = today(new Date("2026-12-31T17:00:00Z"));
+  const row = (code: string, deadline: string, status = "editing") => ({
+    code, deadline, hint: deadlineHint(submission(status, deadline), now),
+  });
+  const rows = [
+    row("pt06", "2027-01-08"), row("pt05", "2027-01-08", "signature"),
+    row("pt01", "2027-01-09"), row("pt03", "2026-12-31", "submitted"),
+    row("pt04", ""), row("pt02", "2027-01-01"), row("pt09", "2026-12-30", "pending"),
+  ];
+  expect(upcomingDeadlines(rows).map(item => item.code)).toEqual(["pt09", "pt02", "pt05", "pt06"]);
+  expect(rows[0]?.code).toBe("pt06");
+  expect(upcomingDeadlines([row("pt02", "2027-01-01", "submitted")])).toEqual([]);
 });

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ButtonLink } from "@/shared/components/Button/ButtonLink";
 import { PageBody } from "@/shared/components/PageBody/PageBody";
 import { PageHero } from "@/shared/components/PageHero/PageHero";
@@ -8,10 +9,11 @@ import styles from "./WelcomePage.module.css";
 
 interface WelcomePageProps {
   canSignIn: boolean;
+  deadlines: ReactNode;
 }
 
 /** The first page for visitors. Documents work without signing in. */
-export function WelcomePage({ canSignIn }: WelcomePageProps) {
+export function WelcomePage({ canSignIn, deadlines }: WelcomePageProps) {
   return (
     <>
       <PageHero
@@ -29,6 +31,7 @@ export function WelcomePage({ canSignIn }: WelcomePageProps) {
         )}
       </PageHero>
       <PageBody>
+        {deadlines}
         <SystemCards />
       </PageBody>
     </>

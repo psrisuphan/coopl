@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { documentCatalogService, submissionStore } from "@/containers/documents";
 import { isFormId } from "@/models/documents/FormId";
 import { deadlineHint, STAGES, STATUSES, submission, type Submission } from "@/rules/documents/submissions";
@@ -25,7 +25,17 @@ export function useDocumentHubController(ownerId?: string) {
     setTracking(old => ({ ...old, ...fresh }));
   });
 
-  const now = today();
+  const [now, setNow] = useState(() => today());
+  useEffect(() => {
+    // The tracker and reminders may stay open across midnight in Bangkok.
+    const refresh = () => setNow(today());
+    const timer = window.setInterval(refresh, 60_000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
   const rows = documents.map(document => {
     const { id } = document;
     const item = tracking[id]!;
@@ -49,7 +59,7 @@ export function useDocumentHubController(ownerId?: string) {
     };
   });
   return {
-    options,
+    options, rows,
     count: rows.length,
     submitted: rows.filter(row => row.status === "submitted").length,
     groups: STAGES.map(stage => ({ stage, rows: rows.filter(row => row.stage === stage) })),

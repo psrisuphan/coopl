@@ -29,3 +29,9 @@ export function deadlineHint({ deadline, status }: Submission, today: string) {
   if (!days) return "ครบกำหนดวันนี้";
   if (days <= 7) return `อีก ${days} วัน`;
 }
+
+/** Only rows with a tracker warning need space on the home page. */
+export function upcomingDeadlines<T extends { deadline: string; hint?: string; code: string }>(rows: T[]) {
+  return rows.filter(row => row.hint)
+    .sort((a, b) => a.deadline.localeCompare(b.deadline) || a.code.localeCompare(b.code));
+}

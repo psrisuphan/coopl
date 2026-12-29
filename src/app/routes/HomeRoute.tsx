@@ -1,6 +1,7 @@
 import { Navigate } from "react-router";
 import { useAccount } from "@/controllers/account/accountContext";
 import { useProgressController } from "@/controllers/dailyLog/useProgressController";
+import { DocumentDeadlines } from "@/features/documents/hub/DocumentDeadlines";
 import { InternshipPrompt } from "@/features/account/profile/InternshipPrompt";
 import type { SignedInAccount } from "@/models/account/Account";
 import { HomePage } from "@/features/portal/home/HomePage";
@@ -13,7 +14,13 @@ import { toLogOwner } from "./toLogOwner";
 export function HomeRoute() {
   const account = useAccount();
   if (account.status !== "signed-in") {
-    return <WelcomePage canSignIn={account.status === "signed-out"} />;
+    const guest = account.status === "signed-out" || account.status === "unavailable";
+    return (
+      <WelcomePage
+        canSignIn={account.status === "signed-out"}
+        deadlines={guest && <DocumentDeadlines />}
+      />
+    );
   }
   const owner = toLogOwner(account.profile);
   if (!owner) return <Navigate to={ROUTES.setup} replace />;
@@ -25,6 +32,7 @@ function SignedInHome({ owner, account }: { owner: LogOwner; account: SignedInAc
   return (
     <HomePage
       userName={owner.name}
+      deadlines={<DocumentDeadlines ownerId={account.userId} />}
       profilePrompt={<InternshipPrompt account={account} />}
       {...progress}
     />

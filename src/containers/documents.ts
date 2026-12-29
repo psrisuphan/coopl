@@ -1,3 +1,5 @@
+import { supabaseDraftRepository } from "@/repositories/documents/supabaseDraftRepository";
+import { createDraftSync } from "@/services/documents/draftSync";
 import { submissionRepository } from "@/repositories/documents/submissionRepository";
 import { supabaseSubmissionRepository } from "@/repositories/documents/supabaseSubmissionRepository";
 import { createSubmissionSync } from "@/services/documents/submissionSync";
@@ -18,3 +20,6 @@ export const documentFormService = createDocumentFormService(
 export const pdfService = createPdfService(documentCatalogService, siteFileRepository);
 export { submissionRepository as submissionStore };
 export const submissionSync = createSubmissionSync(supabaseSubmissionRepository, submissionRepository);
+
+export const draftSyncFor = (user: string, id: Parameters<typeof createDraftSync>[2]) =>
+  createDraftSync(supabaseDraftRepository, user, id);

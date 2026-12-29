@@ -11,6 +11,7 @@ coopl has no server of its own. These are the requests its front end makes to Su
 | [Update the profile](update-profile.md) | `PATCH /rest/v1/app_user` |
 | [List entries](list-entries.md) | `GET /rest/v1/day_entry` |
 | [Save an entry](save-entry.md) | `POST /rest/v1/day_entry` |
+| [Sync document drafts](document-drafts.md) | `GET`, `POST` and `PATCH /rest/v1/document_draft` |
 | [Sync submission tracking](document-submissions.md) | `GET` and `POST /rest/v1/document_submission` |
 | [Delete an entry](delete-entry.md) | `DELETE /rest/v1/day_entry` |
 
@@ -39,6 +40,7 @@ The client library adds these to every `/rest/v1` request:
 - Profile updates can include optional internship details after migration 006. Omitted fields stay unchanged.
 - Migration 007 adds `working_days`. A null schedule uses Monday–Friday automatically.
 - Migration 008 adds optional structured address fields and daily shift times and issues.
+- Migration 010 adds synced document drafts keyed by Auth user and document.
 - An empty optional profile text field (except the schedule) is `null` in the database and an empty string in the front end.
 
 ## Errors

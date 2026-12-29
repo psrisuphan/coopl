@@ -1,3 +1,4 @@
+import { useAccount } from "@/controllers/account/accountContext";
 import { EXPORT_TABS } from "@/features/dailyLog/export/exportTabs";
 import { LogForm } from "@/features/documents/log/LogForm";
 import type { Profile } from "@/models/account/Profile";
@@ -10,6 +11,8 @@ import { Tabs } from "@/shared/components/Tabs/Tabs";
 
 /** Translate the signed-in log into printable records without exposing account credentials. */
 export function LogFormRoute({ log, profile }: { log: DailyLog; profile: Profile }) {
+  const account = useAccount();
+  if (account.status !== "signed-in") return null;
   const records = [...log.entries.values()].map((entry) => ({
     day: entry.day,
     working: entry.status === "working",
@@ -23,6 +26,8 @@ export function LogFormRoute({ log, profile }: { log: DailyLog; profile: Profile
       <PageTitle>CPE-PT-02 · ตารางบันทึกการปฏิบัติงาน</PageTitle>
       <Tabs label="รูปแบบการส่งออก" tabs={EXPORT_TABS} />
       <LogForm
+        key={account.userId}
+        userId={account.userId}
         ownerId={profile.id}
         records={records}
         defaults={logDefaults(profile)}

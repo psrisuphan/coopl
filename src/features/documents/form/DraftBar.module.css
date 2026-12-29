@@ -41,3 +41,13 @@
     display: none;
   }
 }
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.bar .choices button {
+  margin-left: 0;
+}

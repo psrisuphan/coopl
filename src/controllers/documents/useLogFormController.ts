@@ -10,14 +10,15 @@ import { useDraftController } from "./useDraftController";
 
 export interface LogFormProps {
   ownerId: string;
+  userId: string;
   records: LogRecord[];
   defaults: LogDetails;
   period: { start: string; end: string };
 }
 
 /** Edits belong to this export only. Date keys keep them attached when the range changes. */
-export function useLogFormController({ records, defaults, period, ownerId }: LogFormProps) {
-  const draft = useDraftController("pt02", ownerId);
+export function useLogFormController({ records, defaults, period, ownerId, userId }: LogFormProps) {
+  const draft = useDraftController("pt02", ownerId, userId);
   const { values, setValues, ink, setInk } = draft;
   const start = values.start ?? period.start;
   const end = values.end ?? period.end;

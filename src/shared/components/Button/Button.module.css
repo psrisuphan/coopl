@@ -34,7 +34,7 @@
 
 .primary:not(:disabled) {
   background: var(--color-accent);
-  box-shadow: 0 3px 0 var(--color-accent-hover);
+  box-shadow: 0 3px 0 var(--color-accent-shadow);
   color: var(--color-on-accent);
 }
 
@@ -62,6 +62,6 @@
 }
 
 .danger:not(:disabled) {
-  background: var(--color-danger);
-  color: var(--color-white);
+  background: var(--color-danger-solid);
+  color: var(--color-on-danger);
 }

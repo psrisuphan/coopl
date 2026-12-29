@@ -8,6 +8,11 @@ export const th = {
   "language.th": "ไทย",
   "language.en": "English",
 
+  "theme.label": "ธีม",
+  "theme.system": "ตามระบบ",
+  "theme.light": "สว่าง",
+  "theme.dark": "มืด",
+
   "app.homeAria": "Coopl หน้าหลัก",
   "app.openMenu": "เปิดเมนู",
   "app.closeMenu": "ปิดเมนู",

@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import { ButtonLink } from "@/shared/components/Button/ButtonLink";
-import { LanguageToggle } from "@/shared/components/LanguageToggle/LanguageToggle";
 import { PageBody } from "@/shared/components/PageBody/PageBody";
 import { PageHero } from "@/shared/components/PageHero/PageHero";
 import { PlannerArt } from "@/shared/components/PlannerArt/PlannerArt";
+import { PreferenceToggles } from "@/shared/components/PreferenceToggles/PreferenceToggles";
 import { ROUTES } from "@/shared/config/routes";
 import { useLanguage } from "@/shared/i18n/languageContext";
 import { SystemCards } from "../cards/SystemCards";
@@ -26,7 +26,7 @@ export function WelcomePage({ canSignIn, deadlines }: WelcomePageProps) {
         art={<PlannerArt size="small" />}
       >
         <div className={styles.action}>
-          <LanguageToggle />
+          <PreferenceToggles className={styles.toggles} />
           {canSignIn && (
             <ButtonLink to={ROUTES.login} icon="login">
               {t("portal.welcome.signIn")}

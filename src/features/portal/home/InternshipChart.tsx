@@ -13,10 +13,10 @@ function ElapsedRing({ percent }: { percent: number }) {
       aria-valuemin={0}
       aria-valuemax={100}
     >
-      <circle cx="72" cy="72" r="63" fill="#fffdf4" stroke="currentColor" strokeWidth="2.4" />
+      <circle cx="72" cy="72" r="63" style={{ fill: "var(--color-chart-face)" }} stroke="currentColor" strokeWidth="2.4" />
       <g fill="none" strokeWidth="14" transform="rotate(-90 72 72)">
-        <circle cx="72" cy="72" r="55" stroke="#ffdfa1" />
-        <circle cx="72" cy="72" r="55" stroke="#6079ed" pathLength="100"
+        <circle cx="72" cy="72" r="55" style={{ stroke: "var(--color-chart-track)" }} />
+        <circle cx="72" cy="72" r="55" style={{ stroke: "var(--color-chart-value)" }} pathLength="100"
           className={styles.arc} strokeDasharray="100" strokeDashoffset={100 - percent} />
       </g>
       <circle cx="72" cy="72" r="47" fill="none" stroke="currentColor" strokeWidth="2.4" />
@@ -24,7 +24,7 @@ function ElapsedRing({ percent }: { percent: number }) {
         <g className={styles.marker}>
           <path transform={`rotate(${-percent * 3.6} 72 17)`}
             d="m72 4 4 8.5 9.5 1.3-7 6.6 1.7 9.1-8.2-4.4-8.2 4.4 1.7-9.1-7-6.6 9.5-1.3Z"
-            fill="#ffda49" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
+            style={{ fill: "var(--color-chart-marker)" }} stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
         </g>
       </g>
       <g textAnchor="middle" fill="currentColor">
@@ -37,7 +37,7 @@ function ElapsedRing({ percent }: { percent: number }) {
 
 function Sketch({ kind }: { kind: "week" | "work" | "log" }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" fill="#fffdf4" stroke="currentColor"
+    <svg viewBox="0 0 32 32" aria-hidden="true" style={{ fill: "var(--color-chart-face)" }} stroke="currentColor"
       strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
       {kind === "week" && (
         <g transform="rotate(-7 16 16)">

@@ -87,6 +87,10 @@ textarea {
     display: none !important;
   }
 
+  :root {
+    color-scheme: light;
+  }
+
   body {
     background: none;
   }

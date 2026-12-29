@@ -5,6 +5,17 @@
     <link rel="icon" href="/src/shared/assets/art/coopl.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>เอกสารสหกิจศึกษา CPE-PT</title>
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem("coopl.theme");
+        } catch {}
+        var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var resolved = theme === "dark" || theme === "light" ? theme : dark ? "dark" : "light";
+        document.documentElement.dataset.theme = resolved;
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

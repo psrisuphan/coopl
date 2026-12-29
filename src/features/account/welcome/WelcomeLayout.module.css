@@ -33,11 +33,17 @@
   justify-content: space-between;
 }
 
+.top > .toggles {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+
 .art {
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: #fff0c1;
+  background: var(--color-cream);
 }
 
 .content h1 {

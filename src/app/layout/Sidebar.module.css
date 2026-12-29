@@ -119,7 +119,7 @@
 }
 
 .drawer::backdrop {
-  background: rgb(15 23 42 / 45%);
+  background: var(--color-backdrop-strong);
 }
 
 :global(html):has(.drawer[open]) {
@@ -163,6 +163,18 @@
 
 .brand:hover img {
   transform: rotate(-10deg);
+}
+
+.markDark {
+  display: none;
+}
+
+:global(html[data-theme="dark"]) .markLight {
+  display: none;
+}
+
+:global(html[data-theme="dark"]) .markDark {
+  display: block;
 }
 
 .bar > .brand {

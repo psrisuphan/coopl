@@ -19,7 +19,7 @@
 
 .weekday[data-off],
 .day[data-off] {
-  background: #f9f4ee;
+  background: var(--color-weekend);
 }
 
 .weekday[data-off] {
@@ -84,7 +84,7 @@
 .entry {
   overflow: hidden;
   padding: 0.25rem 0.5rem;
-  border-left: 3px solid color-mix(in srgb, var(--status-color), white 20%);
+  border-left: 3px solid color-mix(in srgb, var(--status-color), var(--color-surface) 20%);
   border-radius: 0.6rem;
   background: var(--status-soft);
   color: var(--status-text);
@@ -96,7 +96,7 @@
 
 /* A holiday that nobody recorded is only a hint. */
 .day[data-kind="holiday"] .entry {
-  background: color-mix(in srgb, var(--status-soft), white 45%);
+  background: color-mix(in srgb, var(--status-soft), var(--color-surface) 45%);
 }
 
 @container (max-width: 40rem) {

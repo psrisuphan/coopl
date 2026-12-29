@@ -1,8 +1,9 @@
 import { Link, NavLink } from "react-router";
 import mark from "@/shared/assets/art/coopl.svg";
+import markOnDark from "@/shared/assets/art/coopl-light.svg";
 import { AccountCard } from "@/features/account/card/AccountCard";
 import { Icon } from "@/shared/components/Icon/Icon";
-import { LanguageToggle } from "@/shared/components/LanguageToggle/LanguageToggle";
+import { PreferenceToggles } from "@/shared/components/PreferenceToggles/PreferenceToggles";
 import { ROUTES } from "@/shared/config/routes";
 import { useLanguage } from "@/shared/i18n/languageContext";
 import styles from "./Sidebar.module.css";
@@ -13,7 +14,8 @@ export function Sidebar({ mobile }: { mobile: boolean }) {
   const { t } = useLanguage();
   const brand = (
     <Link className={styles.brand} to={ROUTES.home} aria-label={t("app.homeAria")}>
-      <img src={mark} alt="" />
+      <img className={styles.markLight} src={mark} alt="" />
+      <img className={styles.markDark} src={markOnDark} alt="" />
       coopl
     </Link>
   );
@@ -47,7 +49,7 @@ export function Sidebar({ mobile }: { mobile: boolean }) {
         ))}
       </nav>
       <div className={styles.preferences}>
-        <LanguageToggle />
+        <PreferenceToggles />
         <AccountCard />
       </div>
     </div>

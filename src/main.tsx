@@ -5,6 +5,7 @@ import { createRouter } from "@/app/router";
 import { takeSignInFailure } from "@/handlers/account/signInResult";
 import { AccountProvider } from "@/features/account/provider/AccountProvider";
 import { LanguageProvider } from "@/shared/i18n/LanguageProvider";
+import { ThemeProvider } from "@/shared/theme/ThemeProvider";
 import "@/shared/styles/tokens.css";
 import "@/shared/styles/base.css";
 
@@ -14,9 +15,11 @@ const router = createRouter();
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <LanguageProvider>
-      <AccountProvider signInFailed={signInFailed}>
-        <RouterProvider router={router} />
-      </AccountProvider>
+      <ThemeProvider>
+        <AccountProvider signInFailed={signInFailed}>
+          <RouterProvider router={router} />
+        </AccountProvider>
+      </ThemeProvider>
     </LanguageProvider>
   </StrictMode>,
 );

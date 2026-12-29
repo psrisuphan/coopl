@@ -114,7 +114,7 @@
 }
 
 .navItem:hover {
-  background: rgb(255 255 255 / 55%);
+  background: var(--color-hover);
   color: var(--color-text);
 }
 
@@ -125,7 +125,7 @@
 .navItem[aria-current="true"] {
   border-color: var(--color-accent-line);
   background: var(--color-surface);
-  box-shadow: 0 2px 0 #2026380f;
+  box-shadow: var(--shadow-tab);
   color: var(--color-accent-hover);
 }
 
@@ -135,7 +135,7 @@
   width: 2rem;
   height: 2rem;
   border-radius: 0.65rem;
-  background: rgb(255 255 255 / 62%);
+  background: var(--glass-button);
   color: var(--color-text-muted);
   font-size: 1rem;
 }
@@ -172,7 +172,7 @@
   border: 1px solid var(--color-line);
   border-radius: 1.1rem;
   background: var(--color-surface);
-  box-shadow: 0 2px 0 #2026380a;
+  box-shadow: var(--shadow-plate);
 }
 
 .intro {

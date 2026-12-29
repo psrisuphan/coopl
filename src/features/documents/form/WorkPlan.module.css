@@ -125,6 +125,10 @@
     background-position: right 0.5rem center;
     background-size: 1.3rem;
   }
+
+  :global(html[data-theme="dark"]) .weeks select {
+    background-image: url("../assets/expand_more-light.svg");
+  }
 }
 
 .plan button {

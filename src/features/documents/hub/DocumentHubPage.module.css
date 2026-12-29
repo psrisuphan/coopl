@@ -65,6 +65,10 @@
   cursor: pointer;
 }
 
+:global(html[data-theme="dark"]) .controls select {
+  background-image: url("../assets/expand_more-light.svg");
+}
+
 .row[data-status="signature"] select {
   background-color: var(--color-leave-soft);
   color: var(--color-leave-text);

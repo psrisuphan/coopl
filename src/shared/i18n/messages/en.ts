@@ -10,6 +10,11 @@ export const en: Record<MessageKey, string> = {
   "language.th": "ไทย",
   "language.en": "English",
 
+  "theme.label": "Theme",
+  "theme.system": "System",
+  "theme.light": "Light",
+  "theme.dark": "Dark",
+
   "app.homeAria": "Coopl home",
   "app.openMenu": "Open menu",
   "app.closeMenu": "Close menu",

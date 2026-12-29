@@ -1,5 +1,8 @@
 /* Every colour, size and shared measure lives here. Components only use these. */
-:root {
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
   /* Palette */
   --color-blue: #304cb5;
   --color-green: #12664e;
@@ -8,6 +11,7 @@
   --color-sun: #ffe393;
   --color-mint: #d0efdc;
   --color-lilac: #e1e4ff;
+  --color-cream: #fff0c1;
 
   /* Neutrals */
   --color-background: #f9f8f3;
@@ -23,8 +27,31 @@
   --color-hairline: #c3c6c8;
   --color-hover: rgb(15 23 42 / 5.5%);
   --color-danger: #a03933;
+  --color-danger-solid: #a03933;
+  --color-on-danger: #ffffff;
   --color-disabled: #e5eaf2;
   --color-disabled-text: #8492a8;
+  --color-selected: #ffffff;
+  --color-field-border: #848994;
+  --color-field-border-hover: #374256;
+  --color-track-hover: rgb(255 255 255 / 42%);
+  --color-hero-divider: #20263838;
+  --color-hero-line: #2026381c;
+  --color-dot: #20263855;
+  --color-weekend: #f9f4ee;
+  --color-done: #54af82;
+  --color-todo: #ff815e;
+  --color-backdrop: rgb(15 23 42 / 28%);
+  --color-backdrop-strong: rgb(15 23 42 / 45%);
+
+  /* Charts stay legible on the surface behind them. */
+  --color-chart-face: #fffdf4;
+  --color-chart-track: #ffdfa1;
+  --color-chart-value: #6079ed;
+  --color-chart-marker: #ffda49;
+
+  /* Official pages and exports never follow the interface theme. */
+  --color-document-paper: #ffffff;
 
   /* One pair per status of a day; the Excel export reads these too. */
   --color-working: #3f7fc8;
@@ -60,6 +87,9 @@
   --shadow-panel: 0 0 0 1px var(--color-line), 0 3px 0 #2026380a;
   --shadow-popup: 0 0 0 1px rgb(15 23 42 / 8%), 0 24px 64px -20px rgb(15 23 42 / 36%);
   --shadow-control: 0 1px 3px #2026381f;
+  --shadow-switch: 0 1px 2px #0000001a;
+  --shadow-tab: 0 2px 0 #2026380f;
+  --shadow-plate: 0 2px 0 #2026380a;
 
   --font-interface: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Sukhumvit Set", "Thonburi",
     "Noto Sans Thai", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -93,6 +123,108 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Palette: brighter accents, with dark-tinted brand panels. */
+    --color-blue: #8aa4ff;
+    --color-green: #63cfa9;
+    --color-white: #ffffff;
+
+    --color-sun: #473c20;
+    --color-mint: #1c3b31;
+    --color-lilac: #242b4b;
+    --color-cream: #3b321f;
+
+    /* Neutrals */
+    --color-background: #11141d;
+    --color-surface: #1a1e2a;
+    --color-paper: #1e222f;
+    --color-table-head: #252a39;
+    --color-text: #f3efe4;
+    --color-text-soft: #d3d8e4;
+    --color-text-muted: #a5adc0;
+    --color-text-faint: #8b94a9;
+    --color-line: #303647;
+    --color-line-strong: #5c657c;
+    --color-hairline: #444c61;
+    --color-hover: rgb(255 255 255 / 7%);
+    --color-danger: #f08b82;
+    --color-danger-solid: #b5443e;
+    --color-on-danger: #ffffff;
+    --color-disabled: #272c3b;
+    --color-disabled-text: #747e95;
+    --color-selected: #2d3446;
+    --color-field-border: #596278;
+    --color-field-border-hover: #8b95ad;
+    --color-track-hover: rgb(255 255 255 / 8%);
+    --color-hero-divider: rgb(255 255 255 / 18%);
+    --color-hero-line: rgb(255 255 255 / 16%);
+    --color-dot: rgb(255 255 255 / 28%);
+    --color-weekend: #171b25;
+    --color-done: #67c99a;
+    --color-todo: #ff9273;
+    --color-backdrop: rgb(0 0 0 / 55%);
+    --color-backdrop-strong: rgb(0 0 0 / 65%);
+
+    --color-chart-face: #1d2333;
+    --color-chart-track: #3d3521;
+    --color-chart-value: #8aa4ff;
+    --color-chart-marker: #ffda49;
+
+    --color-working: #79aef2;
+    --color-working-soft: #1c2f49;
+    --color-working-text: #c0dcff;
+    --color-leave: #e5ad44;
+    --color-leave-soft: #3a2e17;
+    --color-leave-text: #ffe1a3;
+    --color-public_holiday: #ef8b7b;
+    --color-public_holiday-soft: #3f2320;
+    --color-public_holiday-text: #ffc8bd;
+
+    --color-pdf: #c84236;
+    --color-word: #3d72c4;
+
+    --color-sidebar: #141821;
+    --color-sidebar-raised: #212635;
+    --color-sidebar-line: #2c3242;
+    --color-sidebar-text: #f3efe4;
+    --color-sidebar-text-soft: #d3d8e4;
+    --color-sidebar-text-muted: #a5adc0;
+    --color-sidebar-danger: #f08b82;
+
+    --glass-panel: var(--color-surface);
+    --glass-sheet: var(--color-surface);
+    --glass-control: #151923;
+    --glass-button: #202534;
+
+    --shadow-card: 0 3px 0 #0000004d;
+    --shadow-panel: 0 0 0 1px var(--color-line), 0 3px 0 #00000038;
+    --shadow-popup: 0 0 0 1px rgb(255 255 255 / 8%), 0 24px 64px -20px rgb(0 0 0 / 70%);
+    --shadow-control: 0 1px 3px #00000073;
+    --shadow-switch: 0 1px 2px #00000066;
+    --shadow-tab: 0 2px 0 #0000003d;
+    --shadow-plate: 0 2px 0 #00000033;
+
+    --color-on-accent: #11141d;
+    --color-accent-hover: color-mix(in srgb, var(--color-accent), white 14%);
+    --color-accent-shadow: color-mix(in srgb, var(--color-accent), black 32%);
+    --color-accent-soft: color-mix(in srgb, var(--color-accent), var(--color-surface) 86%);
+    --color-accent-line: color-mix(in srgb, var(--color-accent), var(--color-surface) 66%);
+    --color-accent-wash: color-mix(in srgb, var(--color-accent), var(--color-surface) 93%);
+  }
+
+  :root[data-theme="dark"] [data-tone] {
+    --color-on-accent: #11141d;
+    --color-accent-hover: color-mix(in srgb, var(--color-accent), white 14%);
+    --color-accent-shadow: color-mix(in srgb, var(--color-accent), black 32%);
+    --color-accent-soft: color-mix(in srgb, var(--color-accent), var(--color-surface) 86%);
+    --color-accent-line: color-mix(in srgb, var(--color-accent), var(--color-surface) 66%);
+    --color-accent-wash: color-mix(in srgb, var(--color-accent), var(--color-surface) 93%);
+  }
+}
+
 @media (max-width: 48rem) {
   :root {
     --page-padding: 1rem;
@@ -101,6 +233,7 @@
 
 /* Action colours for documents and the daily log. */
 :root,
+[data-theme="light"],
 [data-tone="blue"] {
   --color-accent: var(--color-blue);
   --color-on-accent: #ffffff;
@@ -108,13 +241,14 @@
 
 [data-tone="green"] {
   --color-accent: var(--color-green);
-  --color-on-accent: #ffffff;
 }
 
-/* Shades follow the accent of the nearest tone. */
 :root,
+[data-theme="light"],
 [data-tone] {
+  /* Shades follow the accent of the nearest tone. */
   --color-accent-hover: color-mix(in srgb, var(--color-accent), black 16%);
+  --color-accent-shadow: color-mix(in srgb, var(--color-accent), black 16%);
   --color-accent-soft: color-mix(in srgb, var(--color-accent), white 90%);
   --color-accent-line: color-mix(in srgb, var(--color-accent), white 72%);
   --color-accent-wash: color-mix(in srgb, var(--color-accent), white 95%);

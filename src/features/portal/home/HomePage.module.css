@@ -60,7 +60,7 @@
   content: "";
   order: 1;
   flex: 1;
-  border-bottom: 2px dotted #20263855;
+  border-bottom: 2px dotted var(--color-dot);
 }
 
 .stats dt {
@@ -117,11 +117,11 @@
 }
 
 .today[data-look="done"]::before {
-  background: #54af82;
+  background: var(--color-done);
 }
 
 .today[data-look="todo"]::before {
-  background: #ff815e;
+  background: var(--color-todo);
 }
 
 @container (max-width: 42rem) {

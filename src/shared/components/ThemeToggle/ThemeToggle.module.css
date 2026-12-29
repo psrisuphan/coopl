@@ -1,0 +1,29 @@
+.group {
+  display: inline-flex;
+  gap: 0.15rem;
+  padding: 0.18rem;
+  border-radius: var(--radius-control);
+  background: var(--glass-button);
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.85rem;
+  padding: 0 0.34rem;
+  border: 0;
+  border-radius: calc(var(--radius-control) - 0.15rem);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  opacity: 0.72;
+}
+
+.option[aria-pressed="true"] {
+  background: var(--color-selected);
+  opacity: 1;
+  box-shadow: var(--shadow-switch);
+}

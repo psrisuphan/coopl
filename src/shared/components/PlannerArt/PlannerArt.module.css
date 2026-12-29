@@ -29,5 +29,5 @@
 }
 
 @keyframes glint {
-  50% { transform: translateY(-6px); fill: white; }
+  50% { transform: translateY(-6px); fill: var(--color-white); }
 }

@@ -23,6 +23,22 @@ export function createEntryService(entries: EntryRepository) {
       return tidied;
     },
 
+    async copyNote(ownerId: string, days: Day[], note: string) {
+      const targets = [...new Set(days)];
+      if (!targets.length || !note.trim()) return { count: 0, inserted: [] };
+      const inserted = await entries.insertMissing(ownerId, targets, note.trim());
+      const count = inserted.length;
+      if (count < targets.length) {
+        // Another device filled a day. A failed refresh must not undo a successful copy.
+        try {
+          return { count, inserted, latest: toEntryMap(await entries.list(ownerId)) };
+        } catch (error) {
+          console.warn("Could not refresh the entries:", error);
+        }
+      }
+      return { count, inserted };
+    },
+
     removeEntry: (ownerId: string, day: Day): Promise<void> => entries.remove(ownerId, day),
   };
 }

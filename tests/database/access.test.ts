@@ -265,3 +265,19 @@ describe("document submission tracking", () => {
       .toEqual([{ status: "pending", deadline: null }]);
   }));
 });
+
+it(
+  "copies into missing dates only, even when another writer has already filled a target",
+  asVisitor(async (visitor) => {
+    const { userId } = await visitor.signUp("copy");
+    await visitor.addEntry(userId);
+    const insert = `insert into day_entry (user_id, entry_date, status, note)
+      values ($1, '2026-01-05', 'working', 'copy'), ($1, '2026-01-06', 'working', 'copy')
+      on conflict (user_id, entry_date) do nothing returning note, start_time, end_time, issues`;
+    expect(await visitor.query(insert, [userId])).toEqual([
+      { note: "copy", start_time: null, end_time: null, issues: null },
+    ]);
+    expect(await visitor.query(insert, [userId])).toEqual([]);
+    expect((await visitor.visibleNotes()).sort()).toEqual(["copy", "secret"]);
+  }),
+);

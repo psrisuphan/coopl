@@ -5,6 +5,8 @@ import type { Entry, EntryMap } from "./Entry";
 export interface DailyLog {
   entries: EntryMap;
   save: (entry: Entry) => Promise<void>;
+  /** Number of new entries, excluding days already recorded on another device. */
+  copyNote: (days: Day[], note: string) => Promise<number>;
   remove: (day: Day) => Promise<void>;
 }
 

@@ -54,6 +54,19 @@ export const supabaseEntryRepository: EntryRepository = {
     if (error) throw error;
   },
 
+  async insertMissing(ownerId, days, note) {
+    const { data, error } = await requireSupabase()
+      .from(TABLE)
+      .upsert(
+        days.map((entry_date) => ({ user_id: ownerId, entry_date, status: "working", note })),
+        { onConflict: "user_id,entry_date", ignoreDuplicates: true },
+      )
+      .select(COLUMNS)
+      .overrideTypes<Row[], { merge: false }>();
+    if (error) throw error;
+    return data.map(toEntry);
+  },
+
   async remove(ownerId, day) {
     const { error } = await requireSupabase()
       .from(TABLE)

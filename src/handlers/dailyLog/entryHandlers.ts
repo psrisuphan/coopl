@@ -1,6 +1,6 @@
 import { entryService } from "@/containers/dailyLog";
 import type { Entry, EntryMap } from "@/models/dailyLog/Entry";
-import { withEntry, withoutDay } from "@/rules/dailyLog/entries";
+import { toEntryMap, withEntry, withoutDay } from "@/rules/dailyLog/entries";
 import type { Day } from "@/shared/lib/days";
 import type { Updater } from "@/shared/lib/updater";
 
@@ -18,6 +18,14 @@ export function createEntryHandlers({ ownerId, updateEntries, onChange }: Depend
       onChange();
       const saved = await entryService.saveEntry(ownerId, entry);
       updateEntries((entries) => withEntry(entries, saved));
+    },
+
+    async copyNote(days: Day[], note: string): Promise<number> {
+      onChange();
+      const { count, inserted, latest } = await entryService.copyNote(ownerId, days, note);
+      onChange();
+      updateEntries((entries) => latest ?? toEntryMap([...entries.values(), ...inserted]));
+      return count;
     },
 
     async remove(day: Day): Promise<void> {

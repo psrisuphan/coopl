@@ -7,5 +7,7 @@ export interface EntryRepository {
   list(ownerId: string): Promise<Entry[]>;
   /** Adds the entry, or replaces the one already on that day. */
   save(ownerId: string, entry: Entry): Promise<void>;
+  /** Inserts only missing days and returns just the new rows. */
+  insertMissing(ownerId: string, days: Day[], note: string): Promise<Entry[]>;
   remove(ownerId: string, day: Day): Promise<void>;
 }

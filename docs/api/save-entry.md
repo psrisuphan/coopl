@@ -52,3 +52,7 @@ The last save wins. There is no history, so a replaced note cannot be recovered.
 |---|---|
 | `42501` | Not signed in, or `user_id` belongs to someone else |
 | `23514` | Unknown `status` |
+
+## Copy a note to multiple days
+
+`insertMissing()` posts an array to the same endpoint. Each row contains only `user_id`, `entry_date`, `status` set to `working`, and `note`. The request uses `Prefer: resolution=ignore-duplicates,return=representation`. The unique key on owner and date protects entries saved concurrently or by an earlier attempt. The response contains only newly inserted rows. If fewer rows come back than requested, the client refreshes the owner's log to show the skipped entries.

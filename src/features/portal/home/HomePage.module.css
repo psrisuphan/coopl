@@ -130,6 +130,11 @@
   }
 }
 
+.loadError {
+  max-width: 28rem;
+  margin-top: 0.85rem;
+}
+
 .missing {
   display: flex;
   flex-wrap: wrap;

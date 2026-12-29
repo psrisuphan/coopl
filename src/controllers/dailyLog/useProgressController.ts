@@ -19,6 +19,8 @@ export function useProgressController({ id, period, workingDays }: LogOwner) {
   const progress = summarizeProgress(period, entries ?? new Map(), now, workingDays, language);
   return {
     periodText,
+    entriesFailed: state.status === "failed",
+    retryEntries: state.status === "failed" ? state.retry : undefined,
     missingDays: entries ? missingWorkdays(period, entries, now, workingDays) : [],
     progress: {
       elapsedPercent: progress.elapsedPercent,

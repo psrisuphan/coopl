@@ -25,6 +25,7 @@ const SECTION_TABS: { id: ProfileSection; icon: IconName; label: MessageKey }[] 
   { id: "internship", icon: "calendar_month", label: "account.profile.tab.internship" },
   { id: "personal", icon: "account_circle", label: "account.profile.tab.personal" },
   { id: "company", icon: "work", label: "account.profile.tab.company" },
+  { id: "contacts", icon: "group", label: "account.profile.tab.contacts" },
   { id: "education", icon: "description", label: "account.profile.tab.education" },
 ];
 

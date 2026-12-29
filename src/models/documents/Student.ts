@@ -1,3 +1,5 @@
+import type { ProfileContact } from "@/shared/models/ProfileContact";
+
 /** What we know about the student who is signed in. */
 export interface Student {
   name: string;
@@ -14,7 +16,5 @@ export interface Student {
   companyProvince?: string;
   companyPostcode?: string;
   jobPosition?: string;
-  supervisorName?: string;
-  supervisorPosition?: string;
-  advisorName?: string;
+  contacts?: ProfileContact[];
 }

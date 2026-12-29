@@ -52,7 +52,7 @@ it("shows one profile section at a time with a section menu", () => {
     profile: { ...account.profile, internshipStart: "2027-01-04", internshipEnd: "2027-01-17" },
   };
   const html = renderToStaticMarkup(createElement(ProfileDialog, { account: returning, onClose: vi.fn() }));
-  for (const tab of ["ช่วงฝึกงาน", "ข้อมูลส่วนตัว", "สถานประกอบการ", "การศึกษา"]) {
+  for (const tab of ["ช่วงฝึกงาน", "ข้อมูลส่วนตัว", "สถานประกอบการ", "ผู้เกี่ยวข้อง", "การศึกษา"]) {
     expect(html).toContain(`>${tab}<`);
   }
   expect(html).toContain('aria-label="หัวข้อโปรไฟล์"');

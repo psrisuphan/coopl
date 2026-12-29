@@ -4,13 +4,17 @@ import type { Student } from "@/models/documents/Student";
 import { formatCompanyAddress, studentName } from "@/rules/account/profileRules";
 
 export function documentStudent(profile: ProfileDetails): Student {
+  const companyAddress = formatCompanyAddress(profile) || profile.companyAddress || "";
+  const contacts = (profile.contacts ?? []).map((contact) => contact.sameAsCompanyAddress
+    ? { ...contact, address: companyAddress, postcode: profile.companyPostcode ?? "" }
+    : contact);
   return {
     name: studentName(profile),
     studentId: profile.studentId,
     company: profile.companyTh || profile.companyEn,
     companyTh: profile.companyTh,
     companyEn: profile.companyEn,
-    companyAddress: formatCompanyAddress(profile) || profile.companyAddress,
+    companyAddress,
     companyAddressNo: profile.companyAddressNo,
     companyRoad: profile.companyRoad,
     companySoi: profile.companySoi,
@@ -19,9 +23,7 @@ export function documentStudent(profile: ProfileDetails): Student {
     companyProvince: profile.companyProvince,
     companyPostcode: profile.companyPostcode,
     jobPosition: profile.jobPosition,
-    supervisorName: profile.supervisorName,
-    supervisorPosition: profile.supervisorPosition,
-    advisorName: profile.advisorName,
+    contacts,
   };
 }
 
@@ -32,8 +34,8 @@ export function logDefaults(profile: ProfileDetails): LogDetails {
     studentId: student.studentId,
     year: profile.academicYear ?? "",
     workplace: student.company ?? "",
-    supervisor: profile.supervisorName ?? "",
-    position: profile.supervisorPosition ?? "",
+    supervisor: "",
+    position: "",
     hours: profile.workingHours ?? "",
   };
 }

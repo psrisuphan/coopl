@@ -8,6 +8,7 @@ import type { InkName } from "@/models/documents/InkName";
 import type { FormPictures, Picture } from "@/models/documents/Picture";
 import type { Student } from "@/models/documents/Student";
 import { formatThaiDate } from "@/shared/lib/thaiDate";
+import { contactFieldKeys } from "./contactFill";
 import { isInkName } from "./inks";
 import { placeMark, placeText } from "./placement";
 import { layoutScoreTotals } from "./scoreTotals";
@@ -23,7 +24,7 @@ export function defaultValues(form: DocumentForm, student?: Student): FormValues
   const values: FormValues = {};
   for (const { key, studentKey } of formFields(form)) {
     const value = studentKey && student?.[studentKey];
-    if (value) values[key] = value;
+    if (typeof value === "string" && value) values[key] = value;
   }
   return values;
 }
@@ -34,6 +35,7 @@ export function clearedValues(form: DocumentForm): FormValues {
   for (const { key, studentKey } of formFields(form)) {
     if (studentKey) values[key] = "";
   }
+  for (const key of contactFieldKeys(form)) values[key] = "";
   return values;
 }
 

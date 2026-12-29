@@ -211,14 +211,23 @@
           "labelEn": "E-mail"
         }
       ],
-      "titleEn": "Coordinator"
+      "titleEn": "Coordinator",
+      "contact": {
+        "fields": {
+          "name": "co_name",
+          "position": "co_position",
+          "address": "co_address",
+          "postcode": "co_postcode",
+          "phone": "co_phone",
+          "email": "co_email"
+        }
+      }
     },
     {
       "title": "พนักงานที่ปรึกษา",
       "fields": [
         {
           "key": "ad_name",
-          "studentKey": "supervisorName",
           "label": "ชื่อพนักงานที่ปรึกษา",
           "kind": "text",
           "slots": [
@@ -233,7 +242,6 @@
         },
         {
           "key": "ad_position",
-          "studentKey": "supervisorPosition",
           "label": "ตำแหน่ง",
           "kind": "text",
           "slots": [
@@ -312,7 +320,17 @@
           "labelEn": "E-mail"
         }
       ],
-      "titleEn": "Job supervisor"
+      "titleEn": "Job supervisor",
+      "contact": {
+        "fields": {
+          "name": "ad_name",
+          "position": "ad_position",
+          "address": "ad_address",
+          "postcode": "ad_postcode",
+          "phone": "ad_phone",
+          "email": "ad_email"
+        }
+      }
     }
   ]
 }

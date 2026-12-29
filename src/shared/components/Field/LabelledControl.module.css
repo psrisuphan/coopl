@@ -26,7 +26,21 @@
 
 .control:focus {
   border-color: var(--color-accent);
-  background: var(--color-surface);
+  background-color: var(--color-surface);
+}
+
+select.control {
+  appearance: none;
+  padding-right: 2.4rem;
+  background-image: url("../../assets/icons/expand_more.svg");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 1.1rem;
+  cursor: pointer;
+}
+
+:global(html[data-theme="dark"]) select.control {
+  background-image: url("../../assets/controls/expand_more-light.svg");
 }
 
 textarea.control {

@@ -1,13 +1,20 @@
 import { logReminders } from "@/rules/documents/completeness";
 import { useMemo, useState } from "react";
 import { createDownloadHandler } from "@/handlers/documents/downloadHandler";
+import type { ContactPicker } from "@/models/documents/ContactPicker";
 import type { DownloadStatus } from "@/models/documents/DownloadStatus";
 import type { LogDetails, LogRecord, LogRow } from "@/models/documents/LogForm";
+import type { ContactFieldMap } from "@/models/documents/SectionContact";
+import { applyContact, matchingContact } from "@/rules/documents/contactFill";
 import { layoutLogForm, selectLogRows, readLogDraft } from "@/rules/documents/logForm";
 import { INKS } from "@/rules/documents/inks";
+import { contactOptionLabel } from "@/shared/lib/contacts";
 import { useLanguage } from "@/shared/i18n/languageContext";
 import { formatDateWithWeekday } from "@/shared/lib/localDate";
+import type { ProfileContact } from "@/shared/models/ProfileContact";
 import { useDraftController } from "./useDraftController";
+
+const LOG_CONTACT_FIELDS: ContactFieldMap = { name: "supervisor", position: "position" };
 
 export interface LogFormProps {
   ownerId: string;
@@ -15,10 +22,11 @@ export interface LogFormProps {
   records: LogRecord[];
   defaults: LogDetails;
   period: { start: string; end: string };
+  contacts: ProfileContact[];
 }
 
 /** Edits belong to this export only. Date keys keep them attached when the range changes. */
-export function useLogFormController({ records, defaults, period, ownerId, userId }: LogFormProps) {
+export function useLogFormController({ records, defaults, period, ownerId, userId, contacts }: LogFormProps) {
   const { language, t } = useLanguage();
   const draft = useDraftController("pt02", ownerId, userId);
   const { values, setValues, ink, setInk } = draft;
@@ -44,9 +52,30 @@ export function useLogFormController({ records, defaults, period, ownerId, userI
   const rangeError = start && end && start > end ? t("docs.log.rangeError") : undefined;
   const fileName = ["CPE-PT-02", details.studentId, rows[0]?.day, rows.at(-1)?.day]
     .filter(Boolean).join("_");
+  const contactPicker: ContactPicker | undefined = contacts.length
+    ? {
+        label: t("docs.log.supervisorContact"),
+        value: matchingContact(LOG_CONTACT_FIELDS, contacts, {
+          supervisor: details.supervisor,
+          position: details.position,
+        })?.id ?? "",
+        options: [
+          { value: "", label: t("docs.form.contactPlaceholder") },
+          ...contacts.map((contact) => ({
+            value: contact.id,
+            label: contactOptionLabel(contact),
+          })),
+        ],
+        onChange(contactId) {
+          const chosen = contacts.find((contact) => contact.id === contactId);
+          if (chosen) setValues((current) => applyContact(LOG_CONTACT_FIELDS, chosen, current));
+        },
+      }
+    : undefined;
 
   return {
     draft: draft.controls,
+    contactPicker,
     reset() {
       if (!draft.clear()) return;
       setSelected("");

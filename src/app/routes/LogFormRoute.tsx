@@ -34,6 +34,7 @@ export function LogFormRoute({ log, profile }: { log: DailyLog; profile: Profile
         records={records}
         defaults={logDefaults(profile)}
         period={{ start: profile.internshipStart, end: profile.internshipEnd }}
+        contacts={profile.contacts ?? []}
       />
     </PageBody>
   );

@@ -3,6 +3,7 @@ import type { AuthRepository } from "@/interfaces/account/AuthRepository";
 import type { ProfileRepository } from "@/interfaces/account/ProfileRepository";
 import type { Profile } from "@/models/account/Profile";
 import { createAccountService } from "@/services/account/accountService";
+import { blankContact } from "@/shared/lib/contacts";
 
 const profile: Profile = {
   id: "1",
@@ -65,7 +66,11 @@ it("never saves a profile with a problem", async () => {
 it("patches only changed fields and preserves explicit clears", async () => {
   const profiles = fakeProfiles();
   const service = createAccountService(auth, profiles);
-  const before = { ...profile, companyTh: "บริษัท", supervisorName: "สมชาย" };
+  const before = {
+    ...profile,
+    companyTh: "บริษัท",
+    contacts: [{ ...blankContact("contact-1"), name: "สมชาย", position: "หัวหน้า" }],
+  };
   await service.updateProfile("user", { ...before, companyTh: " ", semester: " 2 " }, before);
   expect(profiles.save).toHaveBeenCalledWith("user", { companyTh: "", semester: "2" });
   await service.updateProfile("user", { ...before, firstName: "ใหม่" }, before);

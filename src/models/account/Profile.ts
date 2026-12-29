@@ -1,3 +1,5 @@
+import type { ProfileContact } from "@/shared/models/ProfileContact";
+
 export const INTERNSHIP_FIELDS = [
   "companyTh",
   "companyEn",
@@ -12,11 +14,8 @@ export const INTERNSHIP_FIELDS = [
   "companyPostcode",
   "department",
   "jobPosition",
-  "supervisorName",
-  "supervisorPosition",
   "academicYear",
   "semester",
-  "advisorName",
   "workingHours",
   "workingDays",
 ] as const;
@@ -31,7 +30,11 @@ export interface ProfileDetails extends InternshipDetails {
   firstName: string;
   lastName: string;
   studentId: string;
+  /** People who sign or give information on documents. */
+  contacts?: ProfileContact[];
 }
+
+export type ProfileField = Exclude<keyof ProfileDetails, "contacts">;
 
 export interface Profile extends ProfileDetails {
   id: string;

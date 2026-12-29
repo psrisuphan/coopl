@@ -282,6 +282,48 @@ it(
   }),
 );
 
+describe("profile contacts", () => {
+  const insert = `insert into profile_contact (auth_user_id, name, position, sort_order)
+    values ($1, 'สมชาย', 'หัวหน้า', 0)`;
+
+  it("keeps each person's contacts private and prevents reassignment", asVisitor(async (visitor) => {
+    const first = await visitor.signUp("contacts-a");
+    await visitor.query(insert, [first.authId]);
+    const second = await visitor.signUp("contacts-b");
+
+    expect(await visitor.query("select name from profile_contact")).toEqual([]);
+    expect(await visitor.change("update profile_contact set name = 'changed'")).toBe(0);
+    expect(await visitor.change("delete from profile_contact")).toBe(0);
+    expect(await visitor.isRefused(insert, [first.authId])).toBe(true);
+
+    await visitor.become(first);
+    expect(await visitor.query("select name, position, same_as_company from profile_contact"))
+      .toEqual([{ name: "สมชาย", position: "หัวหน้า", same_as_company: false }]);
+    expect(await visitor.isRefused("update profile_contact set auth_user_id = $1", [second.authId]))
+      .toBe(true);
+    await visitor.becomeAnonymous();
+    expect(await visitor.isRefused("select name from profile_contact")).toBe(true);
+    expect(await visitor.isRefused(insert, [first.authId])).toBe(true);
+  }));
+
+  it("rejects invalid lengths and negative order", asVisitor(async (visitor) => {
+    const { authId } = await visitor.signUp("contacts-bad");
+    for (const [column, value] of [
+      ["name", "x".repeat(151)],
+      ["position", "x".repeat(101)],
+      ["email", "x".repeat(151)],
+      ["sort_order", -1],
+    ] as const) {
+      await visitor.query("savepoint bad_contact");
+      const sql = column === "sort_order"
+        ? "insert into profile_contact (auth_user_id, sort_order) values ($1, $2)"
+        : `insert into profile_contact (auth_user_id, ${column}) values ($1, $2)`;
+      await expect(visitor.query(sql, [authId, value])).rejects.toMatchObject({ code: "23514" });
+      await visitor.query("rollback to savepoint bad_contact");
+    }
+  }));
+});
+
 describe("account drafts", () => {
   it("isolates drafts and rejects stale saves after deletion", asVisitor(async (visitor) => {
     const owner = await visitor.signUp("draft-owner");

@@ -1,20 +1,23 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createProfileFormHandlers, type SaveStatus } from "@/handlers/account/profileFormHandlers";
 import type { SignedInAccount } from "@/models/account/Account";
-import type { ProfileDetails } from "@/models/account/Profile";
+import type { ProfileDetails, ProfileField } from "@/models/account/Profile";
 import {
   displayName,
   findProfileProblem,
+  formatCompanyAddress,
   hasChanges,
   isProfileComplete,
   MAX_LENGTHS,
   toggleWeekday,
 } from "@/rules/account/profileRules";
+import { blankContact } from "@/shared/lib/contacts";
 import { DEFAULT_WORKING_DAYS } from "@/shared/lib/days";
 import { useLanguage } from "@/shared/i18n/languageContext";
 import { shortWeekdayNames, weekdayNames } from "@/shared/lib/localDate";
+import { CONTACT_MAX_LENGTHS, type ContactField } from "@/shared/models/ProfileContact";
 
-export type ProfileSection = "internship" | "personal" | "company" | "education";
+export type ProfileSection = "internship" | "personal" | "company" | "contacts" | "education";
 
 /** State and actions of the profile form. */
 export function useProfileFormController(
@@ -30,12 +33,34 @@ export function useProfileFormController(
   const isFirstTime = !isProfileComplete(profile);
   const [hasAgreed, setHasAgreed] = useState(!isFirstTime);
   const [isReadingPolicy, setIsReadingPolicy] = useState(false);
+  const [expandedContacts, setExpandedContacts] = useState<Set<string>>(() => new Set());
+  const [pendingContactFocus, setPendingContactFocus] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!pendingContactFocus) return;
+    const frame = requestAnimationFrame(() => {
+      const card = document.querySelector<HTMLElement>(`[data-contact-id="${pendingContactFocus}"]`);
+      card?.scrollIntoView({ block: "start" });
+      card?.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true });
+      setPendingContactFocus(null);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pendingContactFocus]);
+
+  function toggleContact(id: string) {
+    setExpandedContacts((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
 
   const selected = details.workingDays ?? DEFAULT_WORKING_DAYS;
   const problem = findProfileProblem(details);
   const isSaving = status === "saving";
   const hasUnsavedChanges = !isFirstTime && hasChanges(profile, details);
-  const { change, save } = createProfileFormHandlers({
+  const { change, save, changeContacts } = createProfileFormHandlers({
     details,
     isSaving,
     updateDetails: setDetails,
@@ -46,10 +71,52 @@ export function useProfileFormController(
 
   return {
     /** Props of the control for one part of the profile. */
-    field: (key: keyof ProfileDetails) => ({
+    field: (key: ProfileField) => ({
       value: details[key] ?? "",
       onChange: (value: string) => change(key, value),
     }),
+    contacts: (details.contacts ?? []).map((contact) => ({
+      id: contact.id,
+      name: contact.name,
+      position: contact.position,
+      department: contact.department,
+      phone: contact.phone,
+      fax: contact.fax,
+      email: contact.email,
+      address: contact.address,
+      postcode: contact.postcode,
+      sameAsCompanyAddress: contact.sameAsCompanyAddress,
+      expanded: expandedContacts.has(contact.id),
+      toggle() {
+        toggleContact(contact.id);
+      },
+      change(field: ContactField, value: string) {
+        changeContacts((list) => list.map((item) =>
+          item.id === contact.id ? { ...item, [field]: value } : item));
+      },
+      changeSameAddress(value: boolean) {
+        changeContacts((list) => list.map((item) =>
+          item.id === contact.id ? { ...item, sameAsCompanyAddress: value } : item));
+      },
+      remove() {
+        changeContacts((list) => list.filter((item) => item.id !== contact.id));
+        setExpandedContacts((current) => {
+          if (!current.has(contact.id)) return current;
+          const next = new Set(current);
+          next.delete(contact.id);
+          return next;
+        });
+      },
+    })),
+    contactLimits: CONTACT_MAX_LENGTHS,
+    companyAddressText: [formatCompanyAddress(details), details.companyPostcode?.trim()]
+      .filter(Boolean).join(" "),
+    addContact() {
+      const id = crypto.randomUUID();
+      changeContacts((current) => [...current, blankContact(id)]);
+      setExpandedContacts((current) => new Set(current).add(id));
+      setPendingContactFocus(id);
+    },
     weekdays: weekdayNames(language).map((name, index) => ({
       name,
       label: shortWeekdayNames(language)[index],

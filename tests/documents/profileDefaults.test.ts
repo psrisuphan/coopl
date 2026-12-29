@@ -3,6 +3,17 @@ import type { FormId } from "@/models/documents/FormId";
 import { bundledFormRepository } from "@/repositories/documents/bundledFormRepository";
 import { clearedValues, defaultValues, layoutForm } from "@/rules/documents/formLayout";
 import { documentStudent, logDefaults } from "@/app/routes/profileDefaults";
+import type { ProfileContact } from "@/shared/models/ProfileContact";
+
+function contact(
+  id: string, name: string, position: string, extra: Partial<ProfileContact> = {},
+): ProfileContact {
+  return {
+    id, sameAsCompanyAddress: false, name, position,
+    department: "", phone: "", fax: "", email: "", address: "", postcode: "",
+    ...extra,
+  };
+}
 
 const profile = {
   internshipStart: "2026-01-01", internshipEnd: "2026-04-01",
@@ -10,13 +21,16 @@ const profile = {
   companyTh: "บริษัท ตัวอย่าง", companyEn: "Example", companyAddress: "กรุงเทพฯ",
   companyAddressNo: "12/5", companyRoad: "สุขุมวิท", companySoi: "11",
   companySubdistrict: "คลองเตย", companyDistrict: "วัฒนา", companyProvince: "กรุงเทพฯ",
-  companyPostcode: "10110", supervisorName: "สมชาย", supervisorPosition: "หัวหน้า",
+  companyPostcode: "10110",
   jobPosition: "นิสิต", academicYear: "2569", workingHours: "08:30-17:30",
-  advisorName: "อาจารย์", semester: "2", department: "ไอที",
+  semester: "2", department: "ไอที",
+  contacts: [
+    contact("c-sup", "สมชาย", "หัวหน้า", { department: "ไอที", phone: "081-111-1111" }),
+    contact("c-adv", "อาจารย์", "อาจารย์ที่ปรึกษา", { sameAsCompanyAddress: true }),
+  ],
 };
 
 const company = profile.companyTh;
-const supervisor = { supervisor_name: "สมชาย", supervisor_position: "หัวหน้า" };
 const address = {
   addr_no: "12/5", addr_road: "สุขุมวิท", addr_soi: "11",
   addr_subdistrict: "คลองเตย", addr_district: "วัฒนา", addr_province: "กรุงเทพฯ",
@@ -26,18 +40,16 @@ const expected: Record<FormId, Record<string, string>> = {
   pt01: {
     name_th: company, name_en: "Example",
     address: "12/5 สุขุมวิท 11 คลองเตย วัฒนา กรุงเทพฯ", postcode: "10110",
-    ad_name: "สมชาย", ad_position: "หัวหน้า",
   },
   pt03: { company },
   pt04: {
-    company_th: company, company_en: "Example", ...address,
-    sup_name: "สมชาย", sup_position: "หัวหน้า", job_position: "นิสิต",
+    company_th: company, company_en: "Example", ...address, job_position: "นิสิต",
   },
-  pt05: { company, ...supervisor },
-  pt06: { company, ...supervisor, ...address },
+  pt05: { company },
+  pt06: { company, ...address },
   pt07: { company },
   pt08: { company },
-  pt09: { company, advisor_name: "อาจารย์" },
+  pt09: { company },
 };
 
 for (const id of Object.keys(expected) as FormId[]) {
@@ -46,7 +58,7 @@ for (const id of Object.keys(expected) as FormId[]) {
     const cleared = clearedValues(form);
     const student = { ...documentStudent(profile), name: "สมชาย", studentId: "123" };
     const defaults = defaultValues(form, student);
-    expect(Object.keys(cleared).sort()).toEqual(Object.keys(defaults).sort());
+    expect(Object.keys(defaults).every((key) => key in cleared)).toBe(true);
     const values = { ...defaults, ...cleared };
     expect(Object.values(values).every((value) => value === "")).toBe(true);
     expect(layoutForm(form, values).texts).toEqual([]);
@@ -61,10 +73,23 @@ for (const id of Object.keys(expected) as FormId[]) {
   });
 }
 
-it("uses the supervisor position and normal hours for PT-02", () => {
+it("keeps supervisor and advisor fields for the person picker without auto-selecting", () => {
+  const student = documentStudent(profile);
+  expect(student.contacts?.[0]).toEqual(profile.contacts[0]);
+  expect(student.contacts?.[1]).toMatchObject({
+    id: "c-adv",
+    sameAsCompanyAddress: true,
+    address: "12/5 สุขุมวิท 11 คลองเตย วัฒนา กรุงเทพฯ",
+    postcode: "10110",
+  });
+  expect(defaultValues(bundledFormRepository.getForm("pt01"), student)).not.toHaveProperty("ad_name");
+  expect(defaultValues(bundledFormRepository.getForm("pt09"), student)).not.toHaveProperty("advisor_name");
+});
+
+it("keeps PT-02 supervisor blank until chosen and uses normal hours", () => {
   expect(logDefaults({ ...profile, companyTh: "" })).toEqual({
     name: "", studentId: "", year: "2569", workplace: "Example",
-    supervisor: "สมชาย", position: "หัวหน้า", hours: "08:30-17:30",
+    supervisor: "", position: "", hours: "08:30-17:30",
   });
 });
 

@@ -40,14 +40,21 @@ export function DocumentFormPage({ formId, student, ownerId }: DocumentFormPageP
       <DraftBar {...editor.draft} onDelete={() => editor.clear(false)} />
       <div className={styles.columns}>
         <form className={styles.form} onSubmit={(event) => event.preventDefault()}>
-          {editor.sections.map(({ title, rows, controls }) => {
+          {editor.sections.map(({ title, rows, controls, contact }) => {
             if (controls) {
               return controls.index === 0
                 ? <WorkPlan key="plan" editor={editor} onFocusField={showPageOf} />
                 : null;
             }
             return (
-              <FormSection key={title} title={title} rows={rows} editor={editor} onFocusField={showPageOf} />
+              <FormSection
+                key={title}
+                title={title}
+                rows={rows}
+                editor={editor}
+                onFocusField={showPageOf}
+                contact={contact}
+              />
             );
           })}
           <section className={styles.ink}>

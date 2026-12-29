@@ -291,7 +291,16 @@
           "labelEn": "Coordination with the university is delegated to"
         }
       ],
-      "titleEn": "2. General Manager / Factory Manager"
+      "titleEn": "2. General Manager / Factory Manager",
+      "contact": {
+        "fields": {
+          "name": "mgr_name",
+          "position": "mgr_position",
+          "phone": "mgr_phone",
+          "fax": "mgr_fax",
+          "email": "mgr_email"
+        }
+      }
     },
     {
       "title": "ผู้ได้รับมอบหมายให้ประสานงานแทน",
@@ -384,14 +393,23 @@
           "labelEn": "E-mail"
         }
       ],
-      "titleEn": "Delegated coordinator"
+      "titleEn": "Delegated coordinator",
+      "contact": {
+        "fields": {
+          "name": "coord_name",
+          "position": "coord_position",
+          "department": "coord_department",
+          "phone": "coord_phone",
+          "fax": "coord_fax",
+          "email": "coord_email"
+        }
+      }
     },
     {
       "title": "3. พนักงานที่ปรึกษา (Job Supervisor)",
       "fields": [
         {
           "key": "sup_name",
-          "studentKey": "supervisorName",
           "label": "ชื่อ-นามสกุล",
           "kind": "text",
           "slots": [
@@ -406,7 +424,6 @@
         },
         {
           "key": "sup_position",
-          "studentKey": "supervisorPosition",
           "label": "ตำแหน่ง",
           "kind": "text",
           "slots": [
@@ -479,7 +496,17 @@
           "labelEn": "E-mail"
         }
       ],
-      "titleEn": "3. Job supervisor"
+      "titleEn": "3. Job supervisor",
+      "contact": {
+        "fields": {
+          "name": "sup_name",
+          "position": "sup_position",
+          "department": "sup_department",
+          "phone": "sup_phone",
+          "fax": "sup_fax",
+          "email": "sup_email"
+        }
+      }
     },
     {
       "title": "4. พนักงานฝ่ายบุคคล (Humen Resource)",
@@ -572,7 +599,17 @@
           "labelEn": "E-mail"
         }
       ],
-      "titleEn": "4. Human Resources staff"
+      "titleEn": "4. Human Resources staff",
+      "contact": {
+        "fields": {
+          "name": "hr_name",
+          "position": "hr_position",
+          "department": "hr_department",
+          "phone": "hr_phone",
+          "fax": "hr_fax",
+          "email": "hr_email"
+        }
+      }
     },
     {
       "title": "5. งานที่มอบหมายนิสิต",
@@ -680,7 +717,12 @@
           "labelEn": "Date"
         }
       ],
-      "titleEn": "End of document"
+      "titleEn": "End of document",
+      "contact": {
+        "fields": {
+          "position": "signer_position"
+        }
+      }
     }
   ]
 }

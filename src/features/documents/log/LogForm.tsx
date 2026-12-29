@@ -46,6 +46,14 @@ export function LogForm(props: LogFormProps) {
                   <TextField label={t("docs.log.supervisor")} {...form.detail("supervisor")} />
                   <TextField label={t("docs.log.position")} {...form.detail("position")} />
                   <TextField label={t("docs.log.hours")} placeholder={t("docs.log.hoursPlaceholder")} {...form.detail("hours")} />
+                  {form.contactPicker && (
+                    <SelectField
+                      label={form.contactPicker.label}
+                      value={form.contactPicker.value}
+                      options={form.contactPicker.options}
+                      onChange={form.contactPicker.onChange}
+                    />
+                  )}
                 </div>
               </Panel>
               <Panel title={t("docs.log.dailyTitle")}>

@@ -54,7 +54,7 @@ export function Sidebar({ mobile }: { mobile: boolean }) {
       </nav>
       <div className={styles.preferences}>
         <PreferenceToggles />
-        <AccountCard />
+        <AccountCard onProfileClose={closeMenu} />
       </div>
     </div>
   );

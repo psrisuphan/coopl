@@ -37,7 +37,7 @@ it("shows the profile section menu in English", () => {
   const html = renderToStaticMarkup(inLanguage("en", createElement(ProfileDialog, {
     account, onClose: vi.fn(),
   })));
-  for (const tab of ["Internship", "Personal", "Company", "Education"]) {
+  for (const tab of ["Internship", "Personal", "Company", "Contacts", "Education"]) {
     expect(html).toContain(`>${tab}<`);
   }
   expect(html).toContain('aria-label="Profile sections"');

@@ -24,6 +24,7 @@ export type IconName =
   | "expand_more"
   | "flag"
   | "format_list_numbered"
+  | "group"
   | "home"
   | "inbox"
   | "ink_eraser"

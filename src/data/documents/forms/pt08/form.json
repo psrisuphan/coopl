@@ -109,7 +109,17 @@
           "labelEn": "Department"
         }
       ],
-      "titleEn": "General information"
+      "titleEn": "General information",
+      "contact": {
+        "fields": {
+          "name": "evaluator_name",
+          "position": [
+            "evaluator_position",
+            "signer_position"
+          ],
+          "department": "evaluator_department"
+        }
+      }
     },
     {
       "title": "หัวข้อรายงาน (Report title)",

@@ -7,7 +7,7 @@ import { ProfileDialog } from "../profile/ProfileDialog";
 import styles from "./AccountCard.module.css";
 
 /** Who is signed in, at the bottom of the sidebar. */
-export function AccountCard() {
+export function AccountCard({ onProfileClose }: { onProfileClose?: () => void } = {}) {
   const { account, accountName, isEditing, openProfile, closeProfile } =
     useAccountCardController();
   const { t } = useLanguage();
@@ -62,7 +62,16 @@ export function AccountCard() {
               {t("account.signOut")}
             </button>
           </div>
-          {isEditing && <ProfileDialog key={account.profile.id} account={account} onClose={closeProfile} />}
+          {isEditing && (
+            <ProfileDialog
+              key={account.profile.id}
+              account={account}
+              onClose={() => {
+                closeProfile();
+                onProfileClose?.();
+              }}
+            />
+          )}
         </>
       );
   }

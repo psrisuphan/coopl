@@ -1,5 +1,6 @@
-import type { ProfileDetails } from "@/models/account/Profile";
+import type { ProfileDetails, ProfileField } from "@/models/account/Profile";
 import type { Updater } from "@/shared/lib/updater";
+import type { ProfileContact } from "@/shared/models/ProfileContact";
 
 export type SaveStatus = "idle" | "saving" | "failed";
 
@@ -17,9 +18,15 @@ export function createProfileFormHandlers(dependencies: Dependencies) {
   const { details, updateDetails, setStatus, saveProfile, onSaved } = dependencies;
 
   return {
-    change(key: keyof ProfileDetails, value: string) {
+    change(key: ProfileField, value: string) {
       if (dependencies.isSaving) return;
       updateDetails((current) => ({ ...current, [key]: value }));
+      setStatus("idle");
+    },
+
+    changeContacts(update: (contacts: ProfileContact[]) => ProfileContact[]) {
+      if (dependencies.isSaving) return;
+      updateDetails((current) => ({ ...current, contacts: update(current.contacts ?? []) }));
       setStatus("idle");
     },
 

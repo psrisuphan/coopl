@@ -1,5 +1,6 @@
 import { INTERNSHIP_FIELDS, type InternshipDetails, type Profile, type ProfileDetails } from "@/models/account/Profile";
 import type { ProfileProblem } from "@/models/account/ProfileProblem";
+import { tidyContacts } from "@/shared/lib/contacts";
 import { DEFAULT_WORKING_DAYS } from "@/shared/lib/days";
 
 /** Longest text allowed in each personal detail. */
@@ -69,6 +70,7 @@ export function tidyDetails(details: ProfileDetails): ProfileDetails {
       INTERNSHIP_FIELDS.filter((key) => details[key] !== undefined)
         .map((key) => [key, details[key]?.trim()]),
     ),
+    ...(details.contacts !== undefined && { contacts: tidyContacts(details.contacts) }),
   };
 }
 
@@ -77,9 +79,15 @@ export function profileChanges(before: ProfileDetails, after: ProfileDetails): P
   const original = tidyDetails(before);
   original.workingDays ??= DEFAULT_WORKING_DAYS;
   const edited = tidyDetails(after);
-  const changes = Object.fromEntries(
-    Object.entries(edited).filter(([key, value]) => (original[key as keyof ProfileDetails] ?? "") !== value),
+  const { contacts: originalContacts, ...oldFields } = original;
+  const { contacts: editedContacts, ...newFields } = edited as Omit<ProfileDetails, "contacts"> & { contacts?: ProfileDetails["contacts"] };
+  const changes: Partial<ProfileDetails> = Object.fromEntries(
+    Object.entries(newFields).filter(([key, value]) => (oldFields[key as keyof typeof oldFields] ?? "") !== value),
   );
+  if (after.contacts !== undefined
+    && JSON.stringify(originalContacts ?? []) !== JSON.stringify(editedContacts ?? [])) {
+    changes.contacts = editedContacts ?? [];
+  }
   // Once structured address parts are edited, drop the legacy free-text address.
   const addressEdited = COMPANY_ADDRESS_FIELDS.some((key) => original[key] !== edited[key]);
   if (addressEdited && original.companyAddress) changes.companyAddress = "";

@@ -15,7 +15,7 @@ A web app for filling in a department's internship documents and keeping a daily
 - **Internship documents:** fill in forms CPE-PT-01 and CPE-PT-03 to 09 with a live preview, then download a PDF. PT-04 and PT-06 fill company address parts from the profile, PT-05 work plan rows can be reordered by dragging, and a collapsible checklist highlights missing details before download. No account is needed, and what you type into a form never leaves your device unless you enable account sync.
 - **Document tracker:** track submission status and optional deadlines for all nine forms, grouped by internship stage. Signed-in students sync tracker changes with their account, and upcoming or overdue deadlines appear on the home page.
 - **Drafts:** edits autosave in the current tab. You can keep a draft on this device, or opt in per form to sync it with your account. Cloud drafts use revisions so a stale device reloads or asks before replacing newer work, and failed saves can be retried.
-- **Getting started:** first sign-in asks only for internship dates and the privacy notice, so you can start logging immediately. Optional profile sections cover student, company, supervisor, advisor and working details. Monday through Friday is the default schedule, excluding Thai public holidays, and can be changed at any time.
+- **Getting started:** first sign-in asks only for internship dates and the privacy notice, so you can start logging immediately. Optional profile sections cover student, company, contacts (supervisors, coordinators and other people on documents) and working details. Monday through Friday is the default schedule, excluding Thai public holidays, and can be changed at any time.
 
 ## Screens
 

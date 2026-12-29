@@ -103,7 +103,6 @@
       "fields": [
         {
           "key": "advisor_name",
-          "studentKey": "advisorName",
           "label": "ชื่ออาจารย์ที่ปรึกษาสหกิจศึกษา (ในวงเล็บใต้ลายเซ็น)",
           "kind": "text",
           "slots": [
@@ -160,7 +159,12 @@
           "labelEn": "Date received (for staff)"
         }
       ],
-      "titleEn": "End of document"
+      "titleEn": "End of document",
+      "contact": {
+        "fields": {
+          "name": "advisor_name"
+        }
+      }
     }
   ]
 }

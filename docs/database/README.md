@@ -8,6 +8,7 @@ PostgreSQL, hosted by Supabase. The browser connects through the Data API, so pe
 | [`day_entry`](day_entry.md) | One row per recorded day |
 | [`document_draft`](document_draft.md) | Optional synced draft per account and document |
 | [`document_submission`](document_submission.md) | Status and optional deadline per account and document |
+| [`profile_contact`](profile_contact.md) | People who sign or give information on documents |
 
 ## Relationships
 
@@ -16,6 +17,7 @@ erDiagram
   AUTH_USERS |o--o| APP_USER : "auth_user_id"
   AUTH_USERS ||--o{ DOCUMENT_DRAFT : "auth_user_id"
   AUTH_USERS ||--o{ DOCUMENT_SUBMISSION : "auth_user_id"
+  AUTH_USERS ||--o{ PROFILE_CONTACT : "auth_user_id"
   APP_USER ||--o{ DAY_ENTRY : "user_id"
 ```
 
@@ -53,8 +55,9 @@ Supabase may suggest granting access to `anon` when a request is refused. Do not
 | `008_company_address_and_daily_details.sql` | Adds six PT-04 address fields and optional daily times and issues for PT-02 |
 | `009_document_submissions.sql` | Adds owner-only submission tracking across devices |
 | `010_document_drafts.sql` | Adds owner-only synced document drafts with revisions |
+| `011_profile_contacts.sql` | Adds owner-only profile contacts and copies the old supervisor and advisor |
 
-Never edit a migration that production has already run; add a new file. Apply through 010 before deploying cloud draft sync.
+Never edit a migration that production has already run; add a new file. Apply through 011 before deploying profile contacts.
 
 ## Tests
 

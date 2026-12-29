@@ -24,11 +24,11 @@ One row per user: the linked Google account and the internship profile.
 | `company_postcode` | `text` | Yes | | Company postal code |
 | `department` | `text` | Yes | | Student department at work |
 | `job_position` | `text` | Yes | | Student position |
-| `supervisor_name` | `text` | Yes | | Workplace supervisor |
-| `supervisor_position` | `text` | Yes | | Workplace supervisor position |
+| `supervisor_name` | `text` | Yes | | Legacy workplace supervisor, copied to `profile_contact` |
+| `supervisor_position` | `text` | Yes | | Legacy workplace supervisor position, copied to `profile_contact` |
 | `academic_year` | `text` | Yes | | Academic year (B.E.) |
 | `semester` | `text` | Yes | | Semester |
-| `advisor_name` | `text` | Yes | | University advisor |
+| `advisor_name` | `text` | Yes | | Legacy university advisor, copied to `profile_contact` |
 | `working_hours` | `text` | Yes | | Normal hours, e.g. 08:30-17:30 |
 | `working_days` | `text` | Yes | | Confirmed weekday digits, Sunday 0 through Saturday 6. Null uses Monday–Friday |
 | `company_address_no` | `text` | Yes | | PT-04 เลขที่ |

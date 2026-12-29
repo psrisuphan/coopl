@@ -17,6 +17,11 @@ const profile = {
 
 const company = profile.companyTh;
 const supervisor = { supervisor_name: "สมชาย", supervisor_position: "หัวหน้า" };
+const address = {
+  addr_no: "12/5", addr_road: "สุขุมวิท", addr_soi: "11",
+  addr_subdistrict: "คลองเตย", addr_district: "วัฒนา", addr_province: "กรุงเทพฯ",
+  addr_postcode: "10110",
+};
 const expected: Record<FormId, Record<string, string>> = {
   pt01: {
     name_th: company, name_en: "Example", address: "กรุงเทพฯ", postcode: "10110",
@@ -24,13 +29,11 @@ const expected: Record<FormId, Record<string, string>> = {
   },
   pt03: { company },
   pt04: {
-    company_th: company, company_en: "Example", addr_postcode: "10110",
-    addr_no: "12/5", addr_road: "สุขุมวิท", addr_soi: "11",
-    addr_subdistrict: "คลองเตย", addr_district: "วัฒนา", addr_province: "กรุงเทพฯ",
+    company_th: company, company_en: "Example", ...address,
     sup_name: "สมชาย", sup_position: "หัวหน้า", job_position: "นิสิต",
   },
   pt05: { company, ...supervisor },
-  pt06: { company, ...supervisor, addr_postcode: "10110" },
+  pt06: { company, ...supervisor, ...address },
   pt07: { company },
   pt08: { company },
   pt09: { company, advisor_name: "อาจารย์" },
@@ -64,10 +67,21 @@ it("uses the supervisor position and normal hours for PT-02", () => {
   });
 });
 
-it("leaves unknown PT-04 parts blank even with a saved free-text address", () => {
+it.each(["pt04", "pt06"] as const)("leaves unknown %s parts blank even with a saved free-text address", id => {
   const student = documentStudent({ ...profile, companySoi: "", companyRoad: undefined });
-  const values = defaultValues(bundledFormRepository.getForm("pt04"), student);
+  const values = defaultValues(bundledFormRepository.getForm(id), student);
   expect(values).not.toHaveProperty("addr_soi");
   expect(values).not.toHaveProperty("addr_road");
   expect(values.addr_postcode).toBe("10110");
+});
+
+it("keeps PT-06 address edits and explicit clears separate from the PT-04 defaults", () => {
+  const student = documentStudent(profile);
+  const form = bundledFormRepository.getForm("pt06");
+  const edited = { ...defaultValues(form, student), addr_soi: "", addr_road: "พระราม 4" };
+  const { texts, problems } = layoutForm(form, edited);
+  expect(problems).toEqual({});
+  expect(texts.map(text => text.text)).toContain("พระราม 4");
+  expect(texts.map(text => text.text)).not.toContain("11");
+  expect(defaultValues(bundledFormRepository.getForm("pt04"), student)).toMatchObject(address);
 });

@@ -78,7 +78,7 @@ export function ProfileForm({ form, focusCompany }: ProfileFormProps) {
             <TextField label="ชื่อสถานประกอบการ (อังกฤษ)" maxLength={200} {...field("companyEn")} />
             <TextField label="ที่อยู่สถานประกอบการ" maxLength={500} {...field("companyAddress")} />
             <details className={styles.address}>
-              <summary>รายละเอียดที่อยู่สำหรับ PT-04</summary>
+              <summary>รายละเอียดที่อยู่สำหรับ PT-04 และ PT-06</summary>
               <div className={styles.details}>
                 <FieldRow>
                   <TextField label="เลขที่" maxLength={100} {...field("companyAddressNo")} />

@@ -1,7 +1,12 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
 
-/** Opens a <dialog> over the page as soon as it is rendered. */
-export function useDialog() {
+interface DialogOptions {
+  busy: boolean;
+  onClose: () => void;
+}
+
+/** Opens a <dialog> over the page and closes it from the backdrop. */
+export function useDialog({ busy, onClose }: DialogOptions) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -14,5 +19,15 @@ export function useDialog() {
     firstInput?.scrollIntoView({ block: "center" });
   }, []);
 
-  return dialogRef;
+  function onClick(event: MouseEvent<HTMLDialogElement>) {
+    if (busy || event.target !== event.currentTarget) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const outside = event.clientX < rect.left
+      || event.clientX > rect.right
+      || event.clientY < rect.top
+      || event.clientY > rect.bottom;
+    if (outside) onClose();
+  }
+
+  return { dialogRef, onClick };
 }

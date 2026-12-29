@@ -13,18 +13,19 @@ interface DialogProps {
   wide?: boolean;
 }
 
-/** A window over the page. Escape and the close button dismiss it. */
+/** A window over the page. Escape, its close button and a click outside dismiss it. */
 export function Dialog({ title, onClose, children, busy = false, wide = false }: DialogProps) {
-  const dialogRef = useDialog();
+  const dialog = useDialog({ busy, onClose });
   const titleId = useId();
   const { t } = useLanguage();
 
   return (
     <dialog
-      ref={dialogRef}
+      ref={dialog.dialogRef}
       className={`${styles.dialog} ${wide ? styles.wide : ""}`}
       aria-labelledby={titleId}
       onClose={onClose}
+      onClick={dialog.onClick}
       onCancel={(event) => { if (busy) event.preventDefault(); }}
     >
       <header className={styles.header}>

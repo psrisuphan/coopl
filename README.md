@@ -1,12 +1,14 @@
 # coopl
 
+**English** | [ไทย](README.th.md)
+
 [![Site](https://github.com/psrisuphan/coopl/actions/workflows/site.yml/badge.svg)](https://github.com/psrisuphan/coopl/actions/workflows/site.yml)
 
-A web app for filling in a department's internship documents and keeping a daily internship log. It runs entirely in the browser, and the interface is in Thai.
+A web app for filling in a department's internship documents and keeping a daily internship log. It runs entirely in the browser, and the interface is available in Thai and English.
 
 **Live site:** https://psrisuphan.github.io/coopl/
 
-![Welcome page of coopl](docs/images/welcome.png)
+![Welcome page of coopl](docs/images/en/welcome.png)
 
 ## Features
 
@@ -21,11 +23,11 @@ A web app for filling in a department's internship documents and keeping a daily
 
 | Home dashboard | Daily log calendar |
 | --- | --- |
-| ![Home dashboard with progress, missing-day reminder and document deadlines](docs/images/home.png) | ![Daily log calendar with status counts and recorded entries](docs/images/calendar.png) |
+| ![Home dashboard with progress, missing-day reminder and document deadlines](docs/images/en/home.png) | ![Daily log calendar with status counts and recorded entries](docs/images/en/calendar.png) |
 
 | Document tracker | Document editor |
 | --- | --- |
-| ![Document tracker grouped by internship stage with statuses and deadlines](docs/images/documents.png) | ![CPE-PT-04 editor with live preview and review checklist](docs/images/editor.png) |
+| ![Document tracker grouped by internship stage with statuses and deadlines](docs/images/en/documents.png) | ![CPE-PT-04 editor with live preview and review checklist](docs/images/en/editor.png) |
 
 ## Tech stack
 

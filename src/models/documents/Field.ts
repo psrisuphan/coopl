@@ -9,6 +9,7 @@ export type FieldKind = "text" | "textarea" | "date" | "choice" | "select" | "in
 export interface Field {
   key: string;
   label: string;
+  labelEn?: string;
   kind: FieldKind;
   /** Long text continues from one slot to the next. */
   slots: Slot[];

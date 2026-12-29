@@ -31,7 +31,8 @@
             "x0": 204.5,
             "x1": 341.9,
             "baseline": 305.6
-          }
+          },
+          "labelEn": "Student full name"
         },
         {
           "key": "student_id",
@@ -46,7 +47,8 @@
             }
           ],
           "inline": true,
-          "studentKey": "studentId"
+          "studentKey": "studentId",
+          "labelEn": "Student ID"
         },
         {
           "key": "company",
@@ -60,9 +62,11 @@
               "x1": 509.2,
               "baseline": 209.3
             }
-          ]
+          ],
+          "labelEn": "Internship workplace (company)"
         }
-      ]
+      ],
+      "titleEn": "Respondent"
     },
     {
       "title": "หัวข้องานที่ 1",
@@ -78,7 +82,8 @@
               "x1": 386.9,
               "baseline": 308.6
             }
-          ]
+          ],
+          "labelEn": "Task topic"
         },
         {
           "key": "start_1",
@@ -88,97 +93,121 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "Start week"
         },
         {
           "key": "end_1",
@@ -189,99 +218,124 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "End week"
         }
-      ]
+      ],
+      "titleEn": "Task topic 1"
     },
     {
       "title": "หัวข้องานที่ 2",
@@ -297,7 +351,8 @@
               "x1": 386.9,
               "baseline": 334.5
             }
-          ]
+          ],
+          "labelEn": "Task topic"
         },
         {
           "key": "start_2",
@@ -307,97 +362,121 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "Start week"
         },
         {
           "key": "end_2",
@@ -408,99 +487,124 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "End week"
         }
-      ]
+      ],
+      "titleEn": "Task topic 2"
     },
     {
       "title": "หัวข้องานที่ 3",
@@ -516,7 +620,8 @@
               "x1": 386.9,
               "baseline": 360.5
             }
-          ]
+          ],
+          "labelEn": "Task topic"
         },
         {
           "key": "start_3",
@@ -526,97 +631,121 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "Start week"
         },
         {
           "key": "end_3",
@@ -627,99 +756,124 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "End week"
         }
-      ]
+      ],
+      "titleEn": "Task topic 3"
     },
     {
       "title": "หัวข้องานที่ 4",
@@ -735,7 +889,8 @@
               "x1": 386.9,
               "baseline": 386.4
             }
-          ]
+          ],
+          "labelEn": "Task topic"
         },
         {
           "key": "start_4",
@@ -745,97 +900,121 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "Start week"
         },
         {
           "key": "end_4",
@@ -846,99 +1025,124 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "End week"
         }
-      ]
+      ],
+      "titleEn": "Task topic 4"
     },
     {
       "title": "หัวข้องานที่ 5",
@@ -954,7 +1158,8 @@
               "x1": 386.9,
               "baseline": 412.4
             }
-          ]
+          ],
+          "labelEn": "Task topic"
         },
         {
           "key": "start_5",
@@ -964,97 +1169,121 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "Start week"
         },
         {
           "key": "end_5",
@@ -1065,99 +1294,124 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "End week"
         }
-      ]
+      ],
+      "titleEn": "Task topic 5"
     },
     {
       "title": "หัวข้องานที่ 6",
@@ -1173,7 +1427,8 @@
               "x1": 386.9,
               "baseline": 438.3
             }
-          ]
+          ],
+          "labelEn": "Task topic"
         },
         {
           "key": "start_6",
@@ -1183,97 +1438,121 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "Start week"
         },
         {
           "key": "end_6",
@@ -1284,99 +1563,124 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "End week"
         }
-      ]
+      ],
+      "titleEn": "Task topic 6"
     },
     {
       "title": "หัวข้องานที่ 7",
@@ -1392,7 +1696,8 @@
               "x1": 386.9,
               "baseline": 464.3
             }
-          ]
+          ],
+          "labelEn": "Task topic"
         },
         {
           "key": "start_7",
@@ -1402,97 +1707,121 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "Start week"
         },
         {
           "key": "end_7",
@@ -1503,99 +1832,124 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "End week"
         }
-      ]
+      ],
+      "titleEn": "Task topic 7"
     },
     {
       "title": "หัวข้องานที่ 8",
@@ -1611,7 +1965,8 @@
               "x1": 386.9,
               "baseline": 490.2
             }
-          ]
+          ],
+          "labelEn": "Task topic"
         },
         {
           "key": "start_8",
@@ -1621,97 +1976,121 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "Start week"
         },
         {
           "key": "end_8",
@@ -1722,99 +2101,124 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "End week"
         }
-      ]
+      ],
+      "titleEn": "Task topic 8"
     },
     {
       "title": "หัวข้องานที่ 9",
@@ -1830,7 +2234,8 @@
               "x1": 386.9,
               "baseline": 516.2
             }
-          ]
+          ],
+          "labelEn": "Task topic"
         },
         {
           "key": "start_9",
@@ -1840,97 +2245,121 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "Start week"
         },
         {
           "key": "end_9",
@@ -1941,99 +2370,124 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "End week"
         }
-      ]
+      ],
+      "titleEn": "Task topic 9"
     },
     {
       "title": "หัวข้องานที่ 10",
@@ -2049,7 +2503,8 @@
               "x1": 386.9,
               "baseline": 138.6
             }
-          ]
+          ],
+          "labelEn": "Task topic"
         },
         {
           "key": "start_10",
@@ -2059,97 +2514,121 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "Start week"
         },
         {
           "key": "end_10",
@@ -2160,99 +2639,124 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "End week"
         }
-      ]
+      ],
+      "titleEn": "Task topic 10"
     },
     {
       "title": "หัวข้องานที่ 11",
@@ -2268,7 +2772,8 @@
               "x1": 386.9,
               "baseline": 162.5
             }
-          ]
+          ],
+          "labelEn": "Task topic"
         },
         {
           "key": "start_11",
@@ -2278,97 +2783,121 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "Start week"
         },
         {
           "key": "end_11",
@@ -2379,99 +2908,124 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "End week"
         }
-      ]
+      ],
+      "titleEn": "Task topic 11"
     },
     {
       "title": "หัวข้องานที่ 12",
@@ -2487,7 +3041,8 @@
               "x1": 386.9,
               "baseline": 186.5
             }
-          ]
+          ],
+          "labelEn": "Task topic"
         },
         {
           "key": "start_12",
@@ -2497,97 +3052,121 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "Start week"
         },
         {
           "key": "end_12",
@@ -2598,99 +3177,124 @@
           "options": [
             {
               "value": "",
-              "label": "ไม่ระบุ"
+              "label": "ไม่ระบุ",
+              "labelEn": "Not specified"
             },
             {
               "value": "0",
-              "label": "พ.ย. สัปดาห์ที่ 1"
+              "label": "พ.ย. สัปดาห์ที่ 1",
+              "labelEn": "Nov, week 1"
             },
             {
               "value": "1",
-              "label": "พ.ย. สัปดาห์ที่ 2"
+              "label": "พ.ย. สัปดาห์ที่ 2",
+              "labelEn": "Nov, week 2"
             },
             {
               "value": "2",
-              "label": "พ.ย. สัปดาห์ที่ 3"
+              "label": "พ.ย. สัปดาห์ที่ 3",
+              "labelEn": "Nov, week 3"
             },
             {
               "value": "3",
-              "label": "พ.ย. สัปดาห์ที่ 4"
+              "label": "พ.ย. สัปดาห์ที่ 4",
+              "labelEn": "Nov, week 4"
             },
             {
               "value": "4",
-              "label": "ธ.ค. สัปดาห์ที่ 1"
+              "label": "ธ.ค. สัปดาห์ที่ 1",
+              "labelEn": "Dec, week 1"
             },
             {
               "value": "5",
-              "label": "ธ.ค. สัปดาห์ที่ 2"
+              "label": "ธ.ค. สัปดาห์ที่ 2",
+              "labelEn": "Dec, week 2"
             },
             {
               "value": "6",
-              "label": "ธ.ค. สัปดาห์ที่ 3"
+              "label": "ธ.ค. สัปดาห์ที่ 3",
+              "labelEn": "Dec, week 3"
             },
             {
               "value": "7",
-              "label": "ธ.ค. สัปดาห์ที่ 4"
+              "label": "ธ.ค. สัปดาห์ที่ 4",
+              "labelEn": "Dec, week 4"
             },
             {
               "value": "8",
-              "label": "ธ.ค. สัปดาห์ที่ 5"
+              "label": "ธ.ค. สัปดาห์ที่ 5",
+              "labelEn": "Dec, week 5"
             },
             {
               "value": "9",
-              "label": "ม.ค. สัปดาห์ที่ 1"
+              "label": "ม.ค. สัปดาห์ที่ 1",
+              "labelEn": "Jan, week 1"
             },
             {
               "value": "10",
-              "label": "ม.ค. สัปดาห์ที่ 2"
+              "label": "ม.ค. สัปดาห์ที่ 2",
+              "labelEn": "Jan, week 2"
             },
             {
               "value": "11",
-              "label": "ม.ค. สัปดาห์ที่ 3"
+              "label": "ม.ค. สัปดาห์ที่ 3",
+              "labelEn": "Jan, week 3"
             },
             {
               "value": "12",
-              "label": "ม.ค. สัปดาห์ที่ 4"
+              "label": "ม.ค. สัปดาห์ที่ 4",
+              "labelEn": "Jan, week 4"
             },
             {
               "value": "13",
-              "label": "ก.พ. สัปดาห์ที่ 1"
+              "label": "ก.พ. สัปดาห์ที่ 1",
+              "labelEn": "Feb, week 1"
             },
             {
               "value": "14",
-              "label": "ก.พ. สัปดาห์ที่ 2"
+              "label": "ก.พ. สัปดาห์ที่ 2",
+              "labelEn": "Feb, week 2"
             },
             {
               "value": "15",
-              "label": "ก.พ. สัปดาห์ที่ 3"
+              "label": "ก.พ. สัปดาห์ที่ 3",
+              "labelEn": "Feb, week 3"
             },
             {
               "value": "16",
-              "label": "ก.พ. สัปดาห์ที่ 4"
+              "label": "ก.พ. สัปดาห์ที่ 4",
+              "labelEn": "Feb, week 4"
             },
             {
               "value": "17",
-              "label": "มี.ค. สัปดาห์ที่ 1"
+              "label": "มี.ค. สัปดาห์ที่ 1",
+              "labelEn": "Mar, week 1"
             },
             {
               "value": "18",
-              "label": "มี.ค. สัปดาห์ที่ 2"
+              "label": "มี.ค. สัปดาห์ที่ 2",
+              "labelEn": "Mar, week 2"
             },
             {
               "value": "19",
-              "label": "มี.ค. สัปดาห์ที่ 3"
+              "label": "มี.ค. สัปดาห์ที่ 3",
+              "labelEn": "Mar, week 3"
             },
             {
               "value": "20",
-              "label": "มี.ค. สัปดาห์ที่ 4"
+              "label": "มี.ค. สัปดาห์ที่ 4",
+              "labelEn": "Mar, week 4"
             },
             {
               "value": "21",
-              "label": "มี.ค. สัปดาห์ที่ 5"
+              "label": "มี.ค. สัปดาห์ที่ 5",
+              "labelEn": "Mar, week 5"
             }
-          ]
+          ],
+          "labelEn": "End week"
         }
-      ]
+      ],
+      "titleEn": "Task topic 12"
     },
     {
       "title": "ท้ายเอกสาร",
@@ -2708,7 +3312,8 @@
               "baseline": 305.9
             }
           ],
-          "centred": true
+          "centred": true,
+          "labelEn": "Job supervisor name (in brackets below signature)"
         },
         {
           "key": "supervisor_position",
@@ -2722,7 +3327,8 @@
               "x1": 699.8,
               "baseline": 330.9
             }
-          ]
+          ],
+          "labelEn": "Position (job supervisor)"
         },
         {
           "key": "sign_date",
@@ -2735,9 +3341,11 @@
               "x1": 352.6,
               "baseline": 330.6
             }
-          ]
+          ],
+          "labelEn": "Date (student)"
         }
-      ]
+      ],
+      "titleEn": "End of document"
     }
   ],
   "workPlan": [

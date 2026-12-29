@@ -3,26 +3,28 @@ import type { DocumentEditor } from "@/controllers/documents/useDocumentFormCont
 import { Button } from "@/shared/components/Button/Button";
 import { TextField } from "@/shared/components/Field/TextField";
 import { Notice } from "@/shared/components/Notice/Notice";
+import { useLanguage } from "@/shared/i18n/languageContext";
 import styles from "./DownloadPanel.module.css";
 
 /** What is filled in, what will be missing, and the download itself. */
 export function DownloadPanel({ editor }: { editor: DocumentEditor }) {
   const { progress, missingFields, isDownloading } = editor;
+  const { t } = useLanguage();
 
   return (
     <div className={styles.panel}>
       <p className={styles.progress}>
-        กรอกแล้ว {progress.filled}/{progress.total} ช่อง
+        {t("docs.form.progress", { filled: progress.filled, total: progress.total })}
       </p>
       <DownloadReview reminders={editor.reminders} />
-      {missingFields && <Notice tone="warning">ข้อมูลในช่องเหล่านี้จะไม่แสดงใน PDF: {missingFields}</Notice>}
+      {missingFields && <Notice tone="warning">{t("docs.form.missing", { fields: missingFields })}</Notice>}
       {editor.hasDownloadFailed && (
-        <Notice tone="error">สร้างไฟล์ PDF ไม่สำเร็จ กรุณาลองอีกครั้ง</Notice>
+        <Notice tone="error">{t("docs.form.downloadFailed")}</Notice>
       )}
       <div className={styles.download}>
-        <TextField label="ชื่อไฟล์" value={editor.fileName} onChange={editor.setFileName} />
+        <TextField label={t("docs.form.fileName")} value={editor.fileName} onChange={editor.setFileName} />
         <Button icon="download" disabled={isDownloading} onClick={editor.download}>
-          {isDownloading ? "กำลังสร้างไฟล์…" : "ดาวน์โหลด PDF"}
+          {isDownloading ? t("docs.form.building") : t("docs.form.download")}
         </Button>
       </div>
     </div>

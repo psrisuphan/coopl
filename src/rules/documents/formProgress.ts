@@ -3,7 +3,10 @@ import type { Field } from "@/models/documents/Field";
 import type { FieldProblems } from "@/models/documents/FieldProblem";
 import type { FormValues } from "@/models/documents/FormValues";
 import type { FormPictures } from "@/models/documents/Picture";
+import type { Language } from "@/shared/i18n/Language";
+import { translate } from "@/shared/i18n/translate";
 import { formFields } from "./formLayout";
+import { fieldLabel, sectionTitle } from "./localize";
 import { isSeparator } from "./workPlan";
 
 /** Colours and week choices are optional settings, not blanks to fill in. */
@@ -25,13 +28,17 @@ export function countFilled(form: DocumentForm, values: FormValues, pictures: Fo
 const MAX_NAMES = 3;
 
 /** Names of the fields that were left off the document, with their section. */
-export function describeProblems(form: DocumentForm, problems: FieldProblems): string {
-  const names = form.sections.flatMap(({ title, fields }) =>
-    fields.filter(({ key }) => problems[key]).map(({ label }) => `${title} › ${label}`),
+export function describeProblems(form: DocumentForm, problems: FieldProblems, language: Language = "th"): string {
+  const names = form.sections.flatMap((section) =>
+    section.fields
+      .filter(({ key }) => problems[key])
+      .map((field) => `${sectionTitle(section, language)} › ${fieldLabel(field, language)}`),
   );
   const hiddenCount = names.length - MAX_NAMES;
   const shown = names.slice(0, MAX_NAMES).join(", ");
-  return hiddenCount > 0 ? `${shown} และอีก ${hiddenCount} ช่อง` : shown;
+  return hiddenCount > 0
+    ? `${shown}${translate(language, "docs.problem.more", { count: hiddenCount })}`
+    : shown;
 }
 
 /** Fields as they appear on screen: an `inline` field joins the row before it. */

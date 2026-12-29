@@ -31,7 +31,8 @@
             "x0": 109.4,
             "x1": 246.8,
             "baseline": 585.0
-          }
+          },
+          "labelEn": "Student full name"
         },
         {
           "key": "student_id",
@@ -46,7 +47,8 @@
             }
           ],
           "inline": true,
-          "studentKey": "studentId"
+          "studentKey": "studentId",
+          "labelEn": "Student ID"
         },
         {
           "key": "company",
@@ -66,9 +68,11 @@
               "x1": 547.4,
               "baseline": 515.3
             }
-          ]
+          ],
+          "labelEn": "Internship workplace (company)"
         }
-      ]
+      ],
+      "titleEn": "Respondent"
     },
     {
       "title": "ที่อยู่สถานประกอบการ",
@@ -85,7 +89,8 @@
               "x1": 173.4,
               "baseline": 535.1
             }
-          ]
+          ],
+          "labelEn": "House number"
         },
         {
           "key": "addr_road",
@@ -100,7 +105,8 @@
               "baseline": 535.1
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Road"
         },
         {
           "key": "addr_soi",
@@ -114,7 +120,8 @@
               "x1": 409.2,
               "baseline": 535.1
             }
-          ]
+          ],
+          "labelEn": "Soi"
         },
         {
           "key": "addr_subdistrict",
@@ -129,7 +136,8 @@
               "baseline": 535.1
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Subdistrict"
         },
         {
           "key": "addr_district",
@@ -143,7 +151,8 @@
               "x1": 263.6,
               "baseline": 555.1
             }
-          ]
+          ],
+          "labelEn": "District"
         },
         {
           "key": "addr_province",
@@ -158,7 +167,8 @@
               "baseline": 555.1
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Province"
         },
         {
           "key": "addr_postcode",
@@ -173,7 +183,8 @@
               "baseline": 555.1
             }
           ],
-          "maxChars": 5
+          "maxChars": 5,
+          "labelEn": "Postcode"
         },
         {
           "key": "addr_phone",
@@ -187,7 +198,8 @@
               "baseline": 575.1
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Telephone"
         },
         {
           "key": "addr_fax",
@@ -200,9 +212,11 @@
               "x1": 452.0,
               "baseline": 575.1
             }
-          ]
+          ],
+          "labelEn": "Fax"
         }
-      ]
+      ],
+      "titleEn": "Company address"
     },
     {
       "title": "1. หัวข้อรายงาน (Report Title)",
@@ -224,7 +238,8 @@
               "x1": 544.0,
               "baseline": 688.6
             }
-          ]
+          ],
+          "labelEn": "Thai"
         },
         {
           "key": "title_en",
@@ -243,9 +258,11 @@
               "x1": 548.7,
               "baseline": 741.8
             }
-          ]
+          ],
+          "labelEn": "English"
         }
-      ]
+      ],
+      "titleEn": "1. Report title"
     },
     {
       "title": "2. รายละเอียดเนื้อหาของรายงาน",
@@ -411,9 +428,11 @@
               "x1": 530.0,
               "baseline": 510.8
             }
-          ]
+          ],
+          "labelEn": "Report content details"
         }
-      ]
+      ],
+      "titleEn": "2. Report content details"
     },
     {
       "title": "ท้ายเอกสาร",
@@ -431,7 +450,8 @@
               "baseline": 585.0
             }
           ],
-          "centred": true
+          "centred": true,
+          "labelEn": "Job supervisor name (in brackets below signature)"
         },
         {
           "key": "supervisor_position",
@@ -445,7 +465,8 @@
               "x1": 546.0,
               "baseline": 602.0
             }
-          ]
+          ],
+          "labelEn": "Position (job supervisor)"
         },
         {
           "key": "sup_sign_date",
@@ -458,7 +479,8 @@
               "x1": 478.9,
               "baseline": 625.0
             }
-          ]
+          ],
+          "labelEn": "Date (job supervisor)"
         },
         {
           "key": "sign_date",
@@ -471,9 +493,11 @@
               "x1": 257.6,
               "baseline": 625.0
             }
-          ]
+          ],
+          "labelEn": "Date (student)"
         }
-      ]
+      ],
+      "titleEn": "End of document"
     }
   ]
 }

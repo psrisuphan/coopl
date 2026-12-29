@@ -1,5 +1,6 @@
 import type { DownloadableDocument } from "@/models/documents/DownloadableDocument";
 import { Icon } from "@/shared/components/Icon/Icon";
+import { useLanguage } from "@/shared/i18n/languageContext";
 import styles from "./DownloadRow.module.css";
 
 interface DownloadRowProps {
@@ -10,6 +11,7 @@ interface DownloadRowProps {
 /** One document: click its name to view it, or download a blank file. */
 export function DownloadRow({ document, onToggle }: DownloadRowProps) {
   const { code, title, files, previewUrl, isOpen } = document;
+  const { t } = useLanguage();
 
   return (
     <li className={styles.row}>
@@ -27,7 +29,7 @@ export function DownloadRow({ document, onToggle }: DownloadRowProps) {
             href={url}
             download={name}
             data-format={format}
-            aria-label={`ดาวน์โหลด ${code} แบบ ${format}`}
+            aria-label={t("docs.downloads.downloadAria", { code, format })}
           >
             <Icon name="download" />
             {format}
@@ -38,7 +40,7 @@ export function DownloadRow({ document, onToggle }: DownloadRowProps) {
         <div className={styles.preview}>
           <iframe src={previewUrl} title={`${code} ${title}`} />
           <a href={previewUrl} target="_blank" rel="noreferrer">
-            <Icon name="open_in_new" /> เปิดในแท็บใหม่
+            <Icon name="open_in_new" /> {t("docs.downloads.openNewTab")}
           </a>
         </div>
       )}

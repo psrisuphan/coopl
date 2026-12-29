@@ -7,6 +7,7 @@ import { Button } from "@/shared/components/Button/Button";
 import { PageBody } from "@/shared/components/PageBody/PageBody";
 import { PageTitle } from "@/shared/components/PageTitle/PageTitle";
 import { ROUTES } from "@/shared/config/routes";
+import { useLanguage } from "@/shared/i18n/languageContext";
 import styles from "./DocumentFormPage.module.css";
 import { DraftBar } from "./DraftBar";
 import { DocumentPreview } from "./DocumentPreview";
@@ -14,8 +15,6 @@ import { DownloadPanel } from "./DownloadPanel";
 import { FormSection } from "./FormSection";
 import { WorkPlan } from "./WorkPlan";
 import { InkPicker } from "./InkPicker";
-
-const INK_LABEL = "สีตัวอักษร";
 
 interface DocumentFormPageProps {
   formId: FormId;
@@ -26,14 +25,15 @@ interface DocumentFormPageProps {
 export function DocumentFormPage({ formId, student, ownerId }: DocumentFormPageProps) {
   const editor = useDocumentFormController(formId, student, ownerId);
   const { pagesRef, showPageOf } = usePreviewController();
+  const { t } = useLanguage();
 
   return (
     <PageBody>
       <PageTitle>{editor.title}</PageTitle>
       <header className={styles.header}>
-        <BackLink to={ROUTES.documents}>แบบฟอร์ม</BackLink>
+        <BackLink to={ROUTES.documents}>{t("docs.form.back")}</BackLink>
         <Button variant="quiet" icon="ink_eraser" onClick={() => editor.clear()}>
-          ล้างข้อมูล
+          {t("docs.form.clear")}
         </Button>
         <h1>{editor.title}</h1>
       </header>
@@ -51,11 +51,11 @@ export function DocumentFormPage({ formId, student, ownerId }: DocumentFormPageP
             );
           })}
           <section className={styles.ink}>
-            <h2>{INK_LABEL}</h2>
-            <InkPicker label={INK_LABEL} value={editor.ink} onChange={editor.setInk} />
+            <h2>{t("docs.form.ink")}</h2>
+            <InkPicker label={t("docs.form.ink")} value={editor.ink} onChange={editor.setInk} />
           </section>
         </form>
-        <aside className={styles.preview} aria-label="ตัวอย่างเอกสาร">
+        <aside className={styles.preview} aria-label={t("docs.form.previewAria")}>
           <DocumentPreview pages={editor.previewPages} pagesRef={pagesRef} />
           <DownloadPanel editor={editor} />
         </aside>

@@ -4,6 +4,9 @@ export interface DocumentInfo {
   stage: string;
   code: string;
   title: string;
+  /** Title in English for the interface. The document itself stays in Thai. */
+  titleEn?: string;
+  stageEn?: string;
   /** Names of the blank files, preferred format first. */
   blankFiles: string[];
 }

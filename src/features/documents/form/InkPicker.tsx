@@ -1,6 +1,7 @@
 import type { InkName } from "@/models/documents/InkName";
 import { SegmentedControl } from "@/shared/components/SegmentedControl/SegmentedControl";
-import { INK_OPTIONS } from "./inkOptions";
+import { useLanguage } from "@/shared/i18n/languageContext";
+import { inkOptions } from "./inkOptions";
 
 interface InkPickerProps {
   label: string;
@@ -10,12 +11,13 @@ interface InkPickerProps {
 }
 
 export function InkPicker({ label, isLabelVisible, value, onChange }: InkPickerProps) {
+  const { language } = useLanguage();
   return (
     <SegmentedControl
       label={label}
       isLabelVisible={isLabelVisible}
       value={value}
-      options={INK_OPTIONS}
+      options={inkOptions(language)}
       onChange={onChange}
     />
   );

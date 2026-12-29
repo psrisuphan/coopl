@@ -1,6 +1,8 @@
 import type { FormValues } from "@/models/documents/FormValues";
 import type { FormLayout, PlacedText } from "@/models/documents/FormLayout";
 import type { LogDetails, LogEdits, LogRecord, LogRow } from "@/models/documents/LogForm";
+import type { Language } from "@/shared/i18n/Language";
+import { translate } from "@/shared/i18n/translate";
 import { toBuddhistYear } from "@/shared/lib/thaiDate";
 import { placeText } from "./placement";
 import { isPrintable, normalizeText, textWidth } from "./textFitting";
@@ -81,7 +83,7 @@ function dateText(day: string) {
 }
 
 /** Four rows on the cover, then five per continuation sheet. Signatures stay blank. */
-export function layoutLogForm(details: LogDetails, rows: LogRow[]) {
+export function layoutLogForm(details: LogDetails, rows: LogRow[], language: Language = "th") {
   const texts: PlacedText[] = [];
   const templatePages: number[] = [];
   const layout: FormLayout = { texts, templatePages, pictures: [], problems: {} };
@@ -95,8 +97,8 @@ export function layoutLogForm(details: LogDetails, rows: LogRow[]) {
     const text = normalizeText(value);
     if (!text) return;
     const placed = placeText(text, { page, x0, x1, baseline }, "centre");
-    if (!isPrintable(text)) errors.push(`${label} มีอักขระที่ฟอนต์ไม่รองรับ`);
-    else if (!placed) errors.push(`${label} ยาวเกินช่อง`);
+    if (!isPrintable(text)) errors.push(translate(language, "docs.logForm.unsupported", { label }));
+    else if (!placed) errors.push(translate(language, "docs.logForm.tooLong", { label }));
     else texts.push(placed);
   }
 
@@ -106,13 +108,13 @@ export function layoutLogForm(details: LogDetails, rows: LogRow[]) {
     bounds = page === 0 ? FIRST : NEXT;
     row = 0;
     const y = page === 0 ? 214 : 112;
-    field(details.name, "ชื่อ-นามสกุล", 116, 337, y);
-    field(details.studentId, "รหัสนิสิต", 424, 547, y);
-    field(details.supervisor, "ชื่อผู้ควบคุมการฝึกงาน", 192, 418, 730);
-    field(details.position, "ตำแหน่ง", 192, 418, 766);
+    field(details.name, translate(language, "docs.log.name"), 116, 337, y);
+    field(details.studentId, translate(language, "docs.log.studentId"), 424, 547, y);
+    field(details.supervisor, translate(language, "docs.log.supervisor"), 192, 418, 730);
+    field(details.position, translate(language, "docs.log.position"), 192, 418, 766);
     if (page === 0) {
-      field(details.year, "ปีการศึกษา", 464, 508, 118);
-      field(details.workplace, "สถานที่ฝึกงาน", 122, 547, 256);
+      field(details.year, translate(language, "docs.log.year"), 464, 508, 118);
+      field(details.workplace, translate(language, "docs.log.workplace"), 122, 547, 256);
     }
   }
 
@@ -122,7 +124,7 @@ export function layoutLogForm(details: LogDetails, rows: LogRow[]) {
     const work = wrap(description, 191);
     const solutions = wrap(issues, 114);
     if (![...work, ...solutions].every(isPrintable)) {
-      errors.push(`${date} มีอักขระที่ฟอนต์ไม่รองรับ`);
+      errors.push(translate(language, "docs.logForm.badDate", { date }));
     }
     let offset = 0;
     do {
@@ -132,9 +134,9 @@ export function layoutLogForm(details: LogDetails, rows: LogRow[]) {
       const centre = (top + bottom) / 2;
       const capacity = 1 + Math.floor((bottom - top - FIRST_BASELINE - BOTTOM_CLEARANCE) / LEADING);
       if (!offset) rowPages.push(page);
-      field(String(index + 1), "ลำดับ", 59, 90, centre + 5);
-      field(date, "วันที่", 94, 154, centre - 3);
-      field(offset ? "(ต่อ)" : hours, `เวลาทำงาน ${date}`, 94, 154, centre + 13);
+      field(String(index + 1), translate(language, "docs.log.order"), 59, 90, centre + 5);
+      field(date, translate(language, "docs.log.date"), 94, 154, centre - 3);
+      field(offset ? "(ต่อ)" : hours, translate(language, "docs.log.workHours", { date }), 94, 154, centre + 13);
       for (const [lines, x] of [[work, 161], [solutions, 364]] as const) {
         lines.slice(offset, offset + capacity).forEach((text, line) => {
           if (text) texts.push({ page, text, x, baseline: top + FIRST_BASELINE + line * LEADING, fontSize: SIZE });

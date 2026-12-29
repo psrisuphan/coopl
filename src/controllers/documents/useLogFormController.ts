@@ -5,7 +5,8 @@ import type { DownloadStatus } from "@/models/documents/DownloadStatus";
 import type { LogDetails, LogRecord, LogRow } from "@/models/documents/LogForm";
 import { layoutLogForm, selectLogRows, readLogDraft } from "@/rules/documents/logForm";
 import { INKS } from "@/rules/documents/inks";
-import { formatThaiDateWithWeekday } from "@/shared/lib/thaiDate";
+import { useLanguage } from "@/shared/i18n/languageContext";
+import { formatDateWithWeekday } from "@/shared/lib/localDate";
 import { useDraftController } from "./useDraftController";
 
 export interface LogFormProps {
@@ -18,6 +19,7 @@ export interface LogFormProps {
 
 /** Edits belong to this export only. Date keys keep them attached when the range changes. */
 export function useLogFormController({ records, defaults, period, ownerId, userId }: LogFormProps) {
+  const { language, t } = useLanguage();
   const draft = useDraftController("pt02", ownerId, userId);
   const { values, setValues, ink, setInk } = draft;
   const start = values.start ?? period.start;
@@ -34,12 +36,12 @@ export function useLogFormController({ records, defaults, period, ownerId, userI
     () => selectLogRows(records, start, end, details.hours, edits),
     [records, start, end, details.hours, edits],
   );
-  const result = useMemo(() => layoutLogForm(details, rows), [details, rows]);
+  const result = useMemo(() => layoutLogForm(details, rows, language), [details, rows, language]);
   const index = Math.max(0, rows.findIndex(({ day }) => day === selected));
   const current = rows[index];
   const count = result.templatePages.length;
   const visiblePage = Math.min(page, count - 1);
-  const rangeError = start && end && start > end ? "วันสิ้นสุดอยู่ก่อนวันเริ่มต้น" : undefined;
+  const rangeError = start && end && start > end ? t("docs.log.rangeError") : undefined;
   const fileName = ["CPE-PT-02", details.studentId, rows[0]?.day, rows.at(-1)?.day]
     .filter(Boolean).join("_");
 
@@ -60,9 +62,9 @@ export function useLogFormController({ records, defaults, period, ownerId, userI
         .filter((text) => text.page === visiblePage)
         .map((text) => ({ ...text, color: INKS[ink].color })),
     },
-    reminders: logReminders(details, rows, records),
+    reminders: logReminders(details, rows, records, language),
     errors: result.errors,
-    dayOptions: rows.map(({ day }) => ({ value: day, label: formatThaiDateWithWeekday(day) })),
+    dayOptions: rows.map(({ day }) => ({ value: day, label: formatDateWithWeekday(day, language) })),
     changeStart(value: string) { edit("start", value); setSelected(""); setPage(0); },
     changeEnd(value: string) { edit("end", value); setSelected(""); setPage(0); },
     selectDay(day: string) {

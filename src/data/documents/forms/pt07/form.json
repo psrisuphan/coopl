@@ -33,7 +33,8 @@
               "baseline": 352.4
             }
           ],
-          "studentKey": "name"
+          "studentKey": "name",
+          "labelEn": "Student full name"
         },
         {
           "key": "student_id",
@@ -48,7 +49,8 @@
             }
           ],
           "inline": true,
-          "studentKey": "studentId"
+          "studentKey": "studentId",
+          "labelEn": "Student ID"
         },
         {
           "key": "company",
@@ -62,7 +64,8 @@
               "x1": 534.8,
               "baseline": 386.8
             }
-          ]
+          ],
+          "labelEn": "Company"
         },
         {
           "key": "evaluator_name",
@@ -81,7 +84,8 @@
             "x0": 196.7,
             "x1": 341.2,
             "baseline": 664.3
-          }
+          },
+          "labelEn": "Evaluator full name"
         },
         {
           "key": "evaluator_position",
@@ -94,7 +98,8 @@
               "x1": 268.3,
               "baseline": 421.2
             }
-          ]
+          ],
+          "labelEn": "Position"
         },
         {
           "key": "evaluator_department",
@@ -108,9 +113,11 @@
               "baseline": 421.2
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Department"
         }
-      ]
+      ],
+      "titleEn": "General information"
     },
     {
       "title": "ผลสำเร็จของงาน (Work Achievement)",
@@ -128,7 +135,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "1. Workload (20 points)"
         },
         {
           "key": "score_2",
@@ -143,9 +151,11 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "2. Quality of work (20 points)"
         }
-      ]
+      ],
+      "titleEn": "Work achievement"
     },
     {
       "title": "ความรู้ความสามารถ (Knowledge and Skills)",
@@ -163,7 +173,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "3. Academic skills (10 points)"
         },
         {
           "key": "score_4",
@@ -178,7 +189,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "4. Learning and applying academic knowledge (10 points)"
         },
         {
           "key": "score_5",
@@ -193,7 +205,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "5. Practical knowledge and skills (10 points)"
         },
         {
           "key": "score_6",
@@ -208,7 +221,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "6. Decision-making skills (10 points)"
         },
         {
           "key": "score_7",
@@ -223,7 +237,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "7. Management and planning (10 points)"
         },
         {
           "key": "score_8",
@@ -238,7 +253,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "8. Communication skills (10 points)"
         },
         {
           "key": "score_9",
@@ -253,7 +269,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "9. Foreign language skills (10 points)"
         },
         {
           "key": "score_10",
@@ -268,9 +285,11 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "10. Suitability of tasks to the assigned position (10 points)"
         }
-      ]
+      ],
+      "titleEn": "Knowledge and skills"
     },
     {
       "title": "ความรับผิดชอบต่อหน้าที่ (Responsibility)",
@@ -288,7 +307,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "11. Responsibility and trustworthiness (10 points)"
         },
         {
           "key": "score_12",
@@ -303,7 +323,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "12. Work effort (10 points)"
         },
         {
           "key": "score_13",
@@ -318,7 +339,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "13. Ability to start work independently (10 points)"
         },
         {
           "key": "score_14",
@@ -333,9 +355,11 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "14. Mature response to instructions (10 points)"
         }
-      ]
+      ],
+      "titleEn": "Responsibility"
     },
     {
       "title": "ลักษณะส่วนบุคคล (Personality)",
@@ -353,7 +377,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "15. Personality and conduct (10 points)"
         },
         {
           "key": "score_16",
@@ -368,7 +393,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "16. Interpersonal relationships (10 points)"
         },
         {
           "key": "score_17",
@@ -383,7 +409,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "17. Discipline and following organisational culture (10 points)"
         },
         {
           "key": "score_18",
@@ -398,9 +425,11 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "18. Morality and ethics (10 points)"
         }
-      ]
+      ],
+      "titleEn": "Personality"
     },
     {
       "title": "จุดเด่นและข้อควรปรับปรุง",
@@ -416,7 +445,8 @@
               "x1": 317.6,
               "baseline": 108.0
             }
-          ]
+          ],
+          "labelEn": "Student strength 1"
         },
         {
           "key": "improvement_1",
@@ -430,7 +460,8 @@
               "baseline": 108.0
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Area for improvement 1"
         },
         {
           "key": "strength_2",
@@ -443,7 +474,8 @@
               "x1": 317.6,
               "baseline": 126.0
             }
-          ]
+          ],
+          "labelEn": "Student strength 2"
         },
         {
           "key": "improvement_2",
@@ -457,7 +489,8 @@
               "baseline": 126.0
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Area for improvement 2"
         },
         {
           "key": "strength_3",
@@ -470,7 +503,8 @@
               "x1": 317.6,
               "baseline": 143.9
             }
-          ]
+          ],
+          "labelEn": "Student strength 3"
         },
         {
           "key": "improvement_3",
@@ -484,7 +518,8 @@
               "baseline": 143.9
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Area for improvement 3"
         },
         {
           "key": "strength_4",
@@ -497,7 +532,8 @@
               "x1": 317.6,
               "baseline": 161.9
             }
-          ]
+          ],
+          "labelEn": "Student strength 4"
         },
         {
           "key": "improvement_4",
@@ -511,7 +547,8 @@
               "baseline": 161.9
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Area for improvement 4"
         },
         {
           "key": "strength_5",
@@ -524,7 +561,8 @@
               "x1": 317.6,
               "baseline": 179.8
             }
-          ]
+          ],
+          "labelEn": "Student strength 5"
         },
         {
           "key": "improvement_5",
@@ -538,7 +576,8 @@
               "baseline": 179.8
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Area for improvement 5"
         },
         {
           "key": "hire",
@@ -554,7 +593,8 @@
                 "x0": 120.4,
                 "x1": 129.4,
                 "baseline": 235.4
-              }
+              },
+              "labelEn": "Hire (Yes)"
             },
             {
               "value": "unsure",
@@ -564,7 +604,8 @@
                 "x0": 120.4,
                 "x1": 129.4,
                 "baseline": 253.3
-              }
+              },
+              "labelEn": "Not sure"
             },
             {
               "value": "no",
@@ -574,11 +615,14 @@
                 "x0": 120.4,
                 "x1": 129.4,
                 "baseline": 271.2
-              }
+              },
+              "labelEn": "Do not hire (No)"
             }
-          ]
+          ],
+          "labelEn": "Would you hire the student after graduation?"
         }
-      ]
+      ],
+      "titleEn": "Strengths and areas for improvement"
     },
     {
       "title": "ข้อคิดเห็นเพิ่มเติม (Additional comments)",
@@ -696,9 +740,11 @@
               "x1": 557.0,
               "baseline": 594.7
             }
-          ]
+          ],
+          "labelEn": "Additional comments"
         }
-      ]
+      ],
+      "titleEn": "Additional comments"
     },
     {
       "title": "ท้ายเอกสาร",
@@ -714,7 +760,8 @@
               "x1": 347.5,
               "baseline": 682.3
             }
-          ]
+          ],
+          "labelEn": "Evaluator position"
         },
         {
           "key": "sign_date",
@@ -727,9 +774,11 @@
               "x1": 343.0,
               "baseline": 700.3
             }
-          ]
+          ],
+          "labelEn": "Date"
         }
-      ]
+      ],
+      "titleEn": "End of document"
     }
   ],
   "scoreTotals": {

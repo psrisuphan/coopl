@@ -10,8 +10,10 @@ import { clearedValues, defaultValues, layoutForm } from "@/rules/documents/form
 import { countFilled, describeProblems, groupIntoRows } from "@/rules/documents/formProgress";
 import { DEFAULT_INK, isInkName } from "@/rules/documents/inks";
 import { toPreviewPages } from "@/rules/documents/previewPages";
-import { PROBLEM_MESSAGES } from "@/rules/documents/problemMessages";
+import { problemMessage } from "@/rules/documents/problemMessages";
+import { documentTitle, localizeField, sectionTitle } from "@/rules/documents/localize";
 import { workPlanEditor } from "@/rules/documents/workPlan";
+import { useLanguage } from "@/shared/i18n/languageContext";
 import { useDraftController } from "./useDraftController";
 import { usePicturesController } from "./usePicturesController";
 import { useWorkPlanController } from "./useWorkPlanController";
@@ -21,6 +23,7 @@ import { useWorkPlanController } from "./useWorkPlanController";
  * typed; the defaults fill in the rest, even when the profile arrives later.
  */
 export function useDocumentFormController(id: FormId, student?: Student, ownerId?: string) {
+  const { language } = useLanguage();
   const document = documentCatalogService.getDocument(id);
   const form = documentFormService.getForm(id);
   const draft = useDraftController(id, ownerId);
@@ -38,19 +41,25 @@ export function useDocumentFormController(id: FormId, student?: Student, ownerId
   const editorForm = workPlanEditor(form, values, workPlan.size);
   const layout = useMemo(() => layoutForm(form, values, pictures), [form, values, pictures]);
   const problems = { ...layout.problems, ...pictureProblems };
-  const fileName = typedFileName ?? defaultFileName(document, student);
+  const fileName = typedFileName ?? defaultFileName(document, student, language);
+  const sections = editorForm.sections.map((section) => {
+    const fields = section.fields.map((field) => localizeField(field, language));
+    return {
+      title: sectionTitle(section, language),
+      rows: groupIntoRows(fields),
+      controls: workPlan.controls(fields[0]),
+    };
+  });
 
   return {
-    title: `${document.code} · ${document.title}`,
+    title: `${document.code} · ${documentTitle(document, language)}`,
     workPlan,
-    sections: editorForm.sections.map(({ title, fields }) => ({
-      title, rows: groupIntoRows(fields), controls: workPlan.controls(fields[0]),
-    })),
+    sections,
 
     /** What the control of one field shows. */
     valueOf: (key: string) => values[key] ?? "",
     inkOf: (key: string) => (isInkName(values[key]) ? values[key] : DEFAULT_INK),
-    errorOf: (key: string) => problems[key] && PROBLEM_MESSAGES[problems[key]],
+    errorOf: (key: string) => problems[key] && problemMessage(problems[key], language),
     hasPicture: (key: string) => key in pictures,
 
     changeValue: (key: string, value: string) =>
@@ -68,10 +77,10 @@ export function useDocumentFormController(id: FormId, student?: Student, ownerId
     setInk,
 
     previewPages: toPreviewPages(form, documentFormService.getPageImages(id), layout, ink),
-    reminders: formReminders(id, form, values),
+    reminders: formReminders(id, form, values, language),
     progress: countFilled(editorForm, values, pictures),
     /** Empty when everything fits. */
-    missingFields: describeProblems(editorForm, problems),
+    missingFields: describeProblems(editorForm, problems, language),
 
     fileName,
     setFileName: setTypedFileName,

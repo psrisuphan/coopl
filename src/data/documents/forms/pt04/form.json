@@ -25,7 +25,8 @@
               "x1": 524.4,
               "baseline": 376.6
             }
-          ]
+          ],
+          "labelEn": "Company (Thai)"
         },
         {
           "key": "company_en",
@@ -39,7 +40,8 @@
               "x1": 522.2,
               "baseline": 394.0
             }
-          ]
+          ],
+          "labelEn": "Company (English)"
         },
         {
           "key": "addr_no",
@@ -53,7 +55,8 @@
               "x1": 159.1,
               "baseline": 411.1
             }
-          ]
+          ],
+          "labelEn": "House number"
         },
         {
           "key": "addr_road",
@@ -68,7 +71,8 @@
               "baseline": 411.1
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Road"
         },
         {
           "key": "addr_soi",
@@ -82,7 +86,8 @@
               "x1": 387.1,
               "baseline": 411.1
             }
-          ]
+          ],
+          "labelEn": "Soi"
         },
         {
           "key": "addr_subdistrict",
@@ -97,7 +102,8 @@
               "baseline": 411.1
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Subdistrict"
         },
         {
           "key": "addr_district",
@@ -111,7 +117,8 @@
               "x1": 241.2,
               "baseline": 428.4
             }
-          ]
+          ],
+          "labelEn": "District"
         },
         {
           "key": "addr_province",
@@ -126,7 +133,8 @@
               "baseline": 428.4
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Province"
         },
         {
           "key": "addr_postcode",
@@ -141,7 +149,8 @@
               "baseline": 428.4
             }
           ],
-          "maxChars": 5
+          "maxChars": 5,
+          "labelEn": "Postcode"
         },
         {
           "key": "addr_phone",
@@ -155,7 +164,8 @@
               "baseline": 445.5
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Telephone"
         },
         {
           "key": "addr_fax",
@@ -168,9 +178,11 @@
               "x1": 517.0,
               "baseline": 445.5
             }
-          ]
+          ],
+          "labelEn": "Fax"
         }
-      ]
+      ],
+      "titleEn": "1. Company name and address"
     },
     {
       "title": "2. ผู้จัดการทั่วไป / ผู้จัดการโรงงาน",
@@ -186,7 +198,8 @@
               "x1": 522.7,
               "baseline": 522.8
             }
-          ]
+          ],
+          "labelEn": "Company manager name"
         },
         {
           "key": "mgr_position",
@@ -199,7 +212,8 @@
               "x1": 523.5,
               "baseline": 540.0
             }
-          ]
+          ],
+          "labelEn": "Position"
         },
         {
           "key": "mgr_phone",
@@ -212,7 +226,8 @@
               "x1": 208.2,
               "baseline": 557.2
             }
-          ]
+          ],
+          "labelEn": "Telephone"
         },
         {
           "key": "mgr_fax",
@@ -226,7 +241,8 @@
               "baseline": 557.2
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Fax"
         },
         {
           "key": "mgr_email",
@@ -240,7 +256,8 @@
               "baseline": 557.2
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "E-mail"
         },
         {
           "key": "contact_method",
@@ -256,7 +273,8 @@
                 "x0": 96.8,
                 "x1": 109.4,
                 "baseline": 597.6
-              }
+              },
+              "labelEn": "Contact the manager directly"
             },
             {
               "value": "delegate",
@@ -266,11 +284,14 @@
                 "x0": 96.8,
                 "x1": 109.4,
                 "baseline": 614.8
-              }
+              },
+              "labelEn": "Delegate coordination to the following person"
             }
-          ]
+          ],
+          "labelEn": "Coordination with the university is delegated to"
         }
-      ]
+      ],
+      "titleEn": "2. General Manager / Factory Manager"
     },
     {
       "title": "ผู้ได้รับมอบหมายให้ประสานงานแทน",
@@ -286,7 +307,8 @@
               "x1": 523.0,
               "baseline": 632.0
             }
-          ]
+          ],
+          "labelEn": "Full name"
         },
         {
           "key": "coord_position",
@@ -299,7 +321,8 @@
               "x1": 334.7,
               "baseline": 649.2
             }
-          ]
+          ],
+          "labelEn": "Position"
         },
         {
           "key": "coord_department",
@@ -313,7 +336,8 @@
               "baseline": 649.2
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Department"
         },
         {
           "key": "coord_phone",
@@ -326,7 +350,8 @@
               "x1": 247.9,
               "baseline": 666.4
             }
-          ]
+          ],
+          "labelEn": "Telephone"
         },
         {
           "key": "coord_fax",
@@ -340,7 +365,8 @@
               "baseline": 666.4
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Fax"
         },
         {
           "key": "coord_email",
@@ -354,9 +380,11 @@
               "baseline": 666.4
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "E-mail"
         }
-      ]
+      ],
+      "titleEn": "Delegated coordinator"
     },
     {
       "title": "3. พนักงานที่ปรึกษา (Job Supervisor)",
@@ -373,7 +401,8 @@
               "x1": 520.5,
               "baseline": 118.8
             }
-          ]
+          ],
+          "labelEn": "Full name"
         },
         {
           "key": "sup_position",
@@ -387,7 +416,8 @@
               "x1": 290.3,
               "baseline": 136.0
             }
-          ]
+          ],
+          "labelEn": "Position"
         },
         {
           "key": "sup_department",
@@ -401,7 +431,8 @@
               "baseline": 136.0
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Department"
         },
         {
           "key": "sup_phone",
@@ -414,7 +445,8 @@
               "x1": 208.2,
               "baseline": 153.2
             }
-          ]
+          ],
+          "labelEn": "Telephone"
         },
         {
           "key": "sup_fax",
@@ -428,7 +460,8 @@
               "baseline": 153.2
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Fax"
         },
         {
           "key": "sup_email",
@@ -442,9 +475,11 @@
               "baseline": 153.2
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "E-mail"
         }
-      ]
+      ],
+      "titleEn": "3. Job supervisor"
     },
     {
       "title": "4. พนักงานฝ่ายบุคคล (Humen Resource)",
@@ -460,7 +495,8 @@
               "x1": 523.2,
               "baseline": 228.8
             }
-          ]
+          ],
+          "labelEn": "Full name"
         },
         {
           "key": "hr_position",
@@ -473,7 +509,8 @@
               "x1": 305.3,
               "baseline": 246.0
             }
-          ]
+          ],
+          "labelEn": "Position"
         },
         {
           "key": "hr_department",
@@ -487,7 +524,8 @@
               "baseline": 246.0
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Department"
         },
         {
           "key": "hr_phone",
@@ -500,7 +538,8 @@
               "x1": 214.2,
               "baseline": 263.2
             }
-          ]
+          ],
+          "labelEn": "Telephone"
         },
         {
           "key": "hr_fax",
@@ -514,7 +553,8 @@
               "baseline": 263.2
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Fax"
         },
         {
           "key": "hr_email",
@@ -528,9 +568,11 @@
               "baseline": 263.2
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "E-mail"
         }
-      ]
+      ],
+      "titleEn": "4. Human Resources staff"
     },
     {
       "title": "5. งานที่มอบหมายนิสิต",
@@ -547,7 +589,8 @@
               "baseline": 349.8
             }
           ],
-          "studentKey": "name"
+          "studentKey": "name",
+          "labelEn": "Student name"
         },
         {
           "key": "job_position",
@@ -561,7 +604,8 @@
               "x1": 519.9,
               "baseline": 367.0
             }
-          ]
+          ],
+          "labelEn": "Job position"
         },
         {
           "key": "job_description",
@@ -598,9 +642,11 @@
               "x1": 523.0,
               "baseline": 459.0
             }
-          ]
+          ],
+          "labelEn": "Job description and assignments"
         }
-      ]
+      ],
+      "titleEn": "5. Tasks assigned to the student"
     },
     {
       "title": "ท้ายเอกสาร",
@@ -616,7 +662,8 @@
               "x1": 499.3,
               "baseline": 530.5
             }
-          ]
+          ],
+          "labelEn": "Position (respondent)"
         },
         {
           "key": "sign_date",
@@ -629,9 +676,11 @@
               "x1": 500.5,
               "baseline": 550.2
             }
-          ]
+          ],
+          "labelEn": "Date"
         }
-      ]
+      ],
+      "titleEn": "End of document"
     }
   ]
 }

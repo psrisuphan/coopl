@@ -3,6 +3,7 @@ import { useDocumentHubController } from "@/controllers/documents/useDocumentHub
 import { SelectField } from "@/shared/components/Field/SelectField";
 import { TextField } from "@/shared/components/Field/TextField";
 import { Icon } from "@/shared/components/Icon/Icon";
+import { useLanguage } from "@/shared/i18n/languageContext";
 import { PageBody } from "@/shared/components/PageBody/PageBody";
 import { PageHero } from "@/shared/components/PageHero/PageHero";
 import heroArt from "../assets/hero-documents.svg";
@@ -11,18 +12,19 @@ import styles from "./DocumentHubPage.module.css";
 
 export function DocumentHubPage({ ownerId }: { ownerId?: string }) {
   const { groups, options, submitted, count, syncFailed, refreshAccount, saving } = useDocumentHubController(ownerId);
+  const { t } = useLanguage();
 
   return (
     <>
-      <PageHero title="แบบฟอร์ม" tone="green" art={heroArt} />
+      <PageHero title={t("docs.hub.title")} tone="green" art={heroArt} />
       <PageBody>
         <div className={styles.summary}>
-          <strong aria-live="polite">ส่งแล้ว {submitted} / {count}</strong>
-          <progress aria-label="ส่งแล้ว" value={submitted} max={count} />
+          <strong aria-live="polite">{t("docs.hub.submitted", { submitted, count })}</strong>
+          <progress aria-label={t("docs.hub.progressAria")} value={submitted} max={count} />
           {syncFailed ? (
-            <button className={styles.retry} onClick={refreshAccount}>ซิงก์ไม่ได้ · ลองอีกครั้ง</button>
+            <button className={styles.retry} onClick={refreshAccount}>{t("docs.hub.syncFailed")}</button>
           ) : (
-            <small role="status">{saving ? "กำลังบันทึก…" : ownerId ? "ซิงก์กับบัญชี" : "ติดตามเฉพาะเครื่องนี้"}</small>
+            <small role="status">{saving ? t("docs.hub.saving") : ownerId ? t("docs.hub.synced") : t("docs.hub.localOnly")}</small>
           )}
         </div>
         {groups.map(({ stage, rows }) => (
@@ -35,16 +37,16 @@ export function DocumentHubPage({ ownerId }: { ownerId?: string }) {
                   <div>
                     <small>{row.code}</small>
                     <h3>{row.title}</h3>
-                    {row.id === "pt02" && <small>สร้างจากบันทึก</small>}
+                    {row.id === "pt02" && <small>{t("docs.hub.fromLog")}</small>}
                   </div>
                   <Icon name="arrow_forward" />
                 </Link>
                 <div className={styles.controls}>
-                  <SelectField label="สถานะ" value={row.status} options={options} onChange={row.changeStatus} />
-                  <TextField type="date" label="กำหนดส่ง" value={row.deadline} onChange={row.changeDeadline} />
+                  <SelectField label={t("docs.hub.status")} value={row.status} options={options} onChange={row.changeStatus} />
+                  <TextField type="date" label={t("docs.hub.deadline")} value={row.deadline} onChange={row.changeDeadline} />
                   {row.hint && <strong data-overdue={row.overdue}>{row.hint}</strong>}
                   {row.failed && <span role="alert">
-                    บันทึกไม่ได้ <button className={styles.retry} onClick={row.retry}>ลองอีกครั้ง</button>
+                    {t("docs.hub.saveFailed")} <button className={styles.retry} onClick={row.retry}>{t("common.retry")}</button>
                   </span>}
                 </div>
               </article>

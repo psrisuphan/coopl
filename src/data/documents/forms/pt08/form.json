@@ -25,7 +25,8 @@
               "baseline": 357.4
             }
           ],
-          "studentKey": "name"
+          "studentKey": "name",
+          "labelEn": "Student full name"
         },
         {
           "key": "student_id",
@@ -40,7 +41,8 @@
             }
           ],
           "inline": true,
-          "studentKey": "studentId"
+          "studentKey": "studentId",
+          "labelEn": "Student ID"
         },
         {
           "key": "company",
@@ -54,7 +56,8 @@
               "x1": 539.7,
               "baseline": 391.8
             }
-          ]
+          ],
+          "labelEn": "Company"
         },
         {
           "key": "evaluator_name",
@@ -73,7 +76,8 @@
             "x0": 192.2,
             "x1": 336.7,
             "baseline": 683.5
-          }
+          },
+          "labelEn": "Evaluator full name"
         },
         {
           "key": "evaluator_position",
@@ -86,7 +90,8 @@
               "x1": 268.3,
               "baseline": 426.2
             }
-          ]
+          ],
+          "labelEn": "Position"
         },
         {
           "key": "evaluator_department",
@@ -100,9 +105,11 @@
               "baseline": 426.2
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Department"
         }
-      ]
+      ],
+      "titleEn": "General information"
     },
     {
       "title": "หัวข้อรายงาน (Report title)",
@@ -118,7 +125,8 @@
               "x1": 538.4,
               "baseline": 469.3
             }
-          ]
+          ],
+          "labelEn": "Thai"
         },
         {
           "key": "title_en",
@@ -131,9 +139,11 @@
               "x1": 540.8,
               "baseline": 486.3
             }
-          ]
+          ],
+          "labelEn": "English"
         }
-      ]
+      ],
+      "titleEn": "Report title"
     },
     {
       "title": "หัวข้อประเมิน (Items)",
@@ -151,7 +161,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "1. Acknowledgement (5 points)"
         },
         {
           "key": "score_2",
@@ -166,7 +177,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "2. Abstract (5 points)"
         },
         {
           "key": "score_3",
@@ -181,7 +193,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "3. Table of contents, lists of figures and tables (5 points)"
         },
         {
           "key": "score_4",
@@ -196,7 +209,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "4. Objectives (5 points)"
         },
         {
           "key": "score_5",
@@ -211,7 +225,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "5. Methodology (5 points)"
         },
         {
           "key": "score_6",
@@ -226,7 +241,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "6. Results (5 points)"
         },
         {
           "key": "score_7",
@@ -241,7 +257,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "7. Analysis of results (5 points)"
         },
         {
           "key": "score_8",
@@ -256,7 +273,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "8. Conclusion (5 points)"
         },
         {
           "key": "score_9",
@@ -271,7 +289,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "9. Recommendations (5 points)"
         },
         {
           "key": "score_10",
@@ -286,7 +305,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "10. Writing style and clarity (5 points)"
         },
         {
           "key": "score_11",
@@ -301,7 +321,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "11. Spelling accuracy (5 points)"
         },
         {
           "key": "score_12",
@@ -316,7 +337,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "12. Layout and presentation (5 points)"
         },
         {
           "key": "score_13",
@@ -331,7 +353,8 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "13. References (5 points)"
         },
         {
           "key": "score_14",
@@ -346,9 +369,11 @@
             }
           ],
           "maxChars": 4,
-          "centred": true
+          "centred": true,
+          "labelEn": "14. Appendix (5 points)"
         }
-      ]
+      ],
+      "titleEn": "Evaluation items"
     },
     {
       "title": "ข้อคิดเห็นเพิ่มเติม (Other comments)",
@@ -376,9 +401,11 @@
               "x1": 557.0,
               "baseline": 626.6
             }
-          ]
+          ],
+          "labelEn": "Additional comments"
         }
-      ]
+      ],
+      "titleEn": "Other comments"
     },
     {
       "title": "ท้ายเอกสาร",
@@ -394,7 +421,8 @@
               "x1": 335.9,
               "baseline": 701.5
             }
-          ]
+          ],
+          "labelEn": "Evaluator position"
         },
         {
           "key": "sign_date",
@@ -407,9 +435,11 @@
               "x1": 331.3,
               "baseline": 719.5
             }
-          ]
+          ],
+          "labelEn": "Date"
         }
-      ]
+      ],
+      "titleEn": "End of document"
     }
   ],
   "scoreTotals": {

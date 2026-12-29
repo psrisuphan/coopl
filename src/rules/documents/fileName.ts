@@ -1,6 +1,8 @@
 import type { BlankFile } from "@/models/documents/BlankFile";
 import type { DocumentInfo } from "@/models/documents/DocumentInfo";
 import type { Student } from "@/models/documents/Student";
+import type { Language } from "@/shared/i18n/Language";
+import { translate } from "@/shared/i18n/translate";
 
 const PDF_SUFFIX = ".pdf";
 const FALLBACK_NAME = "document";
@@ -8,9 +10,11 @@ const UNSAFE_CHARACTERS = /[\\/:*?"<>|\x00-\x1f]/g;
 const SPACES_OR_DOTS_AT_ENDS = /^[ .]+|[ .]+$/g;
 
 /** Suggested name, with placeholder words for what we do not know. */
-export function defaultFileName(document: DocumentInfo, student?: Student): string {
+export function defaultFileName(document: DocumentInfo, student?: Student, language: Language = "th"): string {
   const shortCode = document.code.replace("CPE-", "");
-  return `${shortCode}_${student?.studentId || "รหัสนิสิต"}_${student?.name || "ชื่อ"}`;
+  const studentId = student?.studentId || translate(language, "docs.fileName.studentId");
+  const name = student?.name || translate(language, "docs.fileName.name");
+  return `${shortCode}_${studentId}_${name}`;
 }
 
 function fileExtension(fileName: string): string {

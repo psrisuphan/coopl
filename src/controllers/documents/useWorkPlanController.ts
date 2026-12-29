@@ -9,6 +9,7 @@ import {
   deleteWorkPlanRow, freeWorkPlanRow, insertSeparator, isSeparator, moveWorkPlanRow,
   removeSeparator, workPlanSize,
 } from "@/rules/documents/workPlan";
+import { useLanguage } from "@/shared/i18n/languageContext";
 
 interface Drag {
   from: number;
@@ -24,6 +25,7 @@ export function useWorkPlanController(
   setValues: Dispatch<SetStateAction<FormValues>>,
   draftRevision: number,
 ) {
+  const { t } = useLanguage();
   const [drag, setDrag] = useState<Drag>();
   const gesture = useRef<AbortController | null>(null);
   useEffect(() => () => gesture.current?.abort(), []);
@@ -162,7 +164,9 @@ export function useWorkPlanController(
         edit(index, size);
       },
       remove: () => {
-        const question = separator ? "ลบบรรทัดคั่นและชื่อกลุ่มนี้?" : "ลบงานนี้และช่วงสัปดาห์ที่เลือก?";
+        const question = separator
+          ? t("docs.form.plan.confirmRemoveSeparator")
+          : t("docs.form.plan.confirmRemoveTask");
         if (hasContent && !window.confirm(question)) return;
         const count = Math.max(1, size - 1);
         setValues((current) => deleteWorkPlanRow(plan, current, index));

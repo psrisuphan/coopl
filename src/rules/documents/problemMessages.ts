@@ -1,9 +1,21 @@
 import type { FieldProblem } from "@/models/documents/FieldProblem";
+import type { Language } from "@/shared/i18n/Language";
+import type { MessageKey } from "@/shared/i18n/messages/th";
+import { translate } from "@/shared/i18n/translate";
 
-/** What to tell the user about each problem. */
-export const PROBLEM_MESSAGES: Record<FieldProblem, string> = {
-  "too-long": "ข้อความยาวเกินช่อง ลองย่อให้สั้นลง",
-  "unsupported-character": "ฟอนต์นี้ไม่รองรับอักขระบางตัว ลองใช้ตัวอักษรอื่นแทน",
-  "end-before-start": "สัปดาห์สิ้นสุดอยู่ก่อนสัปดาห์เริ่มต้น ลองตรวจสอบอีกครั้ง",
-  "unreadable-picture": "เปิดรูปนี้ไม่ได้ กรุณาใช้ไฟล์ PNG หรือ JPG",
+const PROBLEM_KEYS: Record<FieldProblem, MessageKey> = {
+  "too-long": "docs.problem.tooLong",
+  "unsupported-character": "docs.problem.unsupportedCharacter",
+  "end-before-start": "docs.problem.endBeforeStart",
+  "unreadable-picture": "docs.problem.unreadablePicture",
 };
+
+/** What to tell the user about each problem, in Thai. */
+export const PROBLEM_MESSAGES = Object.fromEntries(
+  Object.entries(PROBLEM_KEYS).map(([problem, key]) => [problem, translate("th", key)]),
+) as Record<FieldProblem, string>;
+
+/** What to tell the user about a problem, in the interface language. */
+export function problemMessage(problem: FieldProblem, language: Language = "th"): string {
+  return translate(language, PROBLEM_KEYS[problem]);
+}

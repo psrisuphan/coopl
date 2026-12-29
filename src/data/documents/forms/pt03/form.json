@@ -20,7 +20,8 @@
               "x1": 492.9,
               "baseline": 181.2
             }
-          ]
+          ],
+          "labelEn": "To the Head of the Cooperative Education Programme, University…"
         },
         {
           "key": "name",
@@ -40,7 +41,8 @@
             "x0": 340.8,
             "x1": 507.8,
             "baseline": 674.2
-          }
+          },
+          "labelEn": "Full name"
         },
         {
           "key": "student_id",
@@ -55,7 +57,8 @@
             }
           ],
           "inline": true,
-          "studentKey": "studentId"
+          "studentKey": "studentId",
+          "labelEn": "Student ID"
         },
         {
           "key": "company",
@@ -69,9 +72,11 @@
               "x1": 531.4,
               "baseline": 247.2
             }
-          ]
+          ],
+          "labelEn": "Company name (Thai or English)"
         }
-      ]
+      ],
+      "titleEn": "Respondent"
     },
     {
       "title": "ที่พักระหว่างปฏิบัติงาน",
@@ -87,7 +92,8 @@
               "x1": 174.1,
               "baseline": 284.3
             }
-          ]
+          ],
+          "labelEn": "House number"
         },
         {
           "key": "home_road",
@@ -101,7 +107,8 @@
               "baseline": 284.3
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Road"
         },
         {
           "key": "home_soi",
@@ -114,7 +121,8 @@
               "x1": 419.7,
               "baseline": 284.3
             }
-          ]
+          ],
+          "labelEn": "Soi"
         },
         {
           "key": "home_subdistrict",
@@ -128,7 +136,8 @@
               "baseline": 284.3
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Subdistrict"
         },
         {
           "key": "home_district",
@@ -141,7 +150,8 @@
               "x1": 252.6,
               "baseline": 301.3
             }
-          ]
+          ],
+          "labelEn": "District"
         },
         {
           "key": "home_province",
@@ -155,7 +165,8 @@
               "baseline": 301.3
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Province"
         },
         {
           "key": "home_postcode",
@@ -169,7 +180,8 @@
               "baseline": 301.3
             }
           ],
-          "maxChars": 5
+          "maxChars": 5,
+          "labelEn": "Postcode"
         },
         {
           "key": "home_phone",
@@ -183,7 +195,8 @@
               "baseline": 318.3
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Telephone"
         },
         {
           "key": "home_fax",
@@ -196,9 +209,11 @@
               "x1": 444.6,
               "baseline": 318.3
             }
-          ]
+          ],
+          "labelEn": "Fax"
         }
-      ]
+      ],
+      "titleEn": "Accommodation during the internship"
     },
     {
       "title": "ผู้ติดต่อกรณีฉุกเฉิน",
@@ -214,7 +229,8 @@
               "x1": 531.3,
               "baseline": 341.1
             }
-          ]
+          ],
+          "labelEn": "Emergency contact name and address"
         },
         {
           "key": "emg_no",
@@ -227,7 +243,8 @@
               "x1": 174.1,
               "baseline": 358.6
             }
-          ]
+          ],
+          "labelEn": "House number"
         },
         {
           "key": "emg_road",
@@ -241,7 +258,8 @@
               "baseline": 358.6
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Road"
         },
         {
           "key": "emg_soi",
@@ -254,7 +272,8 @@
               "x1": 419.7,
               "baseline": 358.6
             }
-          ]
+          ],
+          "labelEn": "Soi"
         },
         {
           "key": "emg_subdistrict",
@@ -268,7 +287,8 @@
               "baseline": 358.6
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Subdistrict"
         },
         {
           "key": "emg_district",
@@ -281,7 +301,8 @@
               "x1": 252.6,
               "baseline": 375.6
             }
-          ]
+          ],
+          "labelEn": "District"
         },
         {
           "key": "emg_province",
@@ -295,7 +316,8 @@
               "baseline": 375.6
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Province"
         },
         {
           "key": "emg_postcode",
@@ -309,7 +331,8 @@
               "baseline": 375.6
             }
           ],
-          "maxChars": 5
+          "maxChars": 5,
+          "labelEn": "Postcode"
         },
         {
           "key": "emg_phone",
@@ -323,7 +346,8 @@
               "baseline": 392.6
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Telephone"
         },
         {
           "key": "emg_fax",
@@ -336,9 +360,11 @@
               "x1": 444.6,
               "baseline": 392.6
             }
-          ]
+          ],
+          "labelEn": "Fax"
         }
-      ]
+      ],
+      "titleEn": "Emergency contact"
     },
     {
       "title": "แผนที่แสดงตำแหน่งที่พัก",
@@ -354,7 +380,8 @@
             "y": 454.5,
             "width": 460.80000000000007,
             "height": 174.79999999999995
-          }
+          },
+          "labelEn": "Map image (PNG or JPG)"
         },
         {
           "key": "map_note",
@@ -369,15 +396,18 @@
             }
           ],
           "maxChars": 80,
-          "inkKey": "map_ink"
+          "inkKey": "map_ink",
+          "labelEn": "Map caption (optional)"
         },
         {
           "key": "map_ink",
           "label": "สีข้อความบนแผนที่",
           "kind": "ink",
-          "slots": []
+          "slots": [],
+          "labelEn": "Map text colour"
         }
-      ]
+      ],
+      "titleEn": "Map showing accommodation location"
     },
     {
       "title": "ท้ายเอกสาร",
@@ -393,9 +423,11 @@
               "x1": 503.1,
               "baseline": 708.2
             }
-          ]
+          ],
+          "labelEn": "Date"
         }
-      ]
+      ],
+      "titleEn": "End of document"
     }
   ]
 }

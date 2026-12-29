@@ -1,14 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { documentCatalogService, submissionStore, submissionSync } from "@/containers/documents";
 import { isFormId } from "@/models/documents/FormId";
-import { deadlineHint, STAGES, STATUSES, submission, type Submission } from "@/rules/documents/submissions";
+import { documentTitle, stageLabel } from "@/rules/documents/localize";
+import { deadlineHint, STAGES, STATUSES, statusLabel, submission, type Submission } from "@/rules/documents/submissions";
 import { ROUTES } from "@/shared/config/routes";
 import { useStorageChange } from "@/shared/hooks/useStorageChange";
+import { useLanguage } from "@/shared/i18n/languageContext";
 import { today } from "@/shared/lib/days";
 
-const options = Object.entries(STATUSES).map(([value, label]) => ({ value, label }));
-
 export function useDocumentHubController(ownerId?: string) {
+  const { language } = useLanguage();
+  const options = Object.keys(STATUSES).map((value) => ({
+    value,
+    label: statusLabel(value as Submission["status"], language),
+  }));
   const documents = documentCatalogService.listDocuments();
   const [tracking, setTracking] = useState(() => Object.fromEntries(
     documents.map(({ id }) => [id, { ...submissionStore.load(id, ownerId), failed: false }]),
@@ -97,8 +102,9 @@ export function useDocumentHubController(ownerId?: string) {
     }
     return {
       ...document, ...item,
+      title: documentTitle(document, language),
       to: isFormId(id) ? ROUTES.document(id) : ROUTES.logForm,
-      hint: deadlineHint(item, now),
+      hint: deadlineHint(item, now, language),
       overdue: item.deadline < now,
       retry: () => update({}),
       changeStatus: (value: string) => update({ status: submission(value).status }),
@@ -109,6 +115,8 @@ export function useDocumentHubController(ownerId?: string) {
     options, rows, syncFailed, refreshAccount, saving: saving > 0,
     count: rows.length,
     submitted: rows.filter(row => row.status === "submitted").length,
-    groups: STAGES.map(stage => ({ stage, rows: rows.filter(row => row.stage === stage) })),
+    groups: STAGES.map(stage => ({
+      stage: stageLabel(stage, language), rows: rows.filter(row => row.stage === stage),
+    })),
   };
 }

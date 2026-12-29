@@ -1,3 +1,4 @@
+import { useLanguage } from "@/shared/i18n/languageContext";
 import type { DocumentEditor } from "@/controllers/documents/useDocumentFormController";
 import type { Field } from "@/models/documents/Field";
 import { TextField } from "@/shared/components/Field/TextField";
@@ -8,30 +9,31 @@ import styles from "./WorkPlan.module.css";
 type RowControls = NonNullable<DocumentEditor["sections"][number]["controls"]>;
 
 function Actions({ row, size, named }: { row: RowControls; size: number; named: boolean }) {
+  const { t } = useLanguage();
   return (
     <div className={styles.actions}>
       {size > 1 && (
         <>
           <button type="button" data-move="up" disabled={!row.index} onClick={() => row.step(-1)}>
-            ↑ เลื่อนขึ้น
+            {t("docs.form.plan.moveUp")}
           </button>
           <button type="button" data-move="down" disabled={row.index === size - 1} onClick={() => row.step(1)}>
-            ↓ เลื่อนลง
+            {t("docs.form.plan.moveDown")}
           </button>
         </>
       )}
       {row.canInsert && (
         <button type="button" onClick={row.insert}>
-          <Icon name="add_row" /> แทรกบรรทัดคั่นด้านบน
+          <Icon name="add_row" /> {t("docs.form.plan.insertAbove")}
         </button>
       )}
       {row.separator && named && (
         <button type="button" onClick={row.convert}>
-          <Icon name="format_list_numbered" /> เปลี่ยนเป็นงาน
+          <Icon name="format_list_numbered" /> {t("docs.form.plan.convert")}
         </button>
       )}
       <button type="button" className={styles.remove} onClick={row.remove}>
-        <Icon name="delete" /> {row.separator ? "ลบบรรทัดคั่น" : "ลบงาน"}
+        <Icon name="delete" /> {row.separator ? t("docs.form.plan.removeSeparator") : t("docs.form.plan.removeTask")}
       </button>
     </div>
   );
@@ -43,13 +45,14 @@ interface WorkPlanProps {
 }
 
 export function WorkPlan({ editor, onFocusField }: WorkPlanProps) {
+  const { t } = useLanguage();
   const plan = editor.workPlan;
   const full = plan.size === plan.limit;
   return (
-    <section className={styles.plan} aria-label="แผนปฏิบัติงาน">
+    <section className={styles.plan} aria-label={t("docs.form.plan.aria")}>
       <header className={styles.header}>
-        <h2>แผนปฏิบัติงาน</h2>
-        <span>{plan.size} / {plan.limit} แถว</span>
+        <h2>{t("docs.form.plan.title")}</h2>
+        <span>{t("docs.form.plan.rows", { size: plan.size, limit: plan.limit })}</span>
       </header>
       <div ref={plan.listRef}>
         {editor.sections.map(({ title, rows, controls: row }) => {
@@ -71,20 +74,20 @@ export function WorkPlan({ editor, onFocusField }: WorkPlanProps) {
               <div className={styles.card} data-separator={row.separator || undefined}>
                 <div className={styles.heading}>
                   {plan.size > 1 && (
-                    <span className={styles.grip} title="ลากเพื่อย้ายแถว" onPointerDown={row.start}>
+                    <span className={styles.grip} title={t("docs.form.plan.grip")} onPointerDown={row.start}>
                       <span aria-hidden="true" />
                     </span>
                   )}
                   <h3>{title}</h3>
                   <button type="button" aria-expanded={row.open} onClick={row.toggle}>
-                    จัดการ <Icon name="expand_more" />
+                    {t("docs.form.plan.manage")} <Icon name="expand_more" />
                   </button>
                 </div>
                 {row.open && <Actions row={row} named={!!text} size={plan.size} />}
                 <div className={styles.topic}>
                   <TextField
                     label={row.separator ? row.topic.label : title}
-                    placeholder={row.separator ? "เว้นว่างหรือพิมพ์ชื่อกลุ่ม" : "เช่น ออกแบบหน้าจอเข้าสู่ระบบ"}
+                    placeholder={row.separator ? t("docs.form.plan.separatorPlaceholder") : t("docs.form.plan.topicPlaceholder")}
                     value={text}
                     maxLength={row.topic.maxChars}
                     error={editor.errorOf(row.topic.key)}
@@ -103,10 +106,10 @@ export function WorkPlan({ editor, onFocusField }: WorkPlanProps) {
           );
         })}
       </div>
-      {full ? <p className={styles.limit}>ครบ {plan.limit} แถวแล้ว</p> : (
+      {full ? <p className={styles.limit}>{t("docs.form.plan.full", { limit: plan.limit })}</p> : (
         <div className={styles.add}>
-          <button type="button" onClick={plan.addTask}>+ เพิ่มงาน</button>
-          <button type="button" onClick={plan.addSeparator}><Icon name="add_row" /> เพิ่มบรรทัดคั่น</button>
+          <button type="button" onClick={plan.addTask}>{t("docs.form.plan.addTask")}</button>
+          <button type="button" onClick={plan.addSeparator}><Icon name="add_row" /> {t("docs.form.plan.addSeparator")}</button>
         </div>
       )}
     </section>

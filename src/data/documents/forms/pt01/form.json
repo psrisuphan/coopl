@@ -21,7 +21,8 @@
               "x1": 519,
               "baseline": 211.6
             }
-          ]
+          ],
+          "labelEn": "Thai"
         },
         {
           "key": "name_en",
@@ -35,9 +36,11 @@
               "x1": 516,
               "baseline": 235.7
             }
-          ]
+          ],
+          "labelEn": "English"
         }
-      ]
+      ],
+      "titleEn": "Official company name"
     },
     {
       "title": "ที่อยู่สถานประกอบการ",
@@ -60,7 +63,8 @@
               "x1": 228,
               "baseline": 283.8
             }
-          ]
+          ],
+          "labelEn": "Address"
         },
         {
           "key": "postcode",
@@ -75,7 +79,8 @@
               "baseline": 283.8
             }
           ],
-          "maxChars": 5
+          "maxChars": 5,
+          "labelEn": "Postcode"
         },
         {
           "key": "website",
@@ -89,7 +94,8 @@
               "baseline": 283.8
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Organisation website (if any)"
         },
         {
           "key": "department",
@@ -102,9 +108,11 @@
               "x1": 521,
               "baseline": 307.8
             }
-          ]
+          ],
+          "labelEn": "Department responsible for the intern"
         }
-      ]
+      ],
+      "titleEn": "Company address"
     },
     {
       "title": "ผู้ประสานงาน",
@@ -120,7 +128,8 @@
               "x1": 292,
               "baseline": 331.9
             }
-          ]
+          ],
+          "labelEn": "Coordinator name"
         },
         {
           "key": "co_position",
@@ -134,7 +143,8 @@
               "baseline": 331.9
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Position"
         },
         {
           "key": "co_address",
@@ -153,7 +163,8 @@
               "x1": 237,
               "baseline": 380.0
             }
-          ]
+          ],
+          "labelEn": "Address / contact location"
         },
         {
           "key": "co_postcode",
@@ -167,7 +178,8 @@
               "baseline": 380.0
             }
           ],
-          "maxChars": 5
+          "maxChars": 5,
+          "labelEn": "Postcode"
         },
         {
           "key": "co_phone",
@@ -181,7 +193,8 @@
               "baseline": 380.0
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Telephone"
         },
         {
           "key": "co_email",
@@ -194,9 +207,11 @@
               "x1": 495,
               "baseline": 404.0
             }
-          ]
+          ],
+          "labelEn": "E-mail"
         }
-      ]
+      ],
+      "titleEn": "Coordinator"
     },
     {
       "title": "พนักงานที่ปรึกษา",
@@ -213,7 +228,8 @@
               "x1": 333,
               "baseline": 428.1
             }
-          ]
+          ],
+          "labelEn": "Job supervisor name"
         },
         {
           "key": "ad_position",
@@ -228,7 +244,8 @@
               "baseline": 428.1
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Position"
         },
         {
           "key": "ad_address",
@@ -247,7 +264,8 @@
               "x1": 242,
               "baseline": 476.2
             }
-          ]
+          ],
+          "labelEn": "Address / contact location"
         },
         {
           "key": "ad_postcode",
@@ -261,7 +279,8 @@
               "baseline": 476.2
             }
           ],
-          "maxChars": 5
+          "maxChars": 5,
+          "labelEn": "Postcode"
         },
         {
           "key": "ad_phone",
@@ -275,7 +294,8 @@
               "baseline": 476.2
             }
           ],
-          "inline": true
+          "inline": true,
+          "labelEn": "Telephone"
         },
         {
           "key": "ad_email",
@@ -288,9 +308,11 @@
               "x1": 484,
               "baseline": 500.2
             }
-          ]
+          ],
+          "labelEn": "E-mail"
         }
-      ]
+      ],
+      "titleEn": "Job supervisor"
     }
   ]
 }

@@ -4,6 +4,7 @@ import type { Slot } from "./Slot";
 export interface FieldOption {
   value: string;
   label: string;
+  labelEn?: string;
   /** Where to put an "X" when this option is chosen. */
   markSlot?: Slot;
 }

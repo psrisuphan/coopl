@@ -3,6 +3,7 @@ import type { FieldProblems } from "@/models/documents/FieldProblem";
 import type { PlacedText } from "@/models/documents/FormLayout";
 import type { FormValues } from "@/models/documents/FormValues";
 import type { WorkPlanRow } from "@/models/documents/WorkPlanRow";
+import { translate } from "@/shared/i18n/translate";
 import { placeMark } from "./placement";
 
 interface WorkPlanLayout {
@@ -44,10 +45,22 @@ export function workPlanEditor(form: DocumentForm, values: FormValues, size: num
     const index = plan.findIndex((row) => row.topicKey === topic.key);
     if (index < 0) return section;
     if (index >= size) return [];
-    const number = numbers[index];
+    const number = numbers[index] ?? null;
     return number === null
-      ? { title: "บรรทัดคั่น", fields: [{ ...topic, label: "ชื่อกลุ่ม (ไม่บังคับ)" }] }
-      : { ...section, title: `หัวข้องานที่ ${number}` };
+      ? {
+          title: translate("th", "docs.workPlan.separator"),
+          titleEn: translate("en", "docs.workPlan.separator"),
+          fields: [{
+            ...topic,
+            label: translate("th", "docs.workPlan.groupLabel"),
+            labelEn: translate("en", "docs.workPlan.groupLabel"),
+          }],
+        }
+      : {
+          ...section,
+          title: translate("th", "docs.workPlan.topicNumbered", { number }),
+          titleEn: translate("en", "docs.workPlan.topicNumbered", { number }),
+        };
   });
   return { ...form, sections };
 }

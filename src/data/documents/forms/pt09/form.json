@@ -20,7 +20,8 @@
               "x1": 530.2,
               "baseline": 268.5
             }
-          ]
+          ],
+          "labelEn": "To the Head of the Cooperative Education Programme, University…"
         },
         {
           "key": "student_name",
@@ -40,7 +41,8 @@
             "x0": 353.6,
             "x1": 536.5,
             "baseline": 458.1
-          }
+          },
+          "labelEn": "Student full name"
         },
         {
           "key": "student_id",
@@ -55,7 +57,8 @@
             }
           ],
           "inline": true,
-          "studentKey": "studentId"
+          "studentKey": "studentId",
+          "labelEn": "Student ID"
         },
         {
           "key": "company",
@@ -69,9 +72,11 @@
               "x1": 552.8,
               "baseline": 331.7
             }
-          ]
+          ],
+          "labelEn": "Internship workplace (company name)"
         }
-      ]
+      ],
+      "titleEn": "Respondent"
     },
     {
       "title": "หัวข้อเรื่องรายงาน",
@@ -87,9 +92,11 @@
               "x1": 551.2,
               "baseline": 389.5
             }
-          ]
+          ],
+          "labelEn": "Report topic (Thai or English)"
         }
-      ]
+      ],
+      "titleEn": "Report topic"
     },
     {
       "title": "ท้ายเอกสาร",
@@ -107,7 +114,8 @@
               "baseline": 560.1
             }
           ],
-          "centred": true
+          "centred": true,
+          "labelEn": "Cooperative education advisor name (in brackets below signature)"
         },
         {
           "key": "advisor_sign_date",
@@ -120,7 +128,8 @@
               "x1": 280.4,
               "baseline": 594.1
             }
-          ]
+          ],
+          "labelEn": "Date (advisor)"
         },
         {
           "key": "sign_date",
@@ -133,7 +142,8 @@
               "x1": 518.4,
               "baseline": 492.1
             }
-          ]
+          ],
+          "labelEn": "Date (student)"
         },
         {
           "key": "staff_date",
@@ -146,9 +156,11 @@
               "x1": 520.4,
               "baseline": 566.5
             }
-          ]
+          ],
+          "labelEn": "Date received (for staff)"
         }
-      ]
+      ],
+      "titleEn": "End of document"
     }
   ]
 }

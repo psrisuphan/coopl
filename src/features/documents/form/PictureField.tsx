@@ -1,5 +1,6 @@
 import { usePictureFieldController } from "@/controllers/documents/usePictureFieldController";
 import { Button } from "@/shared/components/Button/Button";
+import { useLanguage } from "@/shared/i18n/languageContext";
 import { LabelledControl } from "@/shared/components/Field/LabelledControl";
 import styles from "./PictureField.module.css";
 
@@ -13,6 +14,7 @@ interface PictureFieldProps {
 
 export function PictureField(props: PictureFieldProps) {
   const { label, hasPicture, onAdd, onRemove, error } = props;
+  const { t } = useLanguage();
   const { inputRef, choosePicture, handleFiles } = usePictureFieldController(onAdd);
 
   return (
@@ -34,11 +36,11 @@ export function PictureField(props: PictureFieldProps) {
             aria-describedby={describedBy}
             onClick={choosePicture}
           >
-            {hasPicture ? "เปลี่ยนรูป" : "เลือกรูป"}
+            {hasPicture ? t("docs.form.upload.change") : t("docs.form.upload.choose")}
           </Button>
           {hasPicture && (
             <Button variant="quiet" icon="delete" onClick={onRemove}>
-              ลบรูป
+              {t("docs.form.upload.remove")}
             </Button>
           )}
         </div>

@@ -7,11 +7,13 @@ import type { InkName } from "@/models/documents/InkName";
 import { useStorageChange } from "@/shared/hooks/useStorageChange";
 import { useCloudDraft } from "./useCloudDraft";
 import { DEFAULT_INK } from "@/rules/documents/inks";
+import { useLanguage } from "@/shared/i18n/languageContext";
 
 type DraftState = "empty" | "restored" | "edited" | "moved" | "cloud" | "pending";
 
 /** The route remounts the editor for every change of form or owner. */
 export function useDraftController(id: PdfFormId, ownerId?: string, userId = ownerId) {
+  const { t } = useLanguage();
   const { sync, remote } = useCloudDraft(id, userId);
   const [state, setState] = useState(() => {
     const draft = documentFormService.loadDraft(id, ownerId);
@@ -42,7 +44,7 @@ export function useDraftController(id: PdfFormId, ownerId?: string, userId = own
   function openAccountDraft() {
     if (!remote) return;
     if (status !== "empty" && status !== "cloud" && !discardLocal()) {
-      setError("ลบร่างในเครื่องไม่ได้");
+      setError(t("docs.form.draft.errDeleteLocal"));
       return;
     }
     const draft = remote.draft;
@@ -62,7 +64,7 @@ export function useDraftController(id: PdfFormId, ownerId?: string, userId = own
       // The tab copy is only needed while the write is outstanding.
       const removed = discardLocal();
       setState(old => ({ ...old, status: "cloud" }));
-      setError(removed ? "" : "ลบร่างในแท็บไม่ได้");
+      setError(removed ? "" : t("docs.form.draft.errDeleteTab"));
     }
   }, [remote]);
 
@@ -89,7 +91,7 @@ export function useDraftController(id: PdfFormId, ownerId?: string, userId = own
     if (status !== "edited" && status !== "pending") return;
     const saved = documentFormService.saveDraft(id, { values, ink }, ownerId, persistent);
     if (saved === "removed") return resetFromDevice();
-    setError(saved ? "" : "บันทึกร่างในเครื่องไม่ได้");
+    setError(saved ? "" : t("docs.form.draft.errSaveLocal"));
     if (status === "pending" && !conflict) sync?.enqueue({ values, ink });
   }, [id, ownerId, values, ink, status, persistent]);
 
@@ -102,13 +104,13 @@ export function useDraftController(id: PdfFormId, ownerId?: string, userId = own
 
   function clear(next: FormValues = {}) {
     if (conflict) {
-      setError("เลือกร่างที่ต้องการเก็บก่อนล้างข้อมูล");
+      setError(t("docs.form.draft.errChooseFirst"));
       return false;
     }
-    if (active && !window.confirm("ลบร่างในบัญชีทุกอุปกรณ์?")) return false;
+    if (active && !window.confirm(t("docs.form.draft.confirmClear"))) return false;
     const removed = discardLocal();
     if (removed && active) sync?.enqueue(null, true);
-    setError(removed ? "" : "ลบร่างไม่สำเร็จ");
+    setError(removed ? "" : t("docs.form.draft.errClear"));
     if (removed) setState({ values: next, ink: DEFAULT_INK, persistent: false, status: "empty" });
     return removed;
   }
@@ -116,16 +118,16 @@ export function useDraftController(id: PdfFormId, ownerId?: string, userId = own
   function toggleCloud() {
     if (!sync || !remote || busy) return;
     if (active && !conflict) {
-      if (!window.confirm("หยุดซิงก์และลบร่างในบัญชีทุกอุปกรณ์? ร่างนี้จะอยู่ในแท็บนี้")) return;
+      if (!window.confirm(t("docs.form.draft.confirmStopSync"))) return;
       if (!documentFormService.saveDraft(id, { values, ink }, ownerId, false)) {
-        setError("เก็บร่างในแท็บไม่ได้");
+        setError(t("docs.form.draft.errSaveTab"));
         return;
       }
       setState({ ...state, status: "moved" });
       sync.enqueue(null, true);
       return;
     }
-    if (remote.draft && !window.confirm("แทนที่ร่างในบัญชีทุกอุปกรณ์ด้วยร่างนี้?")) return;
+    if (remote.draft && !window.confirm(t("docs.form.draft.confirmReplace"))) return;
     if (persistent) moving.current = { values, ink };
     if (conflict) sync.accept();
     setState({ ...state, persistent: false, status: "pending" });
@@ -141,7 +143,7 @@ export function useDraftController(id: PdfFormId, ownerId?: string, userId = own
       cloud: remote && sync && {
         active, phase: remote.phase, toggle: toggleCloud, retry: sync.retry,
         choose: conflict || (!active && remote.draft && remote.phase === "ready") ? () => {
-          const question = remote.draft ? "แทนที่ร่างในเครื่องด้วยร่างในบัญชี?" : "ทิ้งร่างนี้และคืนค่าเริ่มต้น?";
+          const question = remote.draft ? t("docs.form.draft.confirmReplaceLocal") : t("docs.form.draft.confirmDiscard");
           if (window.confirm(question)) openAccountDraft();
         } : undefined,
         deleted: !remote.draft,
@@ -149,10 +151,10 @@ export function useDraftController(id: PdfFormId, ownerId?: string, userId = own
       persistent, restored: status === "restored", error, canDelete: status !== "empty" || Boolean(error),
       toggle() {
         if (!persistent && documentFormService.readDeviceDraft(id, ownerId)
-          && !window.confirm("แทนที่ร่างที่บันทึกจากอีกแท็บด้วยร่างนี้?")) return;
+          && !window.confirm(t("docs.form.draft.confirmReplaceTab"))) return;
         const saved = documentFormService.saveDraft(id, { values, ink }, ownerId, !persistent, true);
         if (saved === "removed") return resetFromDevice();
-        setError(saved ? "" : "เปลี่ยนที่เก็บร่างไม่ได้");
+        setError(saved ? "" : t("docs.form.draft.errChangeStorage"));
         if (saved) setState({ ...state, persistent: !persistent, status: "moved" });
       },
     },

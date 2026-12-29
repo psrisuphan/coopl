@@ -7,7 +7,9 @@
     "blankFiles": [
       "CPE-PT-01.pdf",
       "CPE-PT-01.docx"
-    ]
+    ],
+    "titleEn": "Company information",
+    "stageEn": "Before internship"
   },
   {
     "id": "pt02",
@@ -17,7 +19,9 @@
     "blankFiles": [
       "CPE-PT-02.pdf",
       "CPE-PT-02.docx"
-    ]
+    ],
+    "titleEn": "Work log",
+    "stageEn": "During internship"
   },
   {
     "id": "pt03",
@@ -27,7 +31,9 @@
     "blankFiles": [
       "CPE-PT-03.pdf",
       "CPE-PT-03.docx"
-    ]
+    ],
+    "titleEn": "Accommodation details form",
+    "stageEn": "Internship start"
   },
   {
     "id": "pt04",
@@ -37,7 +43,9 @@
     "blankFiles": [
       "CPE-PT-04.pdf",
       "CPE-PT-04.docx"
-    ]
+    ],
+    "titleEn": "Job details form",
+    "stageEn": "Internship start"
   },
   {
     "id": "pt05",
@@ -47,7 +55,9 @@
     "blankFiles": [
       "CPE-PT-05.pdf",
       "CPE-PT-05.docx"
-    ]
+    ],
+    "titleEn": "Work plan form",
+    "stageEn": "Internship start"
   },
   {
     "id": "pt06",
@@ -57,7 +67,9 @@
     "blankFiles": [
       "CPE-PT-06.pdf",
       "CPE-PT-06.doc"
-    ]
+    ],
+    "titleEn": "Internship report outline form",
+    "stageEn": "During internship"
   },
   {
     "id": "pt07",
@@ -67,7 +79,9 @@
     "blankFiles": [
       "CPE-PT-07.pdf",
       "CPE-PT-07.doc"
-    ]
+    ],
+    "titleEn": "Student internship evaluation form",
+    "stageEn": "End of internship"
   },
   {
     "id": "pt08",
@@ -77,7 +91,9 @@
     "blankFiles": [
       "CPE-PT-08.pdf",
       "CPE-PT-08.doc"
-    ]
+    ],
+    "titleEn": "Report evaluation form",
+    "stageEn": "End of internship"
   },
   {
     "id": "pt09",
@@ -87,6 +103,8 @@
     "blankFiles": [
       "CPE-PT-09.pdf",
       "CPE-PT-09.doc"
-    ]
+    ],
+    "titleEn": "Report submission confirmation form",
+    "stageEn": "End of internship"
   }
 ]

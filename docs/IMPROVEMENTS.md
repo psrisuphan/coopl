@@ -216,7 +216,7 @@ All nine editors autosave edits in the current tab. Select **เก็บร่�
 
 The [draft repository](../src/repositories/documents/sessionDraftRepository.ts) scopes keys by version, account or guest, and form. Older account-scoped tab drafts still open. Unowned drafts are ignored. Guests sharing a browser profile share guest drafts. Browser storage is local and can be cleared by the browser.
 
-Only explicit field edits and ink are saved. PT-02 restores edited date bounds and per-date overrides over the latest log, skipping missing dates. Photos, PDFs, credentials and untouched defaults stay out of drafts. If storage is blocked or full, editing and downloading remain available.
+Only explicit field edits and ink are saved. PT-02 restores edited date bounds and per-date overrides over the latest log, skipping missing dates. Photos, PDFs, credentials and untouched defaults stay out of drafts. Open tabs follow changes to a shared draft. Deleting it or turning off device storage stops other tabs from saving the old copy. Independent tab drafts stay private to their tab. If storage is blocked or full, editing and downloading remain available.
 
 ## Step 11. Track document submissions
 
@@ -233,7 +233,7 @@ Highlight upcoming deadlines and documents waiting for signatures. Let students 
 
 The [catalog](../src/data/documents/documents.json) groups all nine documents by stage. Each account and the guest profile have one optional deadline and one manual status per document in this browser, including one for PT-02 across all export periods. These are separate from drafts. Downloads never change the status.
 
-The tracker highlights pending signatures, overdue items and deadlines within seven days using Bangkok dates. Marking a document submitted hides its deadline warning. Correcting its status restores applicable warnings. No official deadlines, notifications or cross-device sync are assumed.
+The tracker highlights pending signatures, overdue items and deadlines within seven days using Bangkok dates. Marking a document submitted hides its deadline warning. Correcting its status restores applicable warnings. Open tabs refresh after changes, and each update merges only the edited field with the latest stored row. No official deadlines, notifications or cross-device sync are assumed.
 
 ## Step 12. Reorder PT-05 work plan rows
 
@@ -278,6 +278,7 @@ After each implementation session, update this section and the next suggested ta
 | 9 · Implemented | [Note reuse](../tests/dailyLog/previousWorkEntry.test.ts) | Empty work notes can reuse the latest earlier nonblank work note. Checked editing, cancelling, saving and protecting the source and existing drafts. | Local Chrome checks used simulated accounts. |
 | 10 · Implemented | [Draft storage tests](../tests/documents/sessionDraftRepository.test.ts) and [PT-02 tests](../tests/documents/logForm.test.ts) | Checked restore across Chrome restarts, opt-out, deletion, account switching, missing dates and downloads under storage failure. | Local browser storage only. Guest drafts are shared in the same browser profile. |
 | 11 · Implemented | [Tracker tests](../tests/documents/submissions.test.ts) and [document hub](../src/features/documents/hub/DocumentHubPage.tsx) | Checked status corrections, Bangkok date warnings, mobile layout and PDF downloads preserving submission status. | Local manual tracking, one deadline per document. |
+| 10/11 follow-up · Implemented | [Draft tests](../tests/documents/sessionDraftRepository.test.ts) and [submission tests](../tests/documents/submissions.test.ts) | Reproduced both stale writes locally. Verified deletion followed by another edit and reload, opt-out, private draft isolation, PT-05 row changes and simultaneous status and deadline updates across two browser tabs. | Local guest checks. Shared drafts do not support collaborative text merging. |
 | 12 · Implemented | [PT-05 editor](../src/features/documents/form/WorkPlan.tsx) and [work plan tests](../tests/documents/workPlan.test.ts) | Verified one initial task, optional headings, blank separators, the 12-row limit, validation, sparse drafts, mouse and touch dragging, keyboard moves and deletion. Checked week labels at 17 widths from 320 to 1440 px. Inspected exported PDFs for unnumbered headings and moves across pages. | Local Chrome checks used synthetic data and emulated touch. |
 
 **Example request for a new session**

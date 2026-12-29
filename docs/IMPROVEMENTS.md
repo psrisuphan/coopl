@@ -6,7 +6,7 @@ Coopl helps Thai cooperative education students record work during an internship
 
 **Planning baseline** — `bffb473` on `main`. At this baseline, all 11 steps were pending. See the [session handoff](#session-handoff) for later updates. The signed-in home chart and the CPE-PT-02 PDF export already exist. This document describes future work. Check the current branch, working tree, and recent commits before assuming anything is still pending.
 
-**Implemented** — All twelve original steps and follow-ups 13 and 16 are complete. See the [session handoff](#session-handoff) for verification and limitations.
+**Implemented** — Steps 1–16 are implemented. See the [session handoff](#session-handoff) for verification and limitations.
 
 **What the owner requested**
 
@@ -61,6 +61,8 @@ Risk reflects the impact of a mistake. Low covers a localized, reversible UI iss
 | 11 | [Submission tracker](#step-11-track-document-submissions) | 3–5 | Medium | A download is mistaken for submission. Test all nine forms, changes to deadlines, and manual status updates after reopening the app. |
 | 12 | [Reorder PT-05 work plan rows](#step-12-reorder-pt-05-work-plan-rows) | TBD | Medium | A task loses its weeks or overwrites another row. Check moves across the page break in the preview and PDF. |
 | 13 | [PT-06 address autofill](#step-13-autofill-the-pt-06-company-address) | — | Low | Check partial addresses, explicit clears and the exported PDF. |
+| 14 | [Sync submission tracking](#step-14-sync-submission-tracking) | — | High | Check owner isolation, imports, resets and changes from different devices. |
+| 15 | [Review before download](#step-15-review-before-download) | — | Medium | Check that reminders never block incomplete PDFs. |
 | 16 | [Homepage deadlines](#step-16-show-document-deadlines-on-the-homepage) | — | Medium | Check account isolation, deadline boundaries and updates across tabs. |
 
 The first release is roughly **1.5–3 developer days**. The original 11 steps total roughly **20–35 developer days** if built sequentially. These estimates assume a recurring weekly schedule, local text drafts, and manual submission tracking. Re-estimate if we add rotating shifts, historical schedule changes, attachment recovery, cloud draft sync, or automatic submission checks.
@@ -233,9 +235,9 @@ Organize CPE-PT-01 through CPE-PT-09 by internship stage. Let students set deadl
 
 Highlight upcoming deadlines and documents waiting for signatures. Let students mark a document as submitted themselves, since downloading a PDF does not confirm submission.
 
-The [catalog](../src/data/documents/documents.json) groups all nine documents by stage. Each account and the guest profile have one optional deadline and one manual status per document in this browser, including one for PT-02 across all export periods. These are separate from drafts. Downloads never change the status.
+The [catalog](../src/data/documents/documents.json) groups all nine documents by stage. Each account and the guest profile have one optional deadline and one manual status per document, including one for PT-02 across all export periods. These are separate from drafts. Downloads never change the status.
 
-The tracker highlights pending signatures, overdue items and deadlines within seven days using Bangkok dates. Marking a document submitted hides its deadline warning. Correcting its status restores applicable warnings. Open tabs refresh after changes, and each update merges only the edited field with the latest stored row. No official deadlines, notifications or cross-device sync are assumed.
+The tracker highlights pending signatures, overdue items and deadlines within seven days using Bangkok dates. Marking a document submitted hides its deadline warning. Correcting its status restores applicable warnings. Open tabs refresh after changes, and each update merges only the edited field with the latest stored row. No official deadlines or notifications are assumed.
 
 ## Step 12. Reorder PT-05 work plan rows
 
@@ -249,11 +251,19 @@ Check that moving a row between positions 9 and 10 crosses the PDF page break co
 
 [PT-06](../src/data/documents/forms/pt06/form.json) uses the same seven optional profile values as PT-04. Unknown parts stay blank. Explicit edits and clears apply to that form alone. This reuses migration 008.
 
+## Step 14. Sync submission tracking
+
+Signed-in users sync status and deadline through [migration 009](../migrations/009_document_submissions.sql). The [API](api/document-submissions.md) imports missing account-specific browser rows without overwriting saved values or resets. Refresh on opening the page, returning to it, and every minute while visible. A failed save can be retried on the tracker. Guests and document drafts stay local.
+
+## Step 15. Review before download
+
+All nine editors show a collapsible Thai checklist near the PDF button when key student fields are blank. These are suggestions. Ignore signatures, evaluator fields, PT-05 group headings and unused rows. PT-02 checks the selected working days after applying export edits. The existing PDF layout and overflow checks still apply. Downloads never mark a document as submitted.
+
 ## Step 16. Show document deadlines on the homepage
 
 The homepage shows the first three unsubmitted documents due within seven days or overdue, ordered by deadline and then code. Each reminder opens its editor, including the PT-02 export route. **ดูทั้งหมด** opens the tracker. No reminders appear when nothing is due.
 
-Guests and signed-in students see their own browser-local deadlines. The homepage follows the tracker's Bangkok dates and updates after changes in another tab. No new database fields or notification permissions are needed.
+Guests see local deadlines. Signed-in students see their account deadlines. The homepage follows the tracker's Bangkok dates and updates after changes in another tab. No new database fields or notification permissions are needed.
 
 ## Release checklist
 
@@ -271,7 +281,7 @@ A push to `main` triggers the [site workflow](../.github/workflows/site.yml). Fo
 
 ## Session handoff
 
-**Current status** — Steps 1–13 and 16 are implemented, including the PT-04 address follow-up. The owner confirmed migrations through 008 were applied.
+**Current status** — Steps 1–16 are implemented, including the PT-04 address follow-up. The owner confirmed migrations through 009 were applied.
 
 After each implementation session, update this section and the next suggested task. Keep the step numbers stable. Record what changed even if the work is still local. Distinguish tested changes from deployed changes.
 
@@ -289,11 +299,13 @@ After each implementation session, update this section and the next suggested ta
 | 8 · Implemented | [Daily details](../tests/dailyLog/dailyDetails.test.ts) and [PT-02](../tests/documents/logForm.test.ts) | Checked overnight and partial shifts, failed saves, resetting, note reuse, leave and holiday handling, date range edits and multi-page Thai PDF output. | Local Chrome with simulated records. Production writes were not tested. |
 | 9 · Implemented | [Note reuse](../tests/dailyLog/previousWorkEntry.test.ts) | Empty work notes can reuse the latest earlier nonblank work note. Checked editing, cancelling, saving and protecting the source and existing drafts. | Local Chrome checks used simulated accounts. |
 | 10 · Implemented | [Draft storage tests](../tests/documents/sessionDraftRepository.test.ts) and [PT-02 tests](../tests/documents/logForm.test.ts) | Checked restore across Chrome restarts, opt-out, deletion, account switching, missing dates and downloads under storage failure. | Local browser storage only. Guest drafts are shared in the same browser profile. |
-| 11 · Implemented | [Tracker tests](../tests/documents/submissions.test.ts) and [document hub](../src/features/documents/hub/DocumentHubPage.tsx) | Checked status corrections, Bangkok date warnings, mobile layout and PDF downloads preserving submission status. | Local manual tracking, one deadline per document. |
+| 11 · Implemented | [Tracker tests](../tests/documents/submissions.test.ts) and [document hub](../src/features/documents/hub/DocumentHubPage.tsx) | Checked status corrections, Bangkok date warnings, mobile layout and PDF downloads preserving submission status. | One deadline per document. Step 14 adds account sync. |
 | 10/11 follow-up · Implemented | [Draft tests](../tests/documents/sessionDraftRepository.test.ts) and [submission tests](../tests/documents/submissions.test.ts) | Reproduced both stale writes locally. Verified deletion followed by another edit and reload, opt-out, private draft isolation, PT-05 row changes and simultaneous status and deadline updates across two browser tabs. | Local guest checks. Shared drafts do not support collaborative text merging. |
 | 12 · Implemented | [PT-05 editor](../src/features/documents/form/WorkPlan.tsx) and [work plan tests](../tests/documents/workPlan.test.ts) | Verified one initial task, optional headings, blank separators, the 12-row limit, validation, sparse drafts, mouse and touch dragging, keyboard moves and deletion. Checked week labels at 17 widths from 320 to 1440 px. Inspected exported PDFs for unnumbered headings and moves across pages. | Local Chrome checks used synthetic data and emulated touch. |
 | 13 · Implemented | [Profile defaults](../tests/documents/profileDefaults.test.ts) | Checked all seven address fields, local edits, clears, reload and the downloaded two-page PT-06 PDF using a synthetic profile. | Profile fields remain optional. |
-| 16 · Implemented | [Deadline reminders](../src/features/documents/hub/DocumentDeadlines.tsx) and [tests](../tests/documents/submissions.test.ts) | Checked guest and simulated account views, empty state, cross-tab changes, PT-02 and PT-06 links, and layouts from 320 to 1440 px. | Uses existing browser-local tracker data. |
+| 14 · Implemented | [Account sync](../tests/documents/submissionSync.test.ts) and [access tests](../tests/database/access.test.ts) | Checked imports, resets, two simulated devices, request payloads, owner-only PostgreSQL access and retry controls. The live API denied anonymous reads. | Signed-in production writes were not tested. |
+| 15 · Implemented | [Review rules](../tests/documents/completeness.test.ts) | Checked all nine forms, working days, blank separators, mobile and desktop controls, and downloading an incomplete PT-06 PDF. | Advisory checks only. |
+| 16 · Implemented | [Deadline reminders](../src/features/documents/hub/DocumentDeadlines.tsx) and [tests](../tests/documents/submissions.test.ts) | Checked guest and simulated account views, empty state, cross-tab changes, PT-02 and PT-06 links, and layouts from 320 to 1440 px. | Uses the same data as the tracker. |
 
 **Example request for a new session**
 
